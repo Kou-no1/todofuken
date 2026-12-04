@@ -20,9 +20,25 @@
       rel="stylesheet"
     />
     <title>パズルでおぼえる「都道府県」</title>
+  <link rel="stylesheet" href="https://manabitane.jp/portal/share.css">
+  <script defer src="https://manabitane.jp/portal/share.js"></script>
+  <style>.home-footer > .mb-share { grid-column: 1 / -1; }</style>
   </head>
   <body>
     <div id="root"></div>
+    <template id="home-share"><button type="button" class="mb-share" data-share-url="https://manabitane.jp/todofuken/" data-share-title="パズルでおぼえる「都道府県」" data-share-kind="material" hidden>この教材を共有</button></template>
+    <script>
+      (() => {
+        const button = document.getElementById("home-share").content.firstElementChild;
+        const root = document.getElementById("root");
+        const attach = () => {
+          const footer = root.querySelector(".home-footer");
+          if (footer && !footer.contains(button)) footer.append(button);
+        };
+        new MutationObserver(attach).observe(root, { childList: true, subtree: true });
+        attach();
+      })();
+    </script>
     <script>
       if (location.pathname === "/todofuken/" || location.pathname === "/todofuken/index.html") {
         location.replace(`/todofuken/docs/index.html${location.search || "?v=latest"}`);
