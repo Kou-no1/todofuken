@@ -32,5 +32,9 @@ export function addAtlasProgress(progress: AtlasProgress, kind: "visited" | "sol
   return { ...progress, [kind]: [...new Set([...progress[kind], id])] };
 }
 export function saveAtlasProgress(progress: AtlasProgress): boolean {
-  return writeStoredValue(ATLAS_PROGRESS_KEY, JSON.stringify(progress));
+  const existing = readStoredValue(ATLAS_PROGRESS_KEY);
+  if (existing !== null && !parseAtlasProgress(existing)) return false;
+  const encoded = JSON.stringify(progress);
+  if (!parseAtlasProgress(encoded)) return false;
+  return writeStoredValue(ATLAS_PROGRESS_KEY, encoded);
 }

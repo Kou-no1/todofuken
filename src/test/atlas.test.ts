@@ -44,6 +44,8 @@ describe("atlas progress and backup", () => {
     for (const raw of ["{","null","[]",'{"schemaVersion":2,"visited":[],"solved":[]}','{"schemaVersion":1,"visited":["bad"],"solved":[]}','{"schemaVersion":1,"visited":[],"solved":["bad"]}']) expect(parseAtlasProgress(raw)).toBeNull();
     localStorage.setItem(ATLAS_PROGRESS_KEY,"{");
     expect(loadAtlasProgress()).toEqual(emptyAtlasProgress());
+    expect(saveAtlasProgress(emptyAtlasProgress())).toBe(false);
+    expect(localStorage.getItem(ATLAS_PROGRESS_KEY)).toBe("{");
   });
   it("fails safely when localStorage is unavailable", () => {
     vi.stubGlobal("localStorage",{getItem(){throw Error("denied");},setItem(){throw Error("full");}});

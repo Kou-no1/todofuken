@@ -39,6 +39,7 @@ export function AtlasMode({ onHome, initialView = "atlas" }: { onHome: () => voi
   const [category, setCategory] = useState<AtlasCategory>("land");
   const [topicId, setTopicId] = useState(atlasTopics[0].id);
   const [progress, setProgress] = useState(loadAtlasProgress);
+  const progressRef = useRef(progress);
   const [saveMessage, setSaveMessage] = useState("");
   const [quizIndex, setQuizIndex] = useState(0);
   const [answer, setAnswer] = useState<number | null>(null);
@@ -57,13 +58,16 @@ export function AtlasMode({ onHome, initialView = "atlas" }: { onHome: () => voi
   const activeTopics = active ? atlasTopics.filter(t => t.prefectureIds.includes(active.id)) : [];
 
   const persist = (next: AtlasProgress) => {
-    const merged = mergeAtlasProgress(loadAtlasProgress(), next);
+    const merged = mergeAtlasProgress(mergeAtlasProgress(loadAtlasProgress(), progressRef.current), next);
+    progressRef.current = merged;
     setProgress(merged);
-    setSaveMessage(saveAtlasProgress(merged) ? "" : "この端末に保存できません。画面を閉じる前に保護者・先生向け画面からバックアップできます。");
+    const saved = saveAtlasProgress(merged);
+    setSaveMessage(saved ? "" : "この端末に保存できません。以前の記録形式が不明な場合も上書きしません。画面を閉じる前に保護者・先生向け画面からバックアップできます。");
+    return saved;
   };
   const pick = (id: string) => {
     setSelected(id);
-    persist(addAtlasProgress(progress, "visited", id));
+    persist(addAtlasProgress(progressRef.current, "visited", id));
   };
   const switchView = (next: View) => {
     setView(next);
@@ -79,7 +83,7 @@ export function AtlasMode({ onHome, initialView = "atlas" }: { onHome: () => voi
     setAnswer(index);
     if (index === question.answerIndex) {
       setScore(n => n + 1);
-      persist(addAtlasProgress(progress, "solved", question.id));
+      persist(addAtlasProgress(progressRef.current, "solved", question.id));
     }
     nextLock.current = false;
   };
@@ -98,9 +102,9 @@ export function AtlasMode({ onHome, initialView = "atlas" }: { onHome: () => voi
     nextLock.current = false; choiceLock.current = false;
   };
   const downloadBackup = () => {
-    const url = URL.createObjectURL(new Blob([JSON.stringify(progress, null, 2)], {type:"application/json"}));
+    const url = URL.createObjectURL(new Blob([JSON.stringify(progressRef.current, null, 2)], {type:"application/json"}));
     const anchor = document.createElement("a");
-    anchor.href = url; anchor.download = "todofuken-atlas-backup.json"; anchor.click();
+    anchor.href = url; anchor.download = "todofuken-atlas-backup.json"; document.body.appendChild(anchor); anchor.click(); anchor.remove();
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
   const importBackup = async (file?: File) => {
@@ -110,12 +114,7 @@ export function AtlasMode({ onHome, initialView = "atlas" }: { onHome: () => voi
       const incoming = parseAtlasProgress(await file.text());
       if (!incoming) throw Error("schema");
       // Merge only validated atlas keys, never replace legacy puzzle/handwriting records.
-      setProgress(current => {
-        const merged = mergeAtlasProgress(mergeAtlasProgress(loadAtlasProgress(), current), incoming);
-        return merged;
-      });
-      const merged = mergeAtlasProgress(mergeAtlasProgress(loadAtlasProgress(), progress), incoming);
-      setSaveMessage(saveAtlasProgress(merged) ? "図鑑の記録を追加しました。" : "保存できませんでした。記録はこの画面に残っています。");
+      if (persist(incoming)) setSaveMessage("図鑑の記録を追加しました。");
     } catch { setSaveMessage("読み込めないファイルです。元の記録は変えていません。"); }
     finally { if (fileRef.current) fileRef.current.value = ""; }
   };
