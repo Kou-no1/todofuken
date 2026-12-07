@@ -20,8 +20,13 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: npm run build:pages
-      - run: npm install --no-save --package-lock=false playwright
-      - run: npx playwright install --with-deps chromium
+      - name: Install isolated browser test tools
+        run: |
+          npm install --prefix "$RUNNER_TEMP/atlas-browser" --no-save --package-lock=false playwright
+          "$RUNNER_TEMP/atlas-browser/node_modules/.bin/playwright" install --with-deps chromium
+          echo "BROWSER_NODE_MODULES=$RUNNER_TEMP/atlas-browser/node_modules" >> "$GITHUB_ENV"
+      - name: Inspect dependency security advisories
+        run: npm audit --json > npm-audit.json || true
       - name: Browser regression checks
         run: |
           npm run dev -- --port 5174 > /tmp/todofuken-vite.log 2>&1 &
@@ -37,5 +42,7 @@ jobs:
         if: always()
         with:
           name: rebuild-qa
-          path: artifacts/qa/
+          path: |
+            artifacts/qa/
+            npm-audit.json
           if-no-files-found: ignore
