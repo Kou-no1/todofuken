@@ -91,8 +91,9 @@ try {
     await page.locator(".gallery-card").filter({hasText:"おっきりこみ"}).click();
     assert.match(await page.locator(".gallery-detail").textContent(),/小麦麺/);
     assert.equal(await page.locator(".gallery-detail").evaluate(el=>document.activeElement===el),true);
-    assert.ok(await page.locator(".atlas-body").evaluate(el=>el.scrollWidth<=el.clientWidth+1));
     await page.screenshot({path:`${out}/gallery-${width}.png`});
+    const galleryLayout=await page.locator(".atlas-body").evaluate(el=>({width:el.clientWidth,scrollWidth:el.scrollWidth,overflow:[...el.querySelectorAll(".journey-gallery *")].map(node=>({tag:node.tagName,cls:typeof node.className==="string"?node.className:"",right:node.getBoundingClientRect().right,left:node.getBoundingClientRect().left,width:node.getBoundingClientRect().width})).filter(item=>item.right>el.getBoundingClientRect().right+1||item.left<el.getBoundingClientRect().left-1).slice(0,12)}));
+    assert.ok(galleryLayout.scrollWidth<=galleryLayout.width+1,JSON.stringify(galleryLayout));
     await page.getByRole("button",{name:"閉じる",exact:true}).click();
     await page.locator(".atlas-footer button").click();
     const downloadPromise=page.waitForEvent("download");

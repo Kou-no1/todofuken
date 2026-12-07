@@ -192,3 +192,14 @@
 .gallery-empty {padding:24px;text-align:center;background:#f4f7f9;border-radius:12px;}
 @media(max-width:600px){.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}.gallery-card{padding:10px;}.gallery-card strong{font-size:1rem;}.journey-art-thumb img{height:90px;}}
 @media(max-width:350px){.gallery-grid{grid-template-columns:1fr;}.gallery-card{min-height:116px;}}
+
+/* Narrow screens: allow Japanese text and controls to wrap instead of forcing
+   the gallery detail to exceed the content area. */
+.journey-gallery,.journey-gallery .gallery-filters,.journey-gallery .gallery-detail,.journey-gallery .gallery-hero,.journey-gallery .gallery-query,.journey-gallery .gallery-query>div,.journey-gallery .gallery-grid {width:100%;min-width:0;max-width:100%;}
+.journey-gallery button,.journey-gallery h3,.journey-gallery .gallery-summary>* , .journey-gallery .gallery-detail-top>* {min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;}
+.journey-gallery .gallery-query input {width:0;min-width:0;flex:1 1 0;}
+.journey-gallery .gallery-detail .atlas-options {display:grid;grid-template-columns:minmax(0,1fr);}
+.journey-gallery .gallery-detail .atlas-options button {width:100%;margin:0;}
+.journey-gallery .gallery-card-top>span:last-child {min-width:0;overflow-wrap:anywhere;}
+@media(min-width:601px){.journey-gallery .gallery-detail .atlas-options {grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:380px){.journey-gallery .gallery-hero,.journey-gallery .gallery-detail {padding:12px;} .journey-gallery .gallery-summary {display:grid;grid-template-columns:minmax(0,1fr);} .journey-gallery .gallery-detail .atlas-options button {font-size:.85rem;padding:10px 8px;}}
