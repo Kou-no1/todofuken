@@ -1,10 +1,11 @@
 import { prefectureById } from "../data/prefectures";
 import { atlasTopics } from "../data/atlasTopics";
+import { regionalStudy, foodMissionId } from "../data/regionalStudy";
 import { readStoredValue, writeStoredValue } from "./storage";
 
 export const ATLAS_PROGRESS_KEY = "pref-puzzle:atlas:v1";
 export type AtlasProgress = { schemaVersion: 1; visited: string[]; solved: string[] };
-const topicIds = new Set(atlasTopics.map(topic => topic.id));
+const topicIds = new Set([...atlasTopics.map(topic => topic.id), ...regionalStudy.map(r=>foodMissionId(r.id))]);
 
 export function emptyAtlasProgress(): AtlasProgress {
   return { schemaVersion: 1, visited: [], solved: [] };

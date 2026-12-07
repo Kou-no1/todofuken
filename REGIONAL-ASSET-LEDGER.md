@@ -1,0 +1,52 @@
+# Phase 2 郷土食イラスト制作台帳（未制作）
+2026-12-07。food-<prefectureId>を不変IDとしてデータと紐付ける。以下は制作予定であり、生成画像や販売可能原本ではない。料理の名称は2018年インバウンド対応ガイドブックの地域例。形・器・食材・地域差の確認は各県の公式資料で個別に行う。写真の模写・他教材や公式写真の流用は禁止。
+統一仕様案：GPT Imagesで児童向けのオリジナル精細水彩／博物画風、背景白、料理1点のみ、文字・地図・県名・数字なし、統一照明、器と料理の全体が収まる構図。各画像の出典・生成日・実寸ピクセル数・商用可否・監修状態を記録。アプリ用WebPと原本を別管理。高精細原本は公開GitHubに入れない。食品安全上、ふぐ料理や生魚の家庭調理手順は扱わない。
+| assetId | 県ID | 題材 | 状態 |
+|---|---|---|---|
+| food-hokkaido | hokkaido | 石狩鍋 | 未制作・資料照合待ち |
+| food-aomori | aomori | いちご煮 | 未制作・資料照合待ち |
+| food-iwate | iwate | わんこそば | 未制作・資料照合待ち |
+| food-miyagi | miyagi | ずんだ餅 | 未制作・資料照合待ち |
+| food-akita | akita | きりたんぽ | 未制作・資料照合待ち |
+| food-yamagata | yamagata | いも煮 | 未制作・資料照合待ち |
+| food-fukushima | fukushima | こづゆ | 未制作・資料照合待ち |
+| food-ibaraki | ibaraki | あんこうのどぶ汁 | 未制作・資料照合待ち |
+| food-tochigi | tochigi | しもつかれ | 未制作・資料照合待ち |
+| food-gunma | gunma | おっきりこみ | 未制作・資料照合待ち |
+| food-saitama | saitama | 中津川いも田楽 | 未制作・資料照合待ち |
+| food-chiba | chiba | 祭りずし | 未制作・資料照合待ち |
+| food-tokyo | tokyo | 深川めし | 未制作・資料照合待ち |
+| food-kanagawa | kanagawa | 生しらす丼 | 未制作・資料照合待ち |
+| food-niigata | niigata | のっぺ | 未制作・資料照合待ち |
+| food-toyama | toyama | ます寿司 | 未制作・資料照合待ち |
+| food-ishikawa | ishikawa | じぶ煮 | 未制作・資料照合待ち |
+| food-fukui | fukui | へしこ | 未制作・資料照合待ち |
+| food-yamanashi | yamanashi | ほうとう | 未制作・資料照合待ち |
+| food-nagano | nagano | おやき | 未制作・資料照合待ち |
+| food-gifu | gifu | 朴葉ずし | 未制作・資料照合待ち |
+| food-shizuoka | shizuoka | 桜えびのかき揚げ | 未制作・資料照合待ち |
+| food-aichi | aichi | ひつまぶし | 未制作・資料照合待ち |
+| food-mie | mie | 手こねずし | 未制作・資料照合待ち |
+| food-shiga | shiga | ふなずし | 未制作・資料照合待ち |
+| food-kyoto | kyoto | ちりめん山椒 | 未制作・資料照合待ち |
+| food-osaka | osaka | お好み焼き | 未制作・資料照合待ち |
+| food-hyogo | hyogo | 鯛めし | 未制作・資料照合待ち |
+| food-nara | nara | 柿の葉ずし | 未制作・資料照合待ち |
+| food-wakayama | wakayama | めはりずし | 未制作・資料照合待ち |
+| food-tottori | tottori | こも豆腐 | 未制作・資料照合待ち |
+| food-shimane | shimane | しじみ汁 | 未制作・資料照合待ち |
+| food-okayama | okayama | ままかり寿司 | 未制作・資料照合待ち |
+| food-hiroshima | hiroshima | 牡蠣の土手鍋 | 未制作・資料照合待ち |
+| food-yamaguchi | yamaguchi | ふぐ料理 | 未制作・資料照合待ち |
+| food-tokushima | tokushima | でこまわし | 未制作・資料照合待ち |
+| food-kagawa | kagawa | さぬきうどん | 未制作・資料照合待ち |
+| food-ehime | ehime | 法楽焼 | 未制作・資料照合待ち |
+| food-kochi | kochi | 鰹のたたき | 未制作・資料照合待ち |
+| food-fukuoka | fukuoka | 水炊き | 未制作・資料照合待ち |
+| food-saga | saga | 呼子いかの活きづくり | 未制作・資料照合待ち |
+| food-nagasaki | nagasaki | ちゃんぽん | 未制作・資料照合待ち |
+| food-kumamoto | kumamoto | からしれんこん | 未制作・資料照合待ち |
+| food-oita | oita | やせうま | 未制作・資料照合待ち |
+| food-miyazaki | miyazaki | チキン南蛮 | 未制作・資料照合待ち |
+| food-kagoshima | kagoshima | さつまあげ | 未制作・資料照合待ち |
+| food-okinawa | okinawa | ゴーヤチャンプル | 未制作・資料照合待ち |
