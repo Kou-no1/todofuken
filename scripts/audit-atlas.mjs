@@ -105,7 +105,7 @@ try {
     assert.equal(backup.solved.filter(id=>id.startsWith("craft-")).length,1);
     assert.equal(backup.solved.filter(id=>id.startsWith("place-")).length,1);
     assert.equal(backup.solved.filter(id=>id.startsWith("food-")).length,1);
-    await page.locator('input[type="file"]').setInputFiles({name:"backup.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify({schemaVersion:1,visited:["osaka"],solved:[]}))});
+    await page.locator('#atlas-backup-file').setInputFiles({name:"backup.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify({schemaVersion:1,visited:["osaka"],solved:[]}))});
     await page.waitForSelector(".atlas-notice");
     assert.match(await page.locator(".atlas-notice").textContent(),/追加しました/);
     const record=await page.evaluate(()=>JSON.parse(localStorage.getItem("pref-puzzle:atlas:v1")));
@@ -117,7 +117,7 @@ try {
     await page.locator(".atlas-adult-entry").click();
     assert.equal(await page.locator(".atlas-guide").count(),1);
     await page.locator(".art-review summary").click();
-    const fixture=Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aZp0AAAAASUVORK5CYII=","base64");
+    const fixture=Buffer.from(await page.evaluate(()=>{const c=document.createElement("canvas");c.width=24;c.height=24;const ctx=c.getContext("2d");ctx.fillStyle="#e8d6aa";ctx.fillRect(0,0,24,24);return c.toDataURL("image/png").split(",")[1];}),"base64");
     await page.locator("#art-review-file").setInputFiles({name:"qa-preview.png",mimeType:"image/png",buffer:fixture});
     await page.locator(".art-review-result").waitFor();
     await page.getByRole("button",{name:"試作画像を拡大"}).click();

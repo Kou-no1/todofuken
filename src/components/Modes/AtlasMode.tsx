@@ -9,7 +9,8 @@ import { journeyCounts, type JourneyCourse } from "../../utils/journeyMission";
 import { JourneyGallery } from "./JourneyGallery";
 import { ArtworkReview } from "./ArtworkReview";
 
-type View = "atlas" | "themes" | "quiz" | "guide" | "compare" | "food" | "gallery";
+export type AtlasView = "atlas" | "themes" | "quiz" | "guide" | "compare" | "food" | "gallery";
+type View = AtlasView;
 const views = [
   { id: "atlas", name: "47都道府県ずかん", desc: "名前・形・県庁所在地" },
   { id: "themes", name: "テーマ地図", desc: "地形・農業・工業" },
@@ -43,7 +44,7 @@ export function AtlasMode({ onHome, initialView = "atlas" }: { onHome: () => voi
   const [view, setView] = useState<View>(initialView);
   const [region, setRegion] = useState("all");
   const [selected, setSelected] = useState<string>();
-  const [journeyCourse,setJourneyCourse]=useState<JourneyCourse>("food");
+  const [journeyCourse,setJourneyCourse]=useState<JourneyCourse>(initialView==="food"?"mixed":"food");
   const [category, setCategory] = useState<AtlasCategory>("land");
   const [topicId, setTopicId] = useState(atlasTopics[0].id);
   const [progress, setProgress] = useState(loadAtlasProgress);
@@ -200,7 +201,7 @@ export function AtlasMode({ onHome, initialView = "atlas" }: { onHome: () => voi
         <h3>家庭や授業での使い方</h3><ol><li>まず地方別「覚えるモード」で形と場所を確かめる。</li><li>日本地図ずかんで県名・県庁所在地を見て、テーマ地図の特色を比べる。</li><li>紙に考えを書き、パズルや地理ミッションで振り返る。速さだけで評価しない。</li></ol>
         <h3>図鑑の学習記録</h3><p>「見た都道府県」は選択した県の数、「正解したミッション」はテーマ問題のうち一度でも正解した数、「旅のスタンプ」は郷土食・伝統的工芸品・名所や文化の問題に正解した種類数（各47、計141）です。定着度や成績を判定するものではありません。端末内だけに保存し、外部には送信しません。</p>
         <p>下のバックアップには新しい図鑑の記録だけが含まれます。既存のパズル・なぞり書き・タイム記録は対象外です。復元は加算方式で既存図鑑記録を消しません。</p>
-        <div className="atlas-options"><button type="button" onClick={downloadBackup}>図鑑記録を保存（JSON）</button><button type="button" onClick={() => fileRef.current?.click()}>図鑑記録を読み込む</button><input ref={fileRef} type="file" accept=".json,application/json" hidden onChange={e => void importBackup(e.target.files?.[0])}/></div>
+        <div className="atlas-options"><button type="button" onClick={downloadBackup}>図鑑記録を保存（JSON）</button><button type="button" onClick={() => fileRef.current?.click()}>図鑑記録を読み込む</button><input id="atlas-backup-file" ref={fileRef} type="file" accept=".json,application/json" hidden onChange={e => void importBackup(e.target.files?.[0])}/></div>
         <h3>紙とデジタルの連動・無料見本</h3><p>下の1枚を印刷して、テーマ地図と合わせて学べます。紙だけで取り組めるよう、先生・保護者が読み上げるヒントも記載しています。</p>
         <div className="atlas-print-sample"><p className="atlas-kicker">まなびたね 学習パックシリーズ / 無料見本 v0.1</p><h2>日本の特色 発見シート</h2><p>地図帳や「日本地図ずかん」のテーマ地図を使おう。</p><p>1. 富士山がまたがる2つの県は？</p><div className="atlas-write-line"/><p>2. 琵琶湖がある県は？</p><div className="atlas-write-line"/><p>3. 津軽地方のりんごづくりを紹介した県は？</p><div className="atlas-write-line"/><p>4. 県境や地形とくらしの関係について、気づいたことを書こう。</p><div className="atlas-write-line atlas-write-tall"/><details><summary>保護者・先生用の答えとヒント</summary><p>1. 山梨県・静岡県　2. 滋賀県　3. 青森県。4は理由や気づきを自由に記述。ヒント：地図帳で山と湖、県境の位置を確認し、身近な産地表示も見てみましょう。</p></details></div>
         <button type="button" className="atlas-primary" onClick={() => window.print()}>無料見本を印刷</button>

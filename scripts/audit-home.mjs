@@ -1,0 +1,41 @@
+import assert from "node:assert/strict";
+import fs from "node:fs/promises";
+import {openBrowser,dismissOnboarding} from "./browser-helpers.mjs";
+const browser=await openBrowser();
+const out="artifacts/qa";
+await fs.mkdir(out,{recursive:true});
+const base=process.env.APP_URL??"http://127.0.0.1:5174/";
+try{
+ for(const [width,height] of [[320,640],[390,844],[768,1024],[1024,768],[1440,900],[844,390]]){
+  const context=await browser.newContext({viewport:{width,height},reducedMotion:"reduce"});
+  await context.addInitScript(()=>{if(!sessionStorage.getItem("home-fixture")){sessionStorage.setItem("home-fixture","1");localStorage.setItem("pref-puzzle:atlas:v1",JSON.stringify({schemaVersion:1,visited:["gunma","tokyo"],solved:["food-gunma","craft-gunma","place-gunma","food-tokyo","land-fuji"]}));}});
+  const page=await context.newPage();const errors=[];page.on("pageerror",error=>errors.push(error.message));
+  await page.goto(base);await dismissOnboarding(page);
+  const home=page.locator(".flagship-home");
+  await home.waitFor();
+  assert.equal(await page.locator(".flagship-map path").count(),47);
+  assert.equal(await page.locator(".flagship-map-complete").count(),1);
+  assert.match(await page.locator(".flagship-stat").nth(0).textContent(),/2 \/ 47/);
+  assert.match(await page.locator(".flagship-stat").nth(1).textContent(),/4 \/ 141/);
+  assert.match(await page.locator(".flagship-stat").nth(2).textContent(),/1 \/ 47/);
+  assert.equal(await page.locator(".mode-card").count(),6);
+  const layout=await home.evaluate(el=>({width:el.clientWidth,scroll:el.scrollWidth,bodyWidth:document.body.scrollWidth,viewport:innerWidth}));
+  assert.ok(layout.scroll<=layout.width+1&&layout.bodyWidth<=layout.viewport+1,JSON.stringify(layout));
+  await page.screenshot({path:`${out}/flagship-home-${width}x${height}.png`});
+  await page.locator(".flagship-start").click();
+  assert.equal(await page.locator("#flagship-puzzle-title").evaluate(el=>el===document.activeElement),true);
+  assert.ok(await page.locator("#flagship-puzzle-title").evaluate(el=>el.getBoundingClientRect().top>=0&&el.getBoundingClientRect().top<innerHeight));
+  for(const [view,selector] of [["atlas",".atlas-pref-list"],["food",".regional-journey"],["gallery",".journey-gallery"],["compare",".regional-compare"],["themes",".atlas-topic-list"],["quiz",".atlas-quiz"]]){
+    await page.locator(`.flagship-home [data-view="${view}"]`).click();
+    await page.locator(selector).waitFor();
+    if(view==="food")assert.match(await page.locator(".regional-passport-count").textContent(),/4 \/ 141/);
+    await page.getByRole("button",{name:"← ホーム",exact:true}).click();
+    await home.waitFor();
+  }
+  assert.equal(await page.locator(".mode-card").count(),6);
+  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem("pref-puzzle:atlas:v1"))),{schemaVersion:1,visited:["gunma","tokyo"],solved:["food-gunma","craft-gunma","place-gunma","food-tokyo","land-fuji"]});
+  assert.deepEqual(errors,[]);
+  console.log("Flagship home audit passed "+width+"x"+height);
+  await context.close();
+ }
+}finally{await browser.close();}

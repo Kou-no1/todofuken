@@ -4,6 +4,12 @@ import { loadBestTime } from "../../hooks/useBestTime";
 import { formatClock } from "../../utils/timeFormat";
 import { useDialogFocus } from "../../hooks/useDialogFocus";
 import { getJapanDateKey, getReviewPrefectureIds } from "../../utils/learningProgress";
+import { loadAtlasProgress } from "../../utils/atlasProgress";
+import { journeyCounts } from "../../utils/journeyMission";
+import { prefectures, JAPAN_BBOX } from "../../data/prefectures";
+import { getRegionColor } from "../../data/regionColors";
+import type { AtlasView } from "./AtlasMode";
+import "../../styles/flagship-home.css";
 
 type ModeCardProps = {
   className: string;
@@ -29,7 +35,7 @@ type ModeSelectProps = {
   onDaily: () => void;
   onReview: () => void;
   onHandwriting: () => void;
-  onAtlas: () => void;
+  onAtlas: (view?: AtlasView) => void;
   onAdultGuide: () => void;
 };
 
@@ -180,6 +186,11 @@ export function ModeSelect({
   const launchTimerRef = useRef<number | null>(null);
   const isLaunchLockedRef = useRef(false);
   const onboardingStartRef = useRef<HTMLButtonElement | null>(null);
+  const puzzleHeadingRef = useRef<HTMLHeadingElement | null>(null);
+  const atlasProgress = loadAtlasProgress();
+  const discovery = journeyCounts(atlasProgress.solved);
+  const visited = new Set(atlasProgress.visited);
+  const jumpToPuzzle = () => { puzzleHeadingRef.current?.focus({preventScroll:true}); puzzleHeadingRef.current?.scrollIntoView({block:"start",behavior:"instant"}); };
 
   useEffect(() => {
     const updateDate = () => setToday(getJapanDateKey());
@@ -213,6 +224,7 @@ export function ModeSelect({
       return;
     }
 
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { action(); return; }
     isLaunchLockedRef.current = true;
     launchActionRef.current = action;
     setLaunchingMode(modeId);
@@ -260,55 +272,99 @@ export function ModeSelect({
   };
 
   return (
-    <main className="home-screen">
+    <main className="home-screen flagship-home">
       {showOnboarding ? <OnboardingOverlay onClose={closeOnboarding} startButtonRef={onboardingStartRef} /> : null}
-      <section className="home-hero" aria-labelledby="home-title">
-        <p className="hero-catch">パズルで覚える！</p>
-        <h1 id="home-title">都道府県</h1>
-        <p className="hero-copy">形を見て、場所を思い出して、都道府県を覚えよう！</p>
-        <button type="button" className="onboarding-replay-button" onClick={() => setShowOnboarding(true)}>
-          遊び方をもう一回
-        </button>
+      <div className="flagship-content">
+      <header className="flagship-topbar">
+        <div className="flagship-brand"><span>まなびたね</span><small>地球探検シリーズ</small></div>
+        <button type="button" className="flagship-help" onClick={() => setShowOnboarding(true)}>遊び方をもう一回</button>
+      </header>
+      <section className="flagship-hero" aria-labelledby="home-title">
+        <div className="flagship-hero-copy">
+          <p className="flagship-eyebrow">JAPAN DISCOVERY ATLAS</p>
+          <h1 id="home-title"><ruby>都道府県<rt>とどうふけん</rt></ruby><span>パズル</span></h1>
+          <p className="flagship-subtitle">日本地理大図鑑</p>
+          <p className="flagship-intro">47都道府県を、遊んで、調べて、旅しよう。</p>
+          <button type="button" className="flagship-start" onClick={jumpToPuzzle}>パズルを選ぶ <span aria-hidden="true">↓</span></button>
+        </div>
+        <div className="flagship-map-wrap">
+          <svg className="flagship-map" viewBox={`${JAPAN_BBOX.x-20} ${JAPAN_BBOX.y-20} ${JAPAN_BBOX.width+40} ${JAPAN_BBOX.height+40}`} aria-hidden="true">
+            {prefectures.map(p=><path key={p.id} d={p.path} fill={getRegionColor(p.regionId).main} className={discovery.prefectureCounts[p.id]===3?"flagship-map-complete":visited.has(p.id)?"flagship-map-visited":"flagship-map-unvisited"} vectorEffect="non-scaling-stroke"/>)}
+          </svg>
+          <span className="flagship-map-note">6地方・47都道府県<br/>学習用の簡略地図</span>
+        </div>
+        <div className="flagship-progress" aria-label="自分の学習記録">
+          <div className="flagship-stat"><span>ずかんで見た県</span><strong>{atlasProgress.visited.length}<small> / 47</small></strong><progress value={atlasProgress.visited.length} max={47} aria-label="図鑑で見た都道府県数"/></div>
+          <div className="flagship-stat"><span>旅のスタンプ</span><strong>{discovery.total}<small> / 141</small></strong><progress value={discovery.total} max={141} aria-label="旅で獲得したスタンプ数"/></div>
+          <div className="flagship-stat"><span>3つ集めた県</span><strong>{discovery.complete}<small> / 47</small></strong><progress value={discovery.complete} max={47} aria-label="3種類のスタンプを獲得した都道府県数"/></div>
+        </div>
       </section>
-
-      <section className="mode-grid" aria-label="モードを選ぶ">
-        <section className="learning-shortcuts" aria-label="今日の練習">
-          <button type="button" className="learning-shortcut daily-shortcut"
-            disabled={launchingMode !== null}
-            onClick={() => startLaunch("daily", onDaily)}>
-            <span aria-hidden="true">☀️</span>
-            <span><strong>今日の5県</strong><small>{dailyBest ? `今日もクリア！ ベスト ${formatClock(dailyBest.bestTimeSeconds)}` : "毎日かわる5ピースにちょうせん"}</small></span>
-            <span className="shortcut-arrow" aria-hidden="true">→</span>
+      <section className="flagship-section" aria-labelledby="flagship-explore-title">
+        <div className="flagship-section-title"><p>EXPLORE JAPAN</p><h2 id="flagship-explore-title">何を学ぶ？</h2><span>大きなカードを押すと、すぐに始められるよ。</span></div>
+        <div className="flagship-destinations">
+          <button type="button" className="home-destination destination-puzzle" data-view="puzzle" disabled={launchingMode!==null} onClick={jumpToPuzzle}>
+            <span className="destination-visual" aria-hidden="true"><svg viewBox="0 0 160 96"><g transform="translate(0 -1)"><path d="M12 12h39v13c0 9 16 9 16 0V12h35v29H88c-9 0-9 16 0 16h14v28H67V73c0-9-16-9-16 0v12H12V57h12c9 0 9-16 0-16H12z" fill="currentColor" opacity=".92"/><path d="M117 12h31v29h-10c-9 0-9 16 0 16h10v28h-31V57h-10c-9 0-9-16 0-16h10z" fill="currentColor" opacity=".45"/></g></svg></span>
+            <strong>パズルでおぼえる</strong><span>形・名前・場所の練習</span><small>全国・地方別 / 6つのモード</small><span className="destination-arrow" aria-hidden="true">↘</span>
           </button>
-          <button type="button" className="learning-shortcut review-shortcut"
-            disabled={reviewCount === 0 || launchingMode !== null}
-            onClick={() => startLaunch("review", onReview)}>
-            <span aria-hidden="true">🧭</span>
-            <span><strong>もう一回練習</strong><small>{reviewCount > 0 ? `ふくしゅう ${reviewCount}県 · 5県ずつ` : "まちがえた県がここに集まるよ"}</small></span>
-            <span className="shortcut-arrow" aria-hidden="true">→</span>
+          <button type="button" className="home-destination destination-atlas atlas-shortcut" data-view="atlas" disabled={launchingMode!==null} onClick={()=>startLaunch("atlas",()=>onAtlas("atlas"))}>
+            <span className="destination-visual destination-map" aria-hidden="true"><svg viewBox={`${JAPAN_BBOX.x-20} ${JAPAN_BBOX.y-20} ${JAPAN_BBOX.width+40} ${JAPAN_BBOX.height+40}`}>{prefectures.map(p=><path key={p.id} d={p.path} fill={getRegionColor(p.regionId).main} stroke="#315e74" strokeWidth="1" vectorEffect="non-scaling-stroke"/>)}</svg></span>
+            <strong>都道府県ずかん</strong><span>県庁所在地・農業・文化</span><small>47県の特色を調べる</small><span className="destination-arrow" aria-hidden="true">→</span>
           </button>
-          <button type="button" className="learning-shortcut handwriting-shortcut"
-            disabled={launchingMode !== null}
-            onClick={() => startLaunch("handwriting", onHandwriting)}>
-            <span aria-hidden="true">✏️</span>
-            <span><strong>漢字のなぞりがき</strong><small>県名・市名を1文字ずつ練習</small></span>
-            <span className="shortcut-arrow" aria-hidden="true">→</span>
+          <button type="button" className="home-destination destination-journey" data-view="food" disabled={launchingMode!==null} onClick={()=>startLaunch("food",()=>onAtlas("food"))}>
+            <span className="destination-visual destination-passport" aria-hidden="true"><span>日本一周</span><span className="destination-stamp">食</span><span className="destination-stamp">技</span><span className="destination-stamp">旅</span></span>
+            <strong>日本一周の旅</strong><span>食・工芸・名所をめぐる</span><small>スタンプ {discovery.total}/141</small><span className="destination-arrow" aria-hidden="true">→</span>
           </button>
-          <button type="button" className="learning-shortcut atlas-shortcut" disabled={launchingMode !== null} onClick={() => startLaunch("atlas", onAtlas)}>
-            <span aria-hidden="true">🗾</span><span><strong>日本地図ずかん</strong><small>47都道府県・地形・産業をたんけん</small></span><span className="shortcut-arrow" aria-hidden="true">→</span>
+          <button type="button" className="home-destination destination-gallery" data-view="gallery" disabled={launchingMode!==null} onClick={()=>startLaunch("gallery",()=>onAtlas("gallery"))}>
+            <span className="destination-visual destination-card-stack" aria-hidden="true"><span>食</span><span>技</span><span>旅</span></span>
+            <strong>発見カード図鑑</strong><span>全国の食・工芸・名所</span><small>141種類を自由に調べる</small><span className="destination-arrow" aria-hidden="true">→</span>
           </button>
-        </section>
+        </div>
+        <div className="flagship-secondary">
+          <button type="button" data-view="compare" disabled={launchingMode!==null} onClick={()=>startLaunch("compare",()=>onAtlas("compare"))}><span className="secondary-visual secondary-bars" aria-hidden="true"><i/><i/><i/></span><span><strong>農業をくらべる</strong><small>2県のデータを比較</small></span><span aria-hidden="true">→</span></button>
+          <button type="button" data-view="themes" disabled={launchingMode!==null} onClick={()=>startLaunch("themes",()=>onAtlas("themes"))}><span className="secondary-visual" aria-hidden="true">地</span><span><strong>テーマ地図</strong><small>地形・農業・工業の例</small></span><span aria-hidden="true">→</span></button>
+          <button type="button" data-view="quiz" disabled={launchingMode!==null} onClick={()=>startLaunch("quiz",()=>onAtlas("quiz"))}><span className="secondary-visual" aria-hidden="true">問</span><span><strong>地理ミッション</strong><small>学んだことを確かめる</small></span><span aria-hidden="true">→</span></button>
+        </div>
+      </section>
+      <section className="flagship-section" aria-labelledby="flagship-daily-title">
+        <div className="flagship-section-title"><p>YOUR PRACTICE</p><h2 id="flagship-daily-title">今日の練習</h2><span>少しずつ、じぶんのペースで。</span></div>
+        <div className="learning-shortcuts flagship-shortcuts" aria-label="練習のショートカット">
+          <button type="button" className="learning-shortcut daily-shortcut" disabled={launchingMode !== null} onClick={() => startLaunch("daily", onDaily)}>
+            <span className="practice-mark" aria-hidden="true">5</span><span><strong>今日の5県</strong><small>{dailyBest ? `今日もクリア！ ベスト ${formatClock(dailyBest.bestTimeSeconds)}` : "毎日かわる5ピースにちょうせん"}</small></span><span className="shortcut-arrow" aria-hidden="true">→</span>
+          </button>
+          <button type="button" className="learning-shortcut review-shortcut" disabled={reviewCount === 0 || launchingMode !== null} onClick={() => startLaunch("review", onReview)}>
+            <span className="practice-mark" aria-hidden="true">復</span><span><strong>もう一回練習</strong><small>{reviewCount > 0 ? `ふくしゅう ${reviewCount}県 · 5県ずつ` : "まちがえた県がここに集まるよ"}</small></span><span className="shortcut-arrow" aria-hidden="true">→</span>
+          </button>
+          <button type="button" className="learning-shortcut handwriting-shortcut" disabled={launchingMode !== null} onClick={() => startLaunch("handwriting", onHandwriting)}>
+            <span className="practice-mark" aria-hidden="true">字</span><span><strong>漢字のなぞりがき</strong><small>県名・市名を1文字ずつ練習</small></span><span className="shortcut-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </section>
+      <section className="flagship-section flagship-puzzles" aria-labelledby="flagship-puzzle-title">
+        <div className="flagship-section-title"><p>PUZZLE & QUIZ</p><h2 ref={puzzleHeadingRef} tabIndex={-1} id="flagship-puzzle-title">パズル・県庁所在地</h2><span>はじめてなら地方で覚えるモードから。慣れたらタイムアタックへ。</span></div>
+        <div className="mode-grid" aria-label="パズル・県庁所在地のモードを選ぶ">
         <ModeCard
-          className="mode-card primary-mode mode-red"
-          emoji="⏱️"
-          label="ハードモード"
-          title="全国47ピース"
-          description="いろわけなしでじぶんのベストにちょうせん"
-          meta={nationalBest ? `ベスト ${formatClock(nationalBest.bestTimeSeconds)}` : "しょうごうあり"}
+          className="mode-card mode-orange"
+          emoji="🌈"
+          label="地方で覚える"
+          title="少しずつ練習"
+          description="赤いガイドつきで地方ごとに覚える"
+          meta="北海道・東北から九州・沖縄まで"
           isLaunchLocked={launchingMode !== null}
-          isLaunching={launchingMode === "national-hard-time-attack"}
+          isLaunching={launchingMode === "region-learn"}
           onLaunchAnimationEnd={finishLaunch}
-          onClick={() => startLaunch("national-hard-time-attack", onNationalTimeAttack)}
+          onClick={() => startLaunch("region-learn", onRegionLearn)}
+        />
+        <ModeCard
+          className="mode-card mode-green"
+          emoji="🧭"
+          label="覚えるモード"
+          title="全国を練習"
+          description="赤いガイドを見ながら形と場所を覚える"
+          meta={learnBest ? `練習ベスト ${formatClock(learnBest.bestTimeSeconds)}` : "ゆっくり練習"}
+          isLaunchLocked={launchingMode !== null}
+          isLaunching={launchingMode === "national-learn"}
+          onLaunchAnimationEnd={finishLaunch}
+          onClick={() => startLaunch("national-learn", onNationalLearn)}
         />
         <ModeCard
           className="mode-card mode-orange"
@@ -324,16 +380,16 @@ export function ModeSelect({
           onClick={() => startLaunch("national-color-time-attack", onNationalColorTimeAttack)}
         />
         <ModeCard
-          className="mode-card mode-green"
-          emoji="🧭"
-          label="覚えるモード"
-          title="全国を練習"
-          description="赤いガイドを見ながら形と場所を覚える"
-          meta={learnBest ? `練習ベスト ${formatClock(learnBest.bestTimeSeconds)}` : "ゆっくり練習"}
+          className="mode-card primary-mode mode-red"
+          emoji="⏱️"
+          label="ハードモード"
+          title="全国47ピース"
+          description="いろわけなしでじぶんのベストにちょうせん"
+          meta={nationalBest ? `ベスト ${formatClock(nationalBest.bestTimeSeconds)}` : "しょうごうあり"}
           isLaunchLocked={launchingMode !== null}
-          isLaunching={launchingMode === "national-learn"}
+          isLaunching={launchingMode === "national-hard-time-attack"}
           onLaunchAnimationEnd={finishLaunch}
-          onClick={() => startLaunch("national-learn", onNationalLearn)}
+          onClick={() => startLaunch("national-hard-time-attack", onNationalTimeAttack)}
         />
         <ModeCard
           className="mode-card mode-blue"
@@ -346,18 +402,6 @@ export function ModeSelect({
           isLaunching={launchingMode === "region-time-attack"}
           onLaunchAnimationEnd={finishLaunch}
           onClick={() => startLaunch("region-time-attack", onRegionTimeAttack)}
-        />
-        <ModeCard
-          className="mode-card mode-orange"
-          emoji="🌈"
-          label="地方で覚える"
-          title="少しずつ練習"
-          description="赤いガイドつきで地方ごとに覚える"
-          meta="北海道・東北から九州・沖縄まで"
-          isLaunchLocked={launchingMode !== null}
-          isLaunching={launchingMode === "region-learn"}
-          onLaunchAnimationEnd={finishLaunch}
-          onClick={() => startLaunch("region-learn", onRegionLearn)}
         />
         <ModeCard
           className="mode-card mode-purple"
@@ -376,6 +420,7 @@ export function ModeSelect({
           onLaunchAnimationEnd={finishLaunch}
           onClick={() => startLaunch("capital-quiz", onCapitalQuiz)}
         />
+        </div>
       </section>
       <footer className="home-footer">
         <span className="home-footer-tagline">「あったらいいな」をつくってる</span>
@@ -385,6 +430,7 @@ export function ModeSelect({
         </span>
         <button type="button" className="atlas-adult-entry" disabled={launchingMode !== null} onClick={onAdultGuide}>保護者・先生へ：学習のすすめ方</button>
       </footer>
+      </div>
     </main>
   );
 }

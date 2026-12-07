@@ -162,3 +162,6 @@ npm run generate:prefectures
 
 ### 原画レビューと一括取り込み
 `python scripts/import-journey-pack.py /path/to/todofuken_kanto_artwork_batch01.zip`（Pillow必要）は寸法・SHA-256・ZIP内部メタデータを検証するだけで、公開ファイルを変更しません。個別監修・権利確認を終えたIDのみ `--approve-id food-gunma --archive /private/path --review-note ... --rights-note ... --checked-at YYYY-MM-DD` を指定してローカル登録できます。原画は非公開アーカイブに置き、WebPのみ公開します。大人向け画面の制作素材の確認から端末内画像を拡大レビューできます。実画像のGitHubバイナリ登録と本番公開は未実施。
+
+## Phase 3A: 旗艦ホーム刷新（候補ブランチ）
+実データで描画する47県の地図とローカル学習進捗をトップに表示。パズル、47県図鑑、日本一周の旅、発見カード図鑑を直接選び、比較・テーマ・地理クイズにも1タップで移動。今日の5県・復習・なぞり書き・従来6カード・保護者向け案内を維持。画面全体を1つのスクロール領域として320pxから横画面まで対応。生成イラストは2原画の試作・台帳段階、ホームへの画像の組み込みは未実施。`scripts/audit-home.mjs`で6画面の導線・進捗・横幅を検証する。

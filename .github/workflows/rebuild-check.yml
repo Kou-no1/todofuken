@@ -32,6 +32,7 @@ jobs:
           npm run dev -- --port 5174 > /tmp/todofuken-vite.log 2>&1 &
           for i in {1..30}; do if curl -fsS http://127.0.0.1:5174/ >/dev/null; then break; fi; sleep 1; done
           curl -fsS http://127.0.0.1:5174/ >/dev/null
+          node scripts/audit-home.mjs
           node scripts/audit-atlas.mjs
           node scripts/audit-ui.mjs
           node scripts/audit-learning.mjs
