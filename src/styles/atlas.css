@@ -124,3 +124,33 @@
 .regional-food-choices button:disabled {cursor:default;}
 @media (max-width:600px) { .atlas-nav {grid-template-columns:1fr 1fr;} .atlas-nav button {padding:10px;} .regional-compare-grid {grid-template-columns:1fr;} .regional-stamps {grid-template-columns:repeat(2,minmax(0,1fr));} .regional-stamps button {min-height:125px;} }
 @media (max-width:350px) { .atlas-nav {grid-template-columns:1fr;} .regional-picker {grid-template-columns:repeat(2,minmax(0,1fr));} }
+
+/* Phase 2B: three independent course collections and mixed learning. */
+.regional-craft {background:#f5f0e8;border-color:#d6c7ae;}
+.regional-place {background:#e9f3f5;border-color:#b6d7df;}
+.regional-category {display:inline-block;border:1px solid currentColor;border-radius:7px;padding:2px 8px;font-weight:700;font-size:.8rem;}
+.journey-course-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0;}
+.journey-course-grid button {display:flex;flex-direction:column;align-items:flex-start;gap:6px;background:#fff;border:1px solid #acbec8;border-radius:16px;padding:14px;text-align:left;min-width:0;}
+.journey-course-grid small {font-size:.78rem;line-height:1.5;overflow-wrap:anywhere;}
+.journey-marker {display:grid;place-items:center;flex-shrink:0;width:38px;height:38px;border:2px solid currentColor;border-radius:10px;font-weight:900;font-size:1.2rem;}
+.marker-food {color:#875a1c;background:#fff1d8;}
+.marker-craft {color:#754b36;background:#f3e5da;}
+.marker-place {color:#135d72;background:#e5f5f7;}
+.marker-mixed {color:#264870;background:#e4ecf8;}
+.journey-course-count {font-variant-numeric:tabular-nums;font-weight:800;margin-top:auto;}
+.journey-map-layout {display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;padding:16px;background:#f5f8fb;border:1px solid #d3e0ea;border-radius:16px;}
+.journey-passport-map {width:100%;height:clamp(180px,35vh,360px);display:block;border-radius:12px;background:#e2f2f8;}
+.journey-map-piece {fill:#eee9db;stroke:#7e939f;stroke-width:.9;}
+.journey-map-piece.is-complete {fill:#efbe66;stroke:#624018;stroke-width:2.4;}
+.journey-map-piece.is-outside {opacity:.4;}
+.journey-completion {font-size:2rem;font-variant-numeric:tabular-nums;}
+.journey-region-progress {display:grid;gap:7px;margin:10px 0;}
+.journey-region-progress>div {display:grid;grid-template-columns:minmax(0,1fr) minmax(32px,1fr) auto;gap:8px;align-items:center;font-size:.8rem;}
+.journey-region-progress progress {margin:0;min-width:0;}
+.journey-actions button {margin:0;}
+.journey-mini-stamps {display:flex;flex-wrap:wrap;justify-content:center;gap:4px;}
+.journey-mini-stamps span {font-size:.75rem;border:1px dashed #7e939f;padding:3px 5px;border-radius:6px;}
+.journey-mini-stamps span.has-stamp {border:2px solid #875a1c;background:#fff2d4;}
+.atlas-monochrome .journey-map-piece.is-complete {fill:#999;stroke:#222;stroke-width:3;}
+@media(max-width:780px){.journey-course-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.journey-map-layout{grid-template-columns:1fr;}}
+@media(max-width:350px){.journey-course-grid button{padding:10px;}.journey-map-layout{padding:10px;}.journey-region-progress>div{grid-template-columns:1fr 56px auto;gap:4px;}}

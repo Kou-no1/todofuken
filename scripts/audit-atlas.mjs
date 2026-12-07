@@ -24,6 +24,8 @@ try {
     assert.match(await page.locator(".atlas-detail").textContent(),/東京都/);
     assert.match(await page.locator(".regional-agriculture").textContent(),/226億円/);
     assert.match(await page.locator(".regional-culture").textContent(),/深川めし/);
+    assert.match(await page.locator(".regional-craft").textContent(),/江戸切子/);
+    assert.match(await page.locator(".regional-place").textContent(),/浅草/);
     assert.equal(await page.locator(".atlas-map .is-selected").count(),1);
     await page.getByRole("button",{name:"関東地方",exact:true}).click();
     assert.equal(await page.locator(".atlas-pref-list button").count(),7);
@@ -64,13 +66,30 @@ try {
     await page.getByRole("button",{name:"旅の手帳にもどる"}).click();
     assert.equal(await page.locator(".regional-stamps .is-collected").count(),1);
     assert.match(await page.locator(".regional-passport-count").textContent(),/1 \/ 47/);
+    for(const kind of ["craft","place"]){
+      await page.locator(".journey-course-grid button").nth(kind==="craft"?1:2).click();
+      await page.getByRole("button",{name:"まだの問題から5問",exact:true}).click();
+      const name=await page.evaluate(async()=>{const {journeyById}=await import("/src/data/journeyCatalog.ts");return journeyById.get(document.querySelector(".regional-travel-question")?.getAttribute("data-mission-id"))?.name;});
+      assert.ok(name);
+      await page.locator(".regional-food-choices button").filter({hasText:name}).click();
+      assert.match(await page.locator(".atlas-feedback").textContent(),/スタンプ獲得/);
+      await page.getByRole("button",{name:"旅の手帳にもどる"}).click();
+      assert.match(await page.locator(".regional-passport-count").textContent(),/1 \/ 47/);
+    }
+    await page.locator(".journey-course-grid button").nth(3).click();
+    assert.match(await page.locator(".regional-passport-count").textContent(),/3 \/ 141/);
+    assert.equal(await page.locator(".journey-passport-map path").count(),47);
+    assert.ok(await page.locator(".atlas-body").evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+    await page.screenshot({path:`${out}/discovery-passport-${width}.png`});
     await page.locator(".atlas-footer button").click();
     const downloadPromise=page.waitForEvent("download");
     await page.getByRole("button",{name:"図鑑記録を保存（JSON）"}).click();
     const download=await downloadPromise;
     const backup=JSON.parse(await fs.readFile(await download.path(),"utf8"));
     assert.deepEqual(backup.visited,["tokyo"]);
-    assert.equal(backup.solved.length,6);
+    assert.equal(backup.solved.length,8);
+    assert.equal(backup.solved.filter(id=>id.startsWith("craft-")).length,1);
+    assert.equal(backup.solved.filter(id=>id.startsWith("place-")).length,1);
     assert.equal(backup.solved.filter(id=>id.startsWith("food-")).length,1);
     await page.locator('input[type="file"]').setInputFiles({name:"backup.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify({schemaVersion:1,visited:["osaka"],solved:[]}))});
     await page.waitForSelector(".atlas-notice");

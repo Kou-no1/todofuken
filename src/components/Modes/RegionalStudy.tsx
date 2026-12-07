@@ -2,7 +2,9 @@ import { useRef, useState } from "react";
 import { prefectures, prefectureById } from "../../data/prefectures";
 import { regions } from "../../data/regions";
 import { AGRICULTURE_SOURCE, FOOD_SOURCE, formatAgriculture, regionalStudyById, regionalStudy, sectorShare, type RegionalStudy } from "../../data/regionalStudy";
-import { createFoodMission, getFoodCollections, type FoodQuestion } from "../../utils/foodMission";
+import { CRAFT_SOURCE, PLACE_SOURCE, journeyKinds, journeyRecords, journeyById, journeyRecord, type JourneyKind } from "../../data/journeyCatalog";
+import { createJourneyMission, scopedJourney, journeyCounts, type JourneyCourse, type JourneyQuestion } from "../../utils/journeyMission";
+import { JAPAN_BBOX } from "../../data/prefectures";
 
 function Reading({text,reading}:{text:string;reading:string}) {
   return <ruby>{text}<rt>{reading}</rt></ruby>;
@@ -21,7 +23,7 @@ function AgricultureBars({record,scale=record.total}:{record:RegionalStudy;scale
     </div>)}
   </div>;
 }
-export function PrefectureFeatures({id,onCompare,onTravel}:{id:string;onCompare:()=>void;onTravel:()=>void}) {
+export function PrefectureFeatures({id,onCompare,onTravel}:{id:string;onCompare:()=>void;onTravel:(kind:JourneyKind)=>void}) {
   const record=regionalStudyById.get(id);
   if(!record) return null;
   return <div className="regional-pref-features">
@@ -38,8 +40,13 @@ export function PrefectureFeatures({id,onCompare,onTravel}:{id:string;onCompare:
       <h4><Reading text="郷土食" reading="きょうどしょく"/>の例</h4>
       <p className="regional-food-title"><Reading text={record.food} reading={record.reading}/></p>
       <p className="atlas-caption">地域に伝わる食文化を知ろう。ほかの地域にも同じ料理があることがあります。</p>
-      <button type="button" onClick={onTravel}>47県の食の旅へ →</button>
+      <button type="button" onClick={()=>onTravel("food")}>47県の食の旅へ →</button>
     </section>
+    {(["craft","place"] as const).map(kind=>{const entry=journeyRecord(kind,id)!;return <section key={kind} className={"regional-feature regional-"+kind}>
+      <p className="atlas-kicker">{kind==="craft"?"03 / TRADITIONAL CRAFT":"04 / LANDMARK & CULTURE"}</p>
+      <h4>{kind==="craft"?"伝統的工芸品の例":"名所・文化の例"}</h4><p className="regional-food-title"><Reading text={entry.name} reading={entry.reading}/></p>
+      <span className="regional-category">{entry.category}</span><p>{entry.summary}</p><button type="button" onClick={()=>onTravel(kind)}>{kind==="craft"?"ものづくりの旅":"名所・文化の旅"}へ →</button>
+    </section>;})}
   </div>;
 }
 export function AgricultureCompare({initialId}:{initialId?:string}) {
@@ -78,24 +85,29 @@ export function AgricultureCompare({initialId}:{initialId?:string}) {
   </section>;
 }
 
-export function FoodJourney({solved,onSolve,onExplore}:{solved:readonly string[];onSolve:(id:string)=>void;onExplore:(id:string)=>void}) {
+export function FoodJourney({solved,onSolve,onExplore,initialCourse="food"}:{solved:readonly string[];onSolve:(id:string)=>void;onExplore:(id:string)=>void;initialCourse?:JourneyCourse}) {
+  const [course,setCourse]=useState<JourneyCourse>(initialCourse);
   const [region,setRegion]=useState("all");
-  const [questions,setQuestions]=useState<FoodQuestion[]>([]);
+  const [questions,setQuestions]=useState<JourneyQuestion[]>([]);
   const [index,setIndex]=useState(0);
   const [answer,setAnswer]=useState<number|null>(null);
   const [score,setScore]=useState(0);
   const [finished,setFinished]=useState(false);
   const lock=useRef(false);
-  const collected=getFoodCollections(solved);
-  const collectedSet=new Set(collected);
+  const seen=new Set(solved);
+  const counts=journeyCounts(solved);
+  const collected=course==="mixed"?counts.total:counts.byKind[course];
+  const total=course==="mixed"?journeyRecords.length:47;
   const current=questions[index];
-  const record=current?regionalStudyById.get(current.prefectureId):undefined;
+  const record=current?journeyById.get(current.id):undefined;
   const pref=current?prefectureById.get(current.prefectureId):undefined;
   const visible=prefectures.filter(p=>region==="all"||p.regionId===region);
-  const remaining=visible.filter(p=>!collectedSet.has(p.id)).length;
+  const remaining=scopedJourney(course,region,solved,true).length;
+  const scoped=scopedJourney(course,region,solved,false).length;
+  const isCollected=(id:string)=>course==="mixed"?counts.prefectureCounts[id]===3:seen.has(course+"-"+id);
   const reset=()=>{setQuestions([]);setIndex(0);setAnswer(null);setScore(0);setFinished(false);lock.current=false;};
-  const start=(uncollectedOnly:boolean)=>{
-    const next=createFoodMission(region,solved,uncollectedOnly);
+  const start=(uncollectedOnly:boolean,limit?:number)=>{
+    const next=createJourneyMission(course,region,solved,uncollectedOnly,limit);
     if(!next.length)return;
     setQuestions(next);setIndex(0);setAnswer(null);setScore(0);setFinished(false);lock.current=false;
   };
@@ -110,36 +122,47 @@ export function FoodJourney({solved,onSolve,onExplore}:{solved:readonly string[]
     if(index===questions.length-1)setFinished(true);
     else {setIndex(i=>i+1);setAnswer(null);}
   };
-  return <section className="atlas-panel regional-journey" aria-label="47県の食の旅">
+  const margin=20;
+  return <section className="atlas-panel regional-journey" aria-label="日本一周の旅">
     <div className="regional-journey-hero">
-      <div><p className="atlas-kicker">JAPAN FOOD JOURNEY</p><h2>47県の食の旅</h2><p>その土地で紹介されている郷土食を知って、旅のスタンプを集めよう。</p></div>
-      <div className="regional-passport-count"><span>旅のスタンプ</span><strong>{collected.length}<small> / 47</small></strong></div>
+      <div><p className="atlas-kicker">JAPAN DISCOVERY PASSPORT</p><h2>日本一周の旅</h2><p>食・ものづくり・名所を学び、47都道府県の旅の手帳を完成させよう。</p></div>
+      <div className="regional-passport-count"><span>{course==="mixed"?"すべてのスタンプ":"旅のスタンプ"}</span><strong>{collected}<small> / {total}</small></strong></div>
     </div>
-    <progress value={collected.length} max={47} aria-label="集めたスタンプ"/>
+    <progress value={collected} max={total} aria-label="集めたスタンプ"/>
     {questions.length===0 ? <>
+      <div className="journey-course-grid" aria-label="旅のコース">
+        {journeyKinds.map(k=><button key={k.id} type="button" aria-pressed={course===k.id} onClick={()=>setCourse(k.id)}><span className={"journey-marker marker-"+k.id}>{k.marker}</span><strong>{k.label}</strong><small>{k.description}</small><span className="journey-course-count">{counts.byKind[k.id]} / 47</span></button>)}
+        <button type="button" aria-pressed={course==="mixed"} onClick={()=>setCourse("mixed")}><span className="journey-marker marker-mixed">全</span><strong>総合の旅</strong><small>3コースをミックス</small><span className="journey-course-count">{counts.total} / {journeyRecords.length}</span></button>
+      </div>
+      <div className="journey-map-layout">
+        <div className="journey-map-panel"><svg className="journey-passport-map" viewBox={`${JAPAN_BBOX.x-margin} ${JAPAN_BBOX.y-margin} ${JAPAN_BBOX.width+margin*2} ${JAPAN_BBOX.height+margin*2}`} aria-hidden="true">
+          {prefectures.map(p=><path key={p.id} d={p.path} className={`journey-map-piece${isCollected(p.id)?" is-complete":""}${region!=="all"&&p.regionId!==region?" is-outside":""}`} vectorEffect="non-scaling-stroke"/>)}
+        </svg><p className="atlas-caption">太い輪郭の県は選んだコースのスタンプをすべて獲得。総合の旅では3種類が必要です。</p></div>
+        <div><p className="atlas-kicker">PASSPORT</p><h3>3つのスタンプを集めた県</h3><strong className="journey-completion">{counts.complete} / 47</strong><p>まちがえてもスタンプは消えないよ。全部の県のカードをいつでも見られます。</p>
+        <div className="journey-region-progress">{regions.map(r=>{const n=r.prefectureIds.filter(id=>isCollected(id)).length;return <div key={r.id}><span>{r.name}</span><progress value={n} max={r.prefectureIds.length}/><strong>{n}/{r.prefectureIds.length}</strong></div>;})}</div></div>
+      </div>
       <RegionButtons region={region} onChange={setRegion}/>
-      <div className="atlas-options"><button className="atlas-primary" type="button" onClick={()=>start(true)} disabled={remaining===0}>まだの県に挑戦（{remaining}県）</button><button type="button" onClick={()=>start(false)}>選んだ地方の全県に挑戦（{visible.length}県）</button></div>
-      <p className="atlas-caption">まちがえてもスタンプは消えないよ。スタンプがなくても県のカードを自由に開けます。</p>
+      <div className="atlas-options journey-actions"><button className="atlas-primary" type="button" onClick={()=>start(true,5)} disabled={remaining===0}>まだの問題から5問</button><button type="button" onClick={()=>start(true)} disabled={remaining===0}>まだの県に挑戦（{remaining}{course==="mixed"?"問":"県"}）</button><button type="button" onClick={()=>start(false)}>{course==="mixed"?"選んだ地方の全問題":"選んだ地方の全県"}に挑戦（{scoped}{course==="mixed"?"問":"県"}）</button></div>
       <div className="regional-stamps" aria-label="旅の手帳">
-        {visible.map(p=><button key={p.id} type="button" className={collectedSet.has(p.id)?"is-collected":""} onClick={()=>onExplore(p.id)}>
-          <span className="regional-stamp-mark" aria-hidden="true">{collectedSet.has(p.id)?"✓":"○"}</span><strong><Reading text={p.name} reading={p.kana}/></strong>
-          <small>{collectedSet.has(p.id)?regionalStudyById.get(p.id)?.food:"図鑑でしらべる"}</small>
-          <span className="atlas-caption">{collectedSet.has(p.id)?"スタンプ獲得":"未獲得"}</span>
+        {visible.map(p=><button key={p.id} type="button" className={isCollected(p.id)?"is-collected":""} onClick={()=>onExplore(p.id)}>
+          <span className="regional-stamp-mark" aria-hidden="true">{isCollected(p.id)?"✓":"○"}</span><strong><Reading text={p.name} reading={p.kana}/></strong>
+          {course==="mixed"?<span className="journey-mini-stamps">{journeyKinds.map(k=><span key={k.id} className={seen.has(k.id+"-"+p.id)?"has-stamp":""} aria-label={k.label+(seen.has(k.id+"-"+p.id)?"獲得":"未獲得")}>{k.marker}{seen.has(k.id+"-"+p.id)?"✓":"·"}</span>)}</span>:<small>{isCollected(p.id)?journeyRecord(course,p.id)?.name:"図鑑でしらべる"}</small>}
+          <span className="atlas-caption">{course==="mixed"?counts.prefectureCounts[p.id]+"/3 スタンプ":isCollected(p.id)?"スタンプ獲得":"未獲得"}</span>
         </button>)}
       </div>
-    </> : finished ? <div className="regional-travel-result" aria-live="polite"><p className="atlas-kicker">MISSION COMPLETE</p><h3>旅のミッション おつかれさま！</h3><p className="atlas-score">{score} / {questions.length} 問正解</p><p>何度でも挑戦できるよ。</p><button type="button" className="atlas-primary" onClick={reset}>旅の手帳へ</button></div> : current&&pref&&record ? <div className="regional-travel-question">
-      <div className="regional-question-heading"><span>MISSION {index+1} / {questions.length}</span><button type="button" onClick={reset}>旅の手帳にもどる</button></div>
+    </> : finished ? <div className="regional-travel-result" aria-live="polite"><p className="atlas-kicker">MISSION COMPLETE</p><h3>旅のミッション おつかれさま！</h3><p className="atlas-score">{score} / {questions.length} 問正解</p><p>何度でも挑戦できるよ。</p><button type="button" className="atlas-primary" onClick={reset}>旅の手帳へ</button></div> : current&&pref&&record ? <div className="regional-travel-question" data-mission-id={current.id}>
+      <div className="regional-question-heading"><span>MISSION {index+1} / {questions.length} · {journeyKinds.find(k=>k.id===current.kind)?.label}</span><button type="button" onClick={reset}>旅の手帳にもどる</button></div>
       <svg className="regional-question-map" viewBox={`${pref.bbox.x-6} ${pref.bbox.y-6} ${pref.bbox.width+12} ${pref.bbox.height+12}`} aria-hidden="true"><path d={pref.path}/></svg>
-      <h3><Reading text={pref.name} reading={pref.kana}/>の郷土食として、この図鑑で紹介している料理は？</h3>
+      <h3><Reading text={pref.name} reading={pref.kana}/>の{current.kind==="food"?"郷土食":current.kind==="craft"?"伝統的工芸品":"名所・文化"}として、この図鑑で紹介しているものは？</h3>
       <div className="regional-food-choices">{current.choiceIds.map((id,i)=>{
-        const choice=regionalStudyById.get(id)!;
+        const choice=journeyById.get(id)!;
         const correct=answer!==null&&i===current.answerIndex;
-        return <button key={id} type="button" disabled={answer!==null} className={correct?"correct":answer===i?"incorrect":""} onClick={()=>pick(i)}><Reading text={choice.food} reading={choice.reading}/>{correct?" ✓ 正解":answer===i?" ×":""}</button>;
+        return <button key={id} type="button" disabled={answer!==null} className={correct?"correct":answer===i?"incorrect":""} onClick={()=>pick(i)}><Reading text={choice.name} reading={choice.reading}/>{correct?" ✓ 正解":answer===i?" ×":""}</button>;
       })}</div>
-      {answer!==null&&<><div className="atlas-feedback" role="status"><strong>{answer===current.answerIndex?"正解！ スタンプ獲得":"ここで覚えよう"}</strong><p>{pref.name}の例は「{record.food}」。ほかの地域にも同じ料理があることがあります。</p></div><button type="button" className="atlas-primary" onClick={next}>{index===questions.length-1?"結果を見る":"次の県へ"} →</button></>}
+      {answer!==null&&<><div className="atlas-feedback" role="status"><strong>{answer===current.answerIndex?"正解！ スタンプ獲得":"ここで覚えよう"}</strong><p>{pref.name}の例は「{record.name}」。{record.summary}</p></div><button type="button" className="atlas-primary" onClick={next}>{index===questions.length-1?"結果を見る":"次の県へ"} →</button></>}
     </div>:null}
   </section>;
 }
 export function RegionalSources(){
-  return <><h3>全国の農業・郷土食の資料</h3><p>農業データ：<a href={AGRICULTURE_SOURCE.url} target="_blank" rel="noreferrer">{AGRICULTURE_SOURCE.title}</a>（<a href={AGRICULTURE_SOURCE.tableUrl} target="_blank" rel="noreferrer">表のPDF</a>、2024年、確認2026年12月7日）。数値は億円単位の公表値。産出額は生産量や利益ではなく、農業へ再投入する中間生産物を除きます。</p><p>郷土食：<a href={FOOD_SOURCE.url} target="_blank" rel="noreferrer">{FOOD_SOURCE.title}</a>（確認2026年12月7日）。地域例の名称のみ参照。各県の食文化は<a href={FOOD_SOURCE.exploreUrl} target="_blank" rel="noreferrer">うちの郷土料理・地域検索</a>でさらに調べられます。特定の県だけの料理という意味ではありません。</p></>;
+  return <><h3>全国の農業・郷土食の資料</h3><p>農業データ：<a href={AGRICULTURE_SOURCE.url} target="_blank" rel="noreferrer">{AGRICULTURE_SOURCE.title}</a>（<a href={AGRICULTURE_SOURCE.tableUrl} target="_blank" rel="noreferrer">表のPDF</a>、2024年、確認2026年12月7日）。数値は億円単位の公表値。産出額は生産量や利益ではなく、農業へ再投入する中間生産物を除きます。</p><p>郷土食：<a href={FOOD_SOURCE.url} target="_blank" rel="noreferrer">{FOOD_SOURCE.title}</a>（確認2026年12月7日）。地域例の名称のみ参照。各県の食文化は<a href={FOOD_SOURCE.exploreUrl} target="_blank" rel="noreferrer">うちの郷土料理・地域検索</a>でさらに調べられます。特定の県だけの料理という意味ではありません。</p><h3>伝統的工芸品・名所と文化</h3><p>工芸品：<a href={CRAFT_SOURCE.url} target="_blank" rel="noreferrer">{CRAFT_SOURCE.title}</a>・<a href={CRAFT_SOURCE.additionalUrl} target="_blank" rel="noreferrer">過去の指定品目一覧</a>。各県の代表例を選びました。学習用分類は公式業種分類とは異なり、県境をまたぐ産地もあります。<a href={CRAFT_SOURCE.detailsUrl} target="_blank" rel="noreferrer">伝統工芸 青山スクエア</a>で詳しく調べられます。</p><p>名所・文化：<a href={PLACE_SOURCE.url} target="_blank" rel="noreferrer">{PLACE_SOURCE.title}</a>と既存テーマの公的資料を参照。個別リンクは下の一覧に掲載。行事の開催日・施設の現況を保証するものではありません。</p><details><summary>47県の名所・文化の参考資料</summary><ul>{journeyRecords.filter(r=>r.kind==="place").map(r=><li key={r.id}>{prefectureById.get(r.prefectureId)?.name}：<a href={r.sourceUrl} target="_blank" rel="noreferrer">{r.name}</a>（{r.checkedAt}参照）</li>)}</ul></details></>;
 }

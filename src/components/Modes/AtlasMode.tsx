@@ -5,7 +5,7 @@ import { atlasCategories, atlasTopics, type AtlasCategory } from "../../data/atl
 import { addAtlasProgress, loadAtlasProgress, mergeAtlasProgress, parseAtlasProgress, saveAtlasProgress, type AtlasProgress } from "../../utils/atlasProgress";
 import "../../styles/atlas.css";
 import { AgricultureCompare, FoodJourney, PrefectureFeatures, RegionalSources } from "./RegionalStudy";
-import { getFoodCollections } from "../../utils/foodMission";
+import { journeyCounts, type JourneyCourse } from "../../utils/journeyMission";
 
 type View = "atlas" | "themes" | "quiz" | "guide" | "compare" | "food";
 const views = [
@@ -13,7 +13,7 @@ const views = [
   { id: "themes", name: "テーマ地図", desc: "地形・農業・工業" },
   { id: "quiz", name: "地理ミッション", desc: "知ったことをたしかめる" },
   { id: "compare", name: "農業をくらべる", desc: "2県のデータを見くらべる" },
-  { id: "food", name: "47県の食の旅", desc: "郷土食・スタンプを集める" }
+  { id: "food", name: "日本一周の旅", desc: "食・工芸・名所 141スタンプ" }
 ] as const;
 
 function Ruby({ text, reading }: { text: string; reading: string }) {
@@ -40,6 +40,7 @@ export function AtlasMode({ onHome, initialView = "atlas" }: { onHome: () => voi
   const [view, setView] = useState<View>(initialView);
   const [region, setRegion] = useState("all");
   const [selected, setSelected] = useState<string>();
+  const [journeyCourse,setJourneyCourse]=useState<JourneyCourse>("food");
   const [category, setCategory] = useState<AtlasCategory>("land");
   const [topicId, setTopicId] = useState(atlasTopics[0].id);
   const [progress, setProgress] = useState(loadAtlasProgress);
@@ -61,7 +62,7 @@ export function AtlasMode({ onHome, initialView = "atlas" }: { onHome: () => voi
   const listed = prefectures.filter(p => region === "all" || p.regionId === region);
   const activeTopics = active ? atlasTopics.filter(t => t.prefectureIds.includes(active.id)) : [];
   const themeSolved = atlasTopics.filter(t => progress.solved.includes(t.id)).length;
-  const foodCollected = getFoodCollections(progress.solved).length;
+  const collected = journeyCounts(progress.solved);
 
   const persist = (next: AtlasProgress) => {
     const merged = mergeAtlasProgress(mergeAtlasProgress(loadAtlasProgress(), progressRef.current), next);
@@ -136,7 +137,7 @@ export function AtlasMode({ onHome, initialView = "atlas" }: { onHome: () => voi
         <div><p className="atlas-kicker">47 PREFECTURES · JAPAN ATLAS</p><h1 ref={headingRef} tabIndex={-1}>日本地図ずかん</h1>
           <p>形から場所へ。場所から、日本のくらしへ。</p></div>
         <div className="atlas-stats"><div><span>見た都道府県</span><strong>{progress.visited.length}<small> / 47</small></strong></div>
-          <div><span>正解したミッション</span><strong>{themeSolved}<small> / {atlasTopics.length}</small></strong></div><div><span>旅のスタンプ</span><strong>{foodCollected}<small> / 47</small></strong></div></div>
+          <div><span>正解したミッション</span><strong>{themeSolved}<small> / {atlasTopics.length}</small></strong></div><div><span>旅のスタンプ</span><strong>{collected.total}<small> / 141</small></strong></div></div>
       </section>
       <nav aria-label="図鑑の学び方" className="atlas-nav">
         {views.map(v => <button key={v.id} type="button" aria-pressed={view === v.id} onClick={() => switchView(v.id)}><strong>{v.name}</strong><small>{v.desc}</small></button>)}
@@ -159,7 +160,7 @@ export function AtlasMode({ onHome, initialView = "atlas" }: { onHome: () => voi
             <h3><Ruby text={active.name} reading={active.kana}/></h3>
             <p>県庁所在地：<strong><Ruby text={active.capital} reading={active.capitalKana}/></strong></p>
             {activeTopics.length > 0 && <div className="atlas-related">{activeTopics.map(t => <button key={t.id} type="button" onClick={() => {setCategory(t.category);setTopicId(t.id);switchView("themes");}}><Ruby text={t.title} reading={t.reading}/> をしらべる →</button>)}</div>}
-            <PrefectureFeatures id={active.id} onCompare={()=>switchView("compare")} onTravel={()=>switchView("food")}/>
+            <PrefectureFeatures id={active.id} onCompare={()=>switchView("compare")} onTravel={kind=>{setJourneyCourse(kind);switchView("food");}}/>
             <span className="atlas-caption">✓ 図鑑で見た県</span>
           </div> : <p className="atlas-detail">地図や県名を押して、形と県庁所在地を見てみよう。</p>}
           <div className="atlas-pref-list" aria-label="県名一覧">{listed.map(p => <button key={p.id} type="button" aria-pressed={selected === p.id} onClick={() => pick(p.id)}><Ruby text={p.name} reading={p.kana}/>{progress.visited.includes(p.id) && <span aria-label="見た">✓</span>}</button>)}</div>
@@ -189,11 +190,11 @@ export function AtlasMode({ onHome, initialView = "atlas" }: { onHome: () => voi
         </>}
       </section>}
       {view === "compare" && <AgricultureCompare initialId={selected}/>}
-      {view === "food" && <FoodJourney solved={progress.solved} onSolve={id=>{persist(addAtlasProgress(progressRef.current,"solved",id));}} onExplore={id=>{setRegion("all");pick(id);switchView("atlas");}}/>}
+      {view === "food" && <FoodJourney initialCourse={journeyCourse} solved={progress.solved} onSolve={id=>{persist(addAtlasProgress(progressRef.current,"solved",id));}} onExplore={id=>{setRegion("all");pick(id);switchView("atlas");}}/>}
       {view === "guide" && <section className="atlas-panel atlas-guide">
         <h2>保護者・先生へ</h2><p>都道府県の形・位置・県名・県庁所在地を結びつけた後、地域の特色を学ぶための教材です。既存パズルや練習はすべて従来どおり利用できます。</p>
         <h3>家庭や授業での使い方</h3><ol><li>まず地方別「覚えるモード」で形と場所を確かめる。</li><li>日本地図ずかんで県名・県庁所在地を見て、テーマ地図の特色を比べる。</li><li>紙に考えを書き、パズルや地理ミッションで振り返る。速さだけで評価しない。</li></ol>
-        <h3>図鑑の学習記録</h3><p>「見た都道府県」は選択した県の数、「正解したミッション」はテーマ問題のうち一度でも正解した数、「旅のスタンプ」は郷土食の問題に正解した都道府県数です。定着度や成績を判定するものではありません。端末内だけに保存し、外部には送信しません。</p>
+        <h3>図鑑の学習記録</h3><p>「見た都道府県」は選択した県の数、「正解したミッション」はテーマ問題のうち一度でも正解した数、「旅のスタンプ」は郷土食・伝統的工芸品・名所や文化の問題に正解した種類数（各47、計141）です。定着度や成績を判定するものではありません。端末内だけに保存し、外部には送信しません。</p>
         <p>下のバックアップには新しい図鑑の記録だけが含まれます。既存のパズル・なぞり書き・タイム記録は対象外です。復元は加算方式で既存図鑑記録を消しません。</p>
         <div className="atlas-options"><button type="button" onClick={downloadBackup}>図鑑記録を保存（JSON）</button><button type="button" onClick={() => fileRef.current?.click()}>図鑑記録を読み込む</button><input ref={fileRef} type="file" accept=".json,application/json" hidden onChange={e => void importBackup(e.target.files?.[0])}/></div>
         <h3>紙とデジタルの連動・無料見本</h3><p>下の1枚を印刷して、テーマ地図と合わせて学べます。紙だけで取り組めるよう、先生・保護者が読み上げるヒントも記載しています。</p>
