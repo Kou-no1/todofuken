@@ -6,14 +6,16 @@ import { addAtlasProgress, loadAtlasProgress, mergeAtlasProgress, parseAtlasProg
 import "../../styles/atlas.css";
 import { AgricultureCompare, FoodJourney, PrefectureFeatures, RegionalSources } from "./RegionalStudy";
 import { journeyCounts, type JourneyCourse } from "../../utils/journeyMission";
+import { JourneyGallery } from "./JourneyGallery";
 
-type View = "atlas" | "themes" | "quiz" | "guide" | "compare" | "food";
+type View = "atlas" | "themes" | "quiz" | "guide" | "compare" | "food" | "gallery";
 const views = [
   { id: "atlas", name: "47都道府県ずかん", desc: "名前・形・県庁所在地" },
   { id: "themes", name: "テーマ地図", desc: "地形・農業・工業" },
   { id: "quiz", name: "地理ミッション", desc: "知ったことをたしかめる" },
   { id: "compare", name: "農業をくらべる", desc: "2県のデータを見くらべる" },
-  { id: "food", name: "日本一周の旅", desc: "食・工芸・名所 141スタンプ" }
+  { id: "food", name: "日本一周の旅", desc: "食・工芸・名所 141スタンプ" },
+  { id: "gallery", name: "発見カード図鑑", desc: "141種類を自由にしらべる" }
 ] as const;
 
 function Ruby({ text, reading }: { text: string; reading: string }) {
@@ -191,6 +193,7 @@ export function AtlasMode({ onHome, initialView = "atlas" }: { onHome: () => voi
       </section>}
       {view === "compare" && <AgricultureCompare initialId={selected}/>}
       {view === "food" && <FoodJourney initialCourse={journeyCourse} solved={progress.solved} onSolve={id=>{persist(addAtlasProgress(progressRef.current,"solved",id));}} onExplore={id=>{setRegion("all");pick(id);switchView("atlas");}}/>}
+      {view === "gallery" && <JourneyGallery solved={progress.solved} onExplore={id=>{setRegion("all");pick(id);switchView("atlas");}} onTravel={kind=>{setJourneyCourse(kind);switchView("food");}}/>}
       {view === "guide" && <section className="atlas-panel atlas-guide">
         <h2>保護者・先生へ</h2><p>都道府県の形・位置・県名・県庁所在地を結びつけた後、地域の特色を学ぶための教材です。既存パズルや練習はすべて従来どおり利用できます。</p>
         <h3>家庭や授業での使い方</h3><ol><li>まず地方別「覚えるモード」で形と場所を確かめる。</li><li>日本地図ずかんで県名・県庁所在地を見て、テーマ地図の特色を比べる。</li><li>紙に考えを書き、パズルや地理ミッションで振り返る。速さだけで評価しない。</li></ol>

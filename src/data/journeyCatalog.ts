@@ -30,7 +30,7 @@ const craftRows = [
   {"id":"fukushima","name":"会津塗","reading":"あいづぬり","category":"漆器"},
   {"id":"ibaraki","name":"笠間焼","reading":"かさまやき","category":"陶磁器"},
   {"id":"tochigi","name":"益子焼","reading":"ましこやき","category":"陶磁器"},
-  {"id":"gunma","name":"伊勢崎絣","reading":"いせさきかすり","category":"染織"},
+  {"id":"gunma","name":"伊勢崎絣","reading":"いせさきがすり","category":"染織"},
   {"id":"saitama","name":"岩槻人形","reading":"いわつきにんぎょう","category":"人形"},
   {"id":"chiba","name":"房州うちわ","reading":"ぼうしゅううちわ","category":"竹・紙"},
   {"id":"tokyo","name":"江戸切子","reading":"えどきりこ","category":"ガラス"},
@@ -86,7 +86,7 @@ const placeRows = [
   {"id":"kanagawa","name":"鎌倉","reading":"かまくら","category":"歴史","summary":"神奈川県の歴史ある町。武家の時代と寺社を調べよう。","sourcePath":"destinations/kanto/"},
   {"id":"niigata","name":"佐渡島","reading":"さどがしま","category":"自然","summary":"日本海にある島。金山やトキの保護、島のくらしを調べよう。","sourcePath":"destinations/hokuriku-shinetsu/niigata/sado-island/"},
   {"id":"toyama","name":"砺波チューリップ公園","reading":"となみちゅーりっぷこうえん","category":"自然","summary":"砺波にある公園。花と地域の産業のつながりを調べよう。","sourcePath":"destinations/hokuriku-shinetsu/"},
-  {"id":"ishikawa","name":"兼六園","reading":"けんろくえん","category":"歴史","summary":"金沢の庭園。庭園の工夫や季節ごとの景色を調べよう。","sourcePath":"spot/1469/"},
+  {"id":"ishikawa","name":"兼六園","reading":"けんろくえん","category":"歴史","summary":"金沢の庭園。庭園の工夫や季節ごとの景色を調べよう。","sourcePath":"spot/1399/"},
   {"id":"fukui","name":"東尋坊","reading":"とうじんぼう","category":"自然","summary":"日本海に面する岩の崖。火山活動や波の力に注目しよう。","sourcePath":"spot/1380/"},
   {"id":"yamanashi","name":"富士五湖","reading":"ふじごこ","category":"自然","summary":"富士山の北側にある5つの湖。火山と湖のつながりを考えよう。","sourcePath":"destinations/tokai/yamanashi/fuji-five-lakes/"},
   {"id":"nagano","name":"白馬","reading":"はくば","category":"自然","summary":"山の景色を楽しめる地域。積雪や高い山とくらしの関係を調べよう。","sourcePath":"destinations/hokuriku-shinetsu/"},
@@ -102,7 +102,7 @@ const placeRows = [
   {"id":"wakayama","name":"那智の滝","reading":"なちのたき","category":"自然","summary":"森の中を流れ落ちる滝。地形と自然を大切にする文化を考えよう。","sourcePath":"spot/972/"},
   {"id":"tottori","name":"鳥取砂丘","reading":"とっとりさきゅう","category":"自然","summary":"風や波が運んだ砂がつくる地形。砂の動きに注目しよう。","sourcePath":"spot/949/"},
   {"id":"shimane","name":"出雲大社","reading":"いずもたいしゃ","category":"歴史","summary":"出雲の神社。建物やしめ縄の形と地域の歴史を調べよう。","sourcePath":"spot/937/"},
-  {"id":"okayama","name":"後楽園","reading":"こうらくえん","category":"歴史","summary":"岡山の庭園。池や草木がどのように配置されているか調べよう。","sourcePath":"spot/1469/"},
+  {"id":"okayama","name":"後楽園","reading":"こうらくえん","category":"歴史","summary":"岡山の庭園。池や草木がどのように配置されているか調べよう。","sourcePath":"spot/916/"},
   {"id":"hiroshima","name":"広島平和記念式典","reading":"ひろしまへいわきねんしきてん","category":"平和学習","summary":"平和について考える大切な式典。戦争の歴史や平和への願いを学ぼう。","sourcePath":"destinations/chugoku/"},
   {"id":"yamaguchi","name":"秋吉台","reading":"あきよしだい","category":"自然","summary":"石灰岩が見られる台地。雨水と岩石が地形を変える仕組みを調べよう。","sourcePath":"spot/1979/"},
   {"id":"tokushima","name":"阿波おどり","reading":"あわおどり","category":"祭り","summary":"徳島に伝わる踊り。音楽や踊りでつながる地域の文化を考えよう。","sourcePath":"destinations/shikoku/"},
@@ -120,20 +120,23 @@ const placeRows = [
 ] as const;
 // Craft labels are original learning categories, not an official industry classification.
 // Each item is one example of its prefecture, never a claim of exclusive production.
+const GUNMA_FOOD_URL = "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/32_1_gunma.html";
+const GUNMA_CRAFT_URL = "https://www.city.isesaki.lg.jp/soshiki/keizai/shoko/syoukousinkou/8043.html";
+const GUNMA_PLACE_URL = "https://www.city.kiryu.lg.jp/kankou/event/1025571.html";
 export const craftRecords: readonly JourneyRecord[] = craftRows.map(r=>({
   id:"craft-"+r.id, prefectureId:r.id, kind:"craft", name:r.name, reading:r.reading, category:r.category,
-  summary:"国指定の伝統的工芸品の例。材料・使い方・作る人の工夫を調べよう。",
-  sourceUrl:CRAFT_SOURCE.url, sourceTitle:CRAFT_SOURCE.title, checkedAt:CRAFT_SOURCE.checkedAt
+  summary:r.id==="gunma"?"先に色をつけた絹糸を織り、かすり模様を表す織物。糸を染める工夫や多くの工程を調べよう。":"国指定の伝統的工芸品の例。材料・使い方・作る人の工夫を調べよう。",
+  sourceUrl:r.id==="gunma"?GUNMA_CRAFT_URL:CRAFT_SOURCE.url, sourceTitle:r.id==="gunma"?"伊勢崎市 伊勢崎市の伝統産業・伝統工芸":CRAFT_SOURCE.title, checkedAt:CRAFT_SOURCE.checkedAt
 }));
 export const placeRecords: readonly JourneyRecord[] = placeRows.map(r=>{
   const existing=r.sourcePath==="local:land-biwa"?atlasTopics.find(t=>t.id==="land-biwa")?.source:undefined;
   return {id:"place-"+r.id,prefectureId:r.id,kind:"place",name:r.name,reading:r.reading,category:r.category,summary:r.summary,
-    sourceUrl:existing?.url??("https://www.japan.travel/en/"+r.sourcePath), sourceTitle:existing?.title??PLACE_SOURCE.title, checkedAt:existing?.checkedAt??PLACE_SOURCE.checkedAt};
+    sourceUrl:r.id==="gunma"?GUNMA_PLACE_URL:existing?.url??("https://www.japan.travel/en/"+r.sourcePath), sourceTitle:r.id==="gunma"?"桐生市 第63回桐生八木節まつり（2026年開催記録）":existing?.title??PLACE_SOURCE.title, checkedAt:existing?.checkedAt??PLACE_SOURCE.checkedAt};
 });
 export const foodRecords: readonly JourneyRecord[] = regionalStudy.map(r=>({
   id:"food-"+r.id,prefectureId:r.id,kind:"food",name:r.food,reading:r.reading,category:"郷土食",
-  summary:"地域の食文化の例。ほかの地域にも同じ料理があることがあります。",
-  sourceUrl:"https://www.maff.go.jp/j/shokusan/gaisyoku/attach/pdf/inbound30-16.pdf",sourceTitle:"農林水産省補助事業 インバウンド対応ガイドブック（2018）日本の郷土食",checkedAt:"2026-12-07"
+  summary:r.id==="gunma"?"幅広の小麦麺を季節の野菜やきのこと煮込む料理。地域の小麦づくりと粉食文化のつながりを考えよう。家庭によって具材や味付けは異なります。":"地域の食文化の例。ほかの地域にも同じ料理があることがあります。",
+  sourceUrl:r.id==="gunma"?GUNMA_FOOD_URL:"https://www.maff.go.jp/j/shokusan/gaisyoku/attach/pdf/inbound30-16.pdf",sourceTitle:r.id==="gunma"?"農林水産省 うちの郷土料理 おきりこみ／おっきりこみ":"農林水産省補助事業 インバウンド対応ガイドブック（2018）日本の郷土食",checkedAt:"2026-12-07"
 }));
 export const journeyRecords: readonly JourneyRecord[] = [...foodRecords,...craftRecords,...placeRecords];
 export const journeyById = new Map(journeyRecords.map(r=>[r.id,r]));

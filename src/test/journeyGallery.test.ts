@@ -1,0 +1,33 @@
+import {describe,it,expect} from "vitest";
+import {journeyById,journeyRecords} from "../data/journeyCatalog";
+import {filterJourneyGallery,normalizeSearch} from "../utils/journeyGallery";
+import {journeyMedia,validateJourneyMedia,mediaFor,type JourneyMedia} from "../data/journeyMedia";
+describe("discovery gallery",()=>{
+  it("keeps all 141 educational cards accessible with or without stamps",()=>{
+    expect(filterJourneyGallery("","all","all","all",[])).toHaveLength(141);
+    expect(filterJourneyGallery("","craft","kanto","all",[])).toHaveLength(7);
+    expect(filterJourneyGallery("ぐんま","all","all","all",[])).toHaveLength(3);
+    expect(filterJourneyGallery("オッキリコミ","food","all","all",[]).map(r=>r.id)).toEqual(["food-gunma"]);
+    expect(normalizeSearch("　ｵｯｷﾘｺﾐ ")).toBe("おっきりこみ");
+    expect(filterJourneyGallery("","all","all","collected",["food-gunma","craft-gunma","land-fuji"])).toHaveLength(2);
+    expect(filterJourneyGallery("","all","all","missing",["food-gunma"])).toHaveLength(140);
+  });
+  it("corrects official reading and disambiguates garden sources",()=>{
+    expect(journeyById.get("craft-gunma")?.reading).toBe("いせさきがすり");
+    expect(journeyById.get("food-gunma")?.sourceUrl).toContain("32_1_gunma.html");
+    expect(new Set(["place-ibaraki","place-ishikawa","place-okayama"].map(id=>journeyById.get(id)?.sourceUrl)).size).toBe(3);
+  });
+  it("registers only approved, local, valid artwork and keeps text fallback",()=>{
+    expect(validateJourneyMedia(journeyMedia)).toEqual([]);
+    expect(journeyMedia.every(m=>journeyById.has(m.id))).toBe(true);
+    expect(mediaFor("invalid")).toBeUndefined();
+    const hash="a".repeat(64);
+    const m={id:"food-gunma",status:"approved",origin:"generated",generatedAt:"2026-12-07",checkedAt:"2026-12-07",sourceUrl:"https://www.maff.go.jp/",alt:"参考イラスト",reviewNote:"確認",rightsNote:"確認",originalWidth:1254,originalHeight:1254,originalSha256:hash,
+      thumb:{path:"atlas-art/food-gunma-thumb-"+hash.slice(0,12)+".webp",width:320,height:320,bytes:12000,sha256:hash},
+      detail:{path:"atlas-art/food-gunma-detail-"+hash.slice(0,12)+".webp",width:960,height:960,bytes:90000,sha256:hash}} satisfies JourneyMedia;
+    expect(validateJourneyMedia([m])).toEqual([]);
+    expect(validateJourneyMedia([m,m]).length).toBeGreaterThan(0);
+    expect(validateJourneyMedia([{...m,thumb:{...m.thumb,path:"https://other.example/art.webp"}}]).length).toBeGreaterThan(0);
+    expect(validateJourneyMedia([{...m,detail:{...m.detail,width:2000}}]).length).toBeGreaterThan(0);
+  });
+});

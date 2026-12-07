@@ -150,3 +150,7 @@
 | place-miyazaki | miyazaki | 高千穂峡 | 未制作・個別監修待ち |
 | place-kagoshima | kagoshima | 屋久島 | 未制作・個別監修待ち |
 | place-okinawa | okinawa | 首里城 | 未制作・個別監修待ち |
+
+
+## Phase 2C：図鑑画像登録基盤
+公開台帳 src/data/journeyMedia.json は承認済み画像だけを登録する（現時点0点）。scripts/prepare-journey-art.py で private archive に原画をSHA-256別に保存し、320px以下のサムネイルと960px以下の詳細WebPを作る。原画の実寸・出典・生成日・確認日・正確性・権利の確認メモ・代替テキストを管理。--approve は実際の画像・権利の確認後のみ。未知のID・原画の拡大・未登録ファイルの公開を拒否。脚色したイラストは実写真ではないと表示。画像の追加は通常・Pagesビルドで検証。全画像の一括プリキャッシュはしない。141点の完全な画像制作・公開は未完了。平和記念式典のゲーム用イラスト登録は禁止し別の学習資料として扱う。

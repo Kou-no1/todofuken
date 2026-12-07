@@ -5,14 +5,17 @@ import { createHash } from "node:crypto";
 const output = process.argv[2];
 if (!output || !["docs", "dist"].includes(output)) throw new Error("Expected docs or dist output");
 const files = await fs.readdir(output, { recursive: true });
-const assets = files.filter(name => /\.(js|css|png|woff2|webmanifest)$/.test(name) && name !== "sw.js").sort();
+const assets = files.filter(name => /\.(js|css|png|webp|jpg|jpeg|woff2|webmanifest)$/.test(name) && name !== "sw.js").sort();
+// Hash illustrations to invalidate older builds, but fetch/cache them only on use.
+// Pre-caching all 141 large pictures would make PWA installation too expensive.
+const coreAssets = assets.filter(name=>!name.replaceAll("\\","/").startsWith("atlas-art/"));
 const html = await fs.readFile(path.join(output, "index.html"), "utf8");
 const hash = createHash("sha256").update(html);
 for (const file of assets) hash.update(await fs.readFile(path.join(output, file)));
 const version = hash.digest("hex").slice(0, 16);
 const entry = output === "docs" ? "./docs/index.html" : "./index.html";
 const prefix = output === "docs" ? "./docs/" : "./";
-const precache = ["./", "./index.html", entry, ...assets.map(name => prefix + name.replaceAll("\\", "/"))];
+const precache = ["./", "./index.html", entry, ...coreAssets.map(name => prefix + name.replaceAll("\\", "/"))];
 const template = await fs.readFile("public/sw.js", "utf8");
 const worker = template
   .replace('"todofuken-pwa-development"', JSON.stringify(`todofuken-pwa-${version}`))

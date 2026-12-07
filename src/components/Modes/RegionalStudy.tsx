@@ -5,6 +5,7 @@ import { AGRICULTURE_SOURCE, FOOD_SOURCE, formatAgriculture, regionalStudyById, 
 import { CRAFT_SOURCE, PLACE_SOURCE, journeyKinds, journeyRecords, journeyById, journeyRecord, type JourneyKind } from "../../data/journeyCatalog";
 import { createJourneyMission, scopedJourney, journeyCounts, type JourneyCourse, type JourneyQuestion } from "../../utils/journeyMission";
 import { JAPAN_BBOX } from "../../data/prefectures";
+import { JourneyArt } from "./JourneyArt";
 
 function Reading({text,reading}:{text:string;reading:string}) {
   return <ruby>{text}<rt>{reading}</rt></ruby>;
@@ -38,13 +39,14 @@ export function PrefectureFeatures({id,onCompare,onTravel}:{id:string;onCompare:
     <section className="regional-feature regional-culture">
       <p className="atlas-kicker">02 / LOCAL FOOD</p>
       <h4><Reading text="郷土食" reading="きょうどしょく"/>の例</h4>
+      <JourneyArt id={"food-"+id}/>
       <p className="regional-food-title"><Reading text={record.food} reading={record.reading}/></p>
-      <p className="atlas-caption">地域に伝わる食文化を知ろう。ほかの地域にも同じ料理があることがあります。</p>
+      <p className="atlas-caption">{journeyRecord("food",id)?.summary}</p>
       <button type="button" onClick={()=>onTravel("food")}>47県の食の旅へ →</button>
     </section>
     {(["craft","place"] as const).map(kind=>{const entry=journeyRecord(kind,id)!;return <section key={kind} className={"regional-feature regional-"+kind}>
       <p className="atlas-kicker">{kind==="craft"?"03 / TRADITIONAL CRAFT":"04 / LANDMARK & CULTURE"}</p>
-      <h4>{kind==="craft"?"伝統的工芸品の例":"名所・文化の例"}</h4><p className="regional-food-title"><Reading text={entry.name} reading={entry.reading}/></p>
+      <h4>{kind==="craft"?"伝統的工芸品の例":"名所・文化の例"}</h4><JourneyArt id={entry.id}/><p className="regional-food-title"><Reading text={entry.name} reading={entry.reading}/></p>
       <span className="regional-category">{entry.category}</span><p>{entry.summary}</p><button type="button" onClick={()=>onTravel(kind)}>{kind==="craft"?"ものづくりの旅":"名所・文化の旅"}へ →</button>
     </section>;})}
   </div>;
@@ -159,10 +161,10 @@ export function FoodJourney({solved,onSolve,onExplore,initialCourse="food"}:{sol
         const correct=answer!==null&&i===current.answerIndex;
         return <button key={id} type="button" disabled={answer!==null} className={correct?"correct":answer===i?"incorrect":""} onClick={()=>pick(i)}><Reading text={choice.name} reading={choice.reading}/>{correct?" ✓ 正解":answer===i?" ×":""}</button>;
       })}</div>
-      {answer!==null&&<><div className="atlas-feedback" role="status"><strong>{answer===current.answerIndex?"正解！ スタンプ獲得":"ここで覚えよう"}</strong><p>{pref.name}の例は「{record.name}」。{record.summary}</p></div><button type="button" className="atlas-primary" onClick={next}>{index===questions.length-1?"結果を見る":"次の県へ"} →</button></>}
+      {answer!==null&&<><div className="atlas-feedback" role="status"><strong>{answer===current.answerIndex?"正解！ スタンプ獲得":"ここで覚えよう"}</strong><p>{pref.name}の例は「{record.name}」。{record.summary}</p><JourneyArt id={record.id}/></div><button type="button" className="atlas-primary" onClick={next}>{index===questions.length-1?"結果を見る":"次の県へ"} →</button></>}
     </div>:null}
   </section>;
 }
 export function RegionalSources(){
-  return <><h3>全国の農業・郷土食の資料</h3><p>農業データ：<a href={AGRICULTURE_SOURCE.url} target="_blank" rel="noreferrer">{AGRICULTURE_SOURCE.title}</a>（<a href={AGRICULTURE_SOURCE.tableUrl} target="_blank" rel="noreferrer">表のPDF</a>、2024年、確認2026年12月7日）。数値は億円単位の公表値。産出額は生産量や利益ではなく、農業へ再投入する中間生産物を除きます。</p><p>郷土食：<a href={FOOD_SOURCE.url} target="_blank" rel="noreferrer">{FOOD_SOURCE.title}</a>（確認2026年12月7日）。地域例の名称のみ参照。各県の食文化は<a href={FOOD_SOURCE.exploreUrl} target="_blank" rel="noreferrer">うちの郷土料理・地域検索</a>でさらに調べられます。特定の県だけの料理という意味ではありません。</p><h3>伝統的工芸品・名所と文化</h3><p>工芸品：<a href={CRAFT_SOURCE.url} target="_blank" rel="noreferrer">{CRAFT_SOURCE.title}</a>・<a href={CRAFT_SOURCE.additionalUrl} target="_blank" rel="noreferrer">過去の指定品目一覧</a>。各県の代表例を選びました。学習用分類は公式業種分類とは異なり、県境をまたぐ産地もあります。<a href={CRAFT_SOURCE.detailsUrl} target="_blank" rel="noreferrer">伝統工芸 青山スクエア</a>で詳しく調べられます。</p><p>名所・文化：<a href={PLACE_SOURCE.url} target="_blank" rel="noreferrer">{PLACE_SOURCE.title}</a>と既存テーマの公的資料を参照。個別リンクは下の一覧に掲載。行事の開催日・施設の現況を保証するものではありません。</p><details><summary>47県の名所・文化の参考資料</summary><ul>{journeyRecords.filter(r=>r.kind==="place").map(r=><li key={r.id}>{prefectureById.get(r.prefectureId)?.name}：<a href={r.sourceUrl} target="_blank" rel="noreferrer">{r.name}</a>（{r.checkedAt}参照）</li>)}</ul></details></>;
+  return <><h3>全国の農業・郷土食の資料</h3><p>農業データ：<a href={AGRICULTURE_SOURCE.url} target="_blank" rel="noreferrer">{AGRICULTURE_SOURCE.title}</a>（<a href={AGRICULTURE_SOURCE.tableUrl} target="_blank" rel="noreferrer">表のPDF</a>、2024年、確認2026年12月7日）。数値は億円単位の公表値。産出額は生産量や利益ではなく、農業へ再投入する中間生産物を除きます。</p><p>郷土食：<a href={FOOD_SOURCE.url} target="_blank" rel="noreferrer">{FOOD_SOURCE.title}</a>（確認2026年12月7日）。地域例の名称のみ参照。各県の食文化は<a href={FOOD_SOURCE.exploreUrl} target="_blank" rel="noreferrer">うちの郷土料理・地域検索</a>でさらに調べられます。特定の県だけの料理という意味ではありません。</p><h3>個別題材の追加確認</h3><p>群馬県：<a href={journeyRecord("food","gunma")?.sourceUrl} target="_blank" rel="noreferrer">おっきりこみ（農林水産省）</a>、<a href={journeyRecord("craft","gunma")?.sourceUrl} target="_blank" rel="noreferrer">伊勢崎絣（伊勢崎市）</a>、<a href={journeyRecord("place","gunma")?.sourceUrl} target="_blank" rel="noreferrer">桐生八木節まつり（桐生市）</a>。確認2026年12月7日。</p><h3>伝統的工芸品・名所と文化</h3><p>工芸品：<a href={CRAFT_SOURCE.url} target="_blank" rel="noreferrer">{CRAFT_SOURCE.title}</a>・<a href={CRAFT_SOURCE.additionalUrl} target="_blank" rel="noreferrer">過去の指定品目一覧</a>。各県の代表例を選びました。学習用分類は公式業種分類とは異なり、県境をまたぐ産地もあります。<a href={CRAFT_SOURCE.detailsUrl} target="_blank" rel="noreferrer">伝統工芸 青山スクエア</a>で詳しく調べられます。</p><p>名所・文化：<a href={PLACE_SOURCE.url} target="_blank" rel="noreferrer">{PLACE_SOURCE.title}</a>と既存テーマの公的資料を参照。個別リンクは下の一覧に掲載。行事の開催日・施設の現況を保証するものではありません。</p><details><summary>47県の名所・文化の参考資料</summary><ul>{journeyRecords.filter(r=>r.kind==="place").map(r=><li key={r.id}>{prefectureById.get(r.prefectureId)?.name}：<a href={r.sourceUrl} target="_blank" rel="noreferrer">{r.name}</a>（{r.checkedAt}参照）</li>)}</ul></details></>;
 }
