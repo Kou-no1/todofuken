@@ -7,6 +7,7 @@ import "../../styles/atlas.css";
 import { AgricultureCompare, FoodJourney, PrefectureFeatures, RegionalSources } from "./RegionalStudy";
 import { journeyCounts, type JourneyCourse } from "../../utils/journeyMission";
 import { JourneyGallery } from "./JourneyGallery";
+import { ArtworkReview } from "./ArtworkReview";
 
 type View = "atlas" | "themes" | "quiz" | "guide" | "compare" | "food" | "gallery";
 const views = [
@@ -205,6 +206,7 @@ export function AtlasMode({ onHome, initialView = "atlas" }: { onHome: () => voi
         <button type="button" className="atlas-primary" onClick={() => window.print()}>無料見本を印刷</button>
         <h3>出典・地図について</h3><p>都道府県境界は既存アプリの学習用簡略データを再利用しています。テーマ地図は公的資料から選んだ代表例で、全国の統計や分布図ではありません。</p><ul>{atlasTopics.map(t => <li key={t.id}><a href={t.source.url} target="_blank" rel="noreferrer">{t.source.title}</a>（{t.source.checkedAt}確認）</li>)}</ul>
         <RegionalSources/>
+        <ArtworkReview/>
       </section>}
       <footer className="atlas-footer"><span>まなびたね · 地球探検シリーズ</span>{view !== "guide" && <button type="button" onClick={() => switchView("guide")}>保護者・先生へ</button>}</footer>
     </div>

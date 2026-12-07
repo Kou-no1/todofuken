@@ -133,10 +133,15 @@ export const placeRecords: readonly JourneyRecord[] = placeRows.map(r=>{
   return {id:"place-"+r.id,prefectureId:r.id,kind:"place",name:r.name,reading:r.reading,category:r.category,summary:r.summary,
     sourceUrl:r.id==="gunma"?GUNMA_PLACE_URL:existing?.url??("https://www.japan.travel/en/"+r.sourcePath), sourceTitle:r.id==="gunma"?"桐生市 第63回桐生八木節まつり（2026年開催記録）":existing?.title??PLACE_SOURCE.title, checkedAt:existing?.checkedAt??PLACE_SOURCE.checkedAt};
 });
+const FOOD_EDITORIAL: Record<string,{summary:string;sourceUrl:string;sourceTitle:string}> = {
+  gunma:{summary:"幅広の小麦麺を季節の野菜やきのこと煮込む料理。地域の小麦づくりと粉食文化のつながりを考えよう。家庭によって具材や味付けは異なります。",sourceUrl:GUNMA_FOOD_URL,sourceTitle:"農林水産省 うちの郷土料理 おきりこみ／おっきりこみ"},
+  tokyo:{summary:"江東区の深川に伝わる、アサリと米を使う料理。味噌仕立ての汁をご飯にかけるものと、具を米と合わせる炊き込みのものがあります。昔の漁師のくらしと東京湾の関係を調べよう。",sourceUrl:"https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/34_1_tokyo.html",sourceTitle:"農林水産省 うちの郷土料理 深川めし／深川丼"},
+  chiba:{summary:"房総に伝わる太巻き祭りずしは、すし飯や海苔、卵などを組み合わせ、切り口に花などの絵柄を表す料理。祝いごとや地域の行事で親しまれてきました。",sourceUrl:"https://www.maff.go.jp/j/syokuiku/kodomo_navi/cuisine/cuisine2_5.html",sourceTitle:"農林水産省 子どもの食育 太巻き祭りずし"}
+};
 export const foodRecords: readonly JourneyRecord[] = regionalStudy.map(r=>({
   id:"food-"+r.id,prefectureId:r.id,kind:"food",name:r.food,reading:r.reading,category:"郷土食",
-  summary:r.id==="gunma"?"幅広の小麦麺を季節の野菜やきのこと煮込む料理。地域の小麦づくりと粉食文化のつながりを考えよう。家庭によって具材や味付けは異なります。":"地域の食文化の例。ほかの地域にも同じ料理があることがあります。",
-  sourceUrl:r.id==="gunma"?GUNMA_FOOD_URL:"https://www.maff.go.jp/j/shokusan/gaisyoku/attach/pdf/inbound30-16.pdf",sourceTitle:r.id==="gunma"?"農林水産省 うちの郷土料理 おきりこみ／おっきりこみ":"農林水産省補助事業 インバウンド対応ガイドブック（2018）日本の郷土食",checkedAt:"2026-12-07"
+  summary:FOOD_EDITORIAL[r.id]?.summary??"地域の食文化の例。ほかの地域にも同じ料理があることがあります。",
+  sourceUrl:FOOD_EDITORIAL[r.id]?.sourceUrl??"https://www.maff.go.jp/j/shokusan/gaisyoku/attach/pdf/inbound30-16.pdf",sourceTitle:FOOD_EDITORIAL[r.id]?.sourceTitle??"農林水産省補助事業 インバウンド対応ガイドブック（2018）日本の郷土食",checkedAt:"2026-12-07"
 }));
 export const journeyRecords: readonly JourneyRecord[] = [...foodRecords,...craftRecords,...placeRecords];
 export const journeyById = new Map(journeyRecords.map(r=>[r.id,r]));

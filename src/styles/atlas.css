@@ -203,3 +203,27 @@
 .journey-gallery .gallery-card-top>span:last-child {min-width:0;overflow-wrap:anywhere;}
 @media(min-width:601px){.journey-gallery .gallery-detail .atlas-options {grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media(max-width:380px){.journey-gallery .gallery-hero,.journey-gallery .gallery-detail {padding:12px;} .journey-gallery .gallery-summary {display:grid;grid-template-columns:minmax(0,1fr);} .journey-gallery .gallery-detail .atlas-options button {font-size:.85rem;padding:10px 8px;}}
+
+/* Gallery artwork viewer: native modal, touch scrolling, no forced animation. */
+.journey-art-expand,.art-review button {background:#fff;border:1px solid #a8c1d2;border-radius:12px;padding:9px 12px;font-weight:700;}
+.art-viewer {width:min(94vw,850px);max-width:94vw;max-height:92dvh;padding:0;border:1px solid #9db7c7;border-radius:16px;box-shadow:0 20px 60px #102c4b55;background:#fff;color:#18334b;overflow:auto;}
+.art-viewer[open] {display:flex;flex-direction:column;}
+.art-viewer::backdrop {background:#102438bc;}
+.art-viewer-header,.art-viewer-toolbar {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:12px 14px;border-bottom:1px solid #d5e2e9;background:#f5f8fb;}
+.art-viewer-header>div {display:grid;gap:4px;min-width:0;}
+.art-viewer-header small,.art-viewer-footer {font-size:.77rem;line-height:1.5;color:#486174;}
+.art-viewer-toolbar {justify-content:center;}
+.art-viewer button {min-width:44px;min-height:44px;background:#fff;color:inherit;border:1px solid #9db7c7;border-radius:10px;font:inherit;font-weight:700;padding:8px 12px;cursor:pointer;}
+.art-viewer button:disabled {opacity:.5;cursor:default;}
+.art-viewer-toolbar span {min-width:62px;text-align:center;font-weight:800;font-variant-numeric:tabular-nums;}
+.art-viewer-viewport {min-height:100px;max-height:60dvh;overflow:auto;overscroll-behavior:contain;background:#e9eef2;padding:8px;}
+.art-viewer-viewport img {display:block;max-width:none;height:auto;object-fit:contain;border:0;border-radius:0;margin:0;}
+.art-viewer-footer {padding:10px 14px;}
+.art-review {border:1px solid #c6d6df;border-radius:12px;background:#f4f8fb;padding:12px;margin-top:16px;overflow-wrap:anywhere;}
+.art-review summary {min-height:44px;font-weight:700;cursor:pointer;line-height:1.6;}
+.art-review-label {display:block;font-size:.85rem;font-weight:700;margin:10px 0;}
+.art-review input {display:block;max-width:100%;font:inherit;}
+.art-review-result>img {width:100%;height:auto;max-height:360px;object-fit:contain;background:#fff;border-radius:12px;}
+.art-review-result .art-viewer-viewport img {max-height:none;}
+@media(max-width:380px){.art-viewer-header,.art-viewer-toolbar{padding:8px;}.art-viewer button{font-size:.85rem;padding:6px 8px;}.art-viewer-header small{font-size:.7rem;}}
+@media print{.art-review,.art-viewer{display:none!important;}}

@@ -1,0 +1,29 @@
+{
+  "id": "food-tokyo",
+  "status": "draft",
+  "origin": "generated",
+  "generatedAt": "2026-12-07",
+  "checkedAt": "2026-12-07",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/34_1_tokyo.html",
+  "alt": "ご飯にアサリとねぎの味噌仕立ての汁をかけ、刻み海苔をのせた深川めしの水彩風イラスト",
+  "reviewNote": "農林水産省の深川めし（ぶっかけ）の説明と照合。米、アサリ、ねぎ、刻み海苔、味噌仕立ての汁が描かれている。具材・器の描写は一例。公開前に最終監修が必要。",
+  "rightsNote": "GPT Imagesによる独自生成。既存写真の転載なし。公開・商用利用の最終確認前。",
+  "originalWidth": 1254,
+  "originalHeight": 1254,
+  "originalSha256": "c95f4831f3906fbc146ea4f9657e2547ff333a86373b8ec0ca89ccd43fdfb50b",
+  "thumb": {
+    "path": "atlas-art/food-tokyo-thumb-503892267980.webp",
+    "width": 320,
+    "height": 320,
+    "bytes": 20670,
+    "sha256": "50389226798086701c6eedd7903487c92f7f55eefc894db3025347226c14f44b"
+  },
+  "detail": {
+    "path": "atlas-art/food-tokyo-detail-d846f777c703.webp",
+    "width": 960,
+    "height": 960,
+    "bytes": 167650,
+    "sha256": "d846f777c7032c695981b950f283bbabe8aa17d697fded0f13fe74ae7e87cd35"
+  },
+  "binaryRegistration": "pending"
+}

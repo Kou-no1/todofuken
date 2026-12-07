@@ -14,8 +14,8 @@
 | food-tochigi | tochigi | しもつかれ | 未制作・資料照合待ち |
 | food-gunma | gunma | おっきりこみ | 原画・WebP 2種試作済み／承認・バイナリ登録待ち |
 | food-saitama | saitama | 中津川いも田楽 | 未制作・資料照合待ち |
-| food-chiba | chiba | 祭りずし | 未制作・資料照合待ち |
-| food-tokyo | tokyo | 深川めし | 未制作・資料照合待ち |
+| food-chiba | chiba | 祭りずし | 個別資料照合済み・画像未完成 |
+| food-tokyo | tokyo | 深川めし | 原画・WebP 2種試作済み／承認・バイナリ登録待ち |
 | food-kanagawa | kanagawa | 生しらす丼 | 未制作・資料照合待ち |
 | food-niigata | niigata | のっぺ | 未制作・資料照合待ち |
 | food-toyama | toyama | ます寿司 | 未制作・資料照合待ち |
@@ -157,3 +157,6 @@
 
 ### 原画試作 food-gunma（2026-12-07）
 GPT Imagesでオリジナル画像を1点生成。農林水産省「うちの郷土料理 おきりこみ／おっきりこみ」 https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/32_1_gunma.html を参照し幅広麺・野菜・きのこの特徴を目視照合。公開・商用利用の最終確認前のdraft。実寸1254×1254px、300ppiなら約10.6cm四方。A4全面300ppiや4K相当とは扱わない。サムネイル320×320px/16,382 bytes、詳細960×960px/132,734 bytes。原画・WebP・制作メタデータは会話で作成した素材パックに保管、GitHub側の公開用バイナリは未登録。原画SHA-256と派生素材の対応は `artwork-drafts/food-gunma.json`。承認後に登録スクリプトを使用する。
+
+## Phase 2D 関東郷土食 Batch 01
+群馬・おっきりこみ（前回）と東京・深川めし（今回）の2点を、原画PNG、320/960px WebP、各metadata.json、manifest.json、review.htmlを含む `todofuken_kanto_artwork_batch01.zip` として会話内に作成。東京の原画は1254×1254px、詳細167650 bytes、サムネイル20670 bytes。個別資料は農林水産省「深川めし／深川丼」。千葉の祭りずしは画像出力が指定題材と不一致だったため除外し未完成扱い。原画・公開用バイナリをGitHubへは未登録。承認済み画像数0、生成試作2。`scripts/import-journey-pack.py` は既定で検証のみ、承認したIDと監修・権利メモ、私的原画保管先を明示した場合だけ公開用派生画像をローカルに登録する。
