@@ -1,0 +1,199 @@
+import { useRef, useState } from "react";
+import { prefectures, prefectureById, JAPAN_BBOX } from "../../data/prefectures";
+import { regions, regionById } from "../../data/regions";
+import { atlasCategories, atlasTopics, type AtlasCategory } from "../../data/atlasTopics";
+import { addAtlasProgress, loadAtlasProgress, mergeAtlasProgress, parseAtlasProgress, saveAtlasProgress, type AtlasProgress } from "../../utils/atlasProgress";
+import "../../styles/atlas.css";
+
+type View = "atlas" | "themes" | "quiz" | "guide";
+const views = [
+  { id: "atlas", name: "47都道府県ずかん", desc: "名前・形・県庁所在地" },
+  { id: "themes", name: "テーマ地図", desc: "地形・農業・工業" },
+  { id: "quiz", name: "地理ミッション", desc: "知ったことをたしかめる" }
+] as const;
+
+function Ruby({ text, reading }: { text: string; reading: string }) {
+  return <ruby>{text}<rt>{reading}</rt></ruby>;
+}
+
+function AtlasMap({ region, selected, highlighted, onPick }: {
+  region: string; selected?: string; highlighted?: readonly string[]; onPick?: (id: string) => void;
+}) {
+  const bounds = regionById.get(region)?.bbox ?? JAPAN_BBOX;
+  const margin = 20;
+  return <svg className="atlas-map" viewBox={`${bounds.x-margin} ${bounds.y-margin} ${bounds.width+margin*2} ${bounds.height+margin*2}`} aria-hidden="true">
+    {prefectures.map(p => {
+      const inScope = region === "all" || p.regionId === region;
+      const marked = highlighted?.includes(p.id);
+      const active = selected === p.id;
+      return <path key={p.id} d={p.path} className={`atlas-shape${active ? " is-selected" : ""}${marked ? " is-marked" : ""}${!inScope || (highlighted && !marked && !active) ? " is-muted" : ""}`}
+        vectorEffect="non-scaling-stroke" onClick={inScope && onPick ? () => onPick(p.id) : undefined} style={{cursor: inScope && onPick ? "pointer" : "default"}} />;
+    })}
+  </svg>;
+}
+
+export function AtlasMode({ onHome, initialView = "atlas" }: { onHome: () => void; initialView?: View }) {
+  const [view, setView] = useState<View>(initialView);
+  const [region, setRegion] = useState("all");
+  const [selected, setSelected] = useState<string>();
+  const [category, setCategory] = useState<AtlasCategory>("land");
+  const [topicId, setTopicId] = useState(atlasTopics[0].id);
+  const [progress, setProgress] = useState(loadAtlasProgress);
+  const [saveMessage, setSaveMessage] = useState("");
+  const [quizIndex, setQuizIndex] = useState(0);
+  const [answer, setAnswer] = useState<number | null>(null);
+  const [score, setScore] = useState(0);
+  const [finished, setFinished] = useState(false);
+  const [monochrome, setMonochrome] = useState(false);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const fileRef = useRef<HTMLInputElement>(null);
+  const nextLock = useRef(false);
+  const choiceLock = useRef(false);
+  const question = atlasTopics[quizIndex];
+  const active = selected ? prefectureById.get(selected) : undefined;
+  const layerTopics = atlasTopics.filter(t => t.category === category);
+  const topic = layerTopics.find(t => t.id === topicId) ?? layerTopics[0];
+  const listed = prefectures.filter(p => region === "all" || p.regionId === region);
+  const activeTopics = active ? atlasTopics.filter(t => t.prefectureIds.includes(active.id)) : [];
+
+  const persist = (next: AtlasProgress) => {
+    const merged = mergeAtlasProgress(loadAtlasProgress(), next);
+    setProgress(merged);
+    setSaveMessage(saveAtlasProgress(merged) ? "" : "この端末に保存できません。画面を閉じる前に保護者・先生向け画面からバックアップできます。");
+  };
+  const pick = (id: string) => {
+    setSelected(id);
+    persist(addAtlasProgress(progress, "visited", id));
+  };
+  const switchView = (next: View) => {
+    setView(next);
+    headingRef.current?.focus();
+  };
+  const selectCategory = (next: AtlasCategory) => {
+    setCategory(next);
+    setTopicId(atlasTopics.find(t => t.category === next)!.id);
+  };
+  const selectAnswer = (index: number) => {
+    if (choiceLock.current || answer !== null || finished) return;
+    choiceLock.current = true;
+    setAnswer(index);
+    if (index === question.answerIndex) {
+      setScore(n => n + 1);
+      persist(addAtlasProgress(progress, "solved", question.id));
+    }
+    nextLock.current = false;
+  };
+  const nextQuestion = () => {
+    if (nextLock.current || answer === null) return;
+    nextLock.current = true;
+    if (quizIndex === atlasTopics.length - 1) setFinished(true);
+    else {
+      setQuizIndex(i => i + 1);
+      setAnswer(null);
+      choiceLock.current = false;
+    }
+  };
+  const restart = () => {
+    setQuizIndex(0); setScore(0); setAnswer(null); setFinished(false);
+    nextLock.current = false; choiceLock.current = false;
+  };
+  const downloadBackup = () => {
+    const url = URL.createObjectURL(new Blob([JSON.stringify(progress, null, 2)], {type:"application/json"}));
+    const anchor = document.createElement("a");
+    anchor.href = url; anchor.download = "todofuken-atlas-backup.json"; anchor.click();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+  const importBackup = async (file?: File) => {
+    if (!file) return;
+    try {
+      if (file.size > 100000) throw Error("size");
+      const incoming = parseAtlasProgress(await file.text());
+      if (!incoming) throw Error("schema");
+      // Merge only validated atlas keys, never replace legacy puzzle/handwriting records.
+      setProgress(current => {
+        const merged = mergeAtlasProgress(mergeAtlasProgress(loadAtlasProgress(), current), incoming);
+        return merged;
+      });
+      const merged = mergeAtlasProgress(mergeAtlasProgress(loadAtlasProgress(), progress), incoming);
+      setSaveMessage(saveAtlasProgress(merged) ? "図鑑の記録を追加しました。" : "保存できませんでした。記録はこの画面に残っています。");
+    } catch { setSaveMessage("読み込めないファイルです。元の記録は変えていません。"); }
+    finally { if (fileRef.current) fileRef.current.value = ""; }
+  };
+
+  return <main className={`atlas-screen${monochrome ? " atlas-monochrome" : ""}`}>
+    <header className="atlas-header">
+      <button type="button" onClick={onHome}>← ホーム</button>
+      <span className="atlas-brand">まなびたね / 地球探検</span>
+      <button type="button" aria-pressed={monochrome} onClick={() => setMonochrome(v => !v)}>{monochrome ? "色あり" : "白黒表示"}</button>
+    </header>
+    <div className="atlas-body">
+      <section className="atlas-hero">
+        <div><p className="atlas-kicker">47 PREFECTURES · JAPAN ATLAS</p><h1 ref={headingRef} tabIndex={-1}>日本地図ずかん</h1>
+          <p>形から場所へ。場所から、日本のくらしへ。</p></div>
+        <div className="atlas-stats"><div><span>見た都道府県</span><strong>{progress.visited.length}<small> / 47</small></strong></div>
+          <div><span>正解したミッション</span><strong>{progress.solved.length}<small> / {atlasTopics.length}</small></strong></div></div>
+      </section>
+      <nav aria-label="図鑑の学び方" className="atlas-nav">
+        {views.map(v => <button key={v.id} type="button" aria-pressed={view === v.id} onClick={() => switchView(v.id)}><strong>{v.name}</strong><small>{v.desc}</small></button>)}
+      </nav>
+      {saveMessage && <p className="atlas-notice" role="status">{saveMessage}</p>}
+      {view === "atlas" && <section className="atlas-layout" aria-label="都道府県ずかん">
+        <div className="atlas-panel">
+          <h2>地図からえらぶ</h2><p>地方をえらぶと地図が拡大するよ。県名のボタンからも選べます。</p>
+          <div className="atlas-options" aria-label="地方をえらぶ">
+            <button type="button" aria-pressed={region === "all"} onClick={() => {setRegion("all");setSelected(undefined);}}>全国</button>
+            {regions.map(r => <button key={r.id} type="button" aria-pressed={region === r.id} onClick={() => {setRegion(r.id);setSelected(undefined);}}>{r.name}</button>)}
+          </div>
+          <AtlasMap region={region} selected={selected} onPick={pick} />
+          <p className="atlas-caption">学習用の簡略地図です。一部の離島を省略しています。</p>
+        </div>
+        <div className="atlas-panel">
+          <h2>県名カード <span className="atlas-caption">({listed.length}件)</span></h2>
+          {active ? <div className="atlas-detail" aria-live="polite"><div className="atlas-kicker">{regionById.get(active.regionId)?.name}</div>
+            <svg className="atlas-silhouette" viewBox={`${active.bbox.x-4} ${active.bbox.y-4} ${active.bbox.width+8} ${active.bbox.height+8}`} aria-hidden="true"><path d={active.path} /></svg>
+            <h3><Ruby text={active.name} reading={active.kana}/></h3>
+            <p>県庁所在地：<strong><Ruby text={active.capital} reading={active.capitalKana}/></strong></p>
+            {activeTopics.length > 0 && <div className="atlas-related">{activeTopics.map(t => <button key={t.id} type="button" onClick={() => {setCategory(t.category);setTopicId(t.id);switchView("themes");}}><Ruby text={t.title} reading={t.reading}/> をしらべる →</button>)}</div>}
+            <span className="atlas-caption">✓ 図鑑で見た県</span>
+          </div> : <p className="atlas-detail">地図や県名を押して、形と県庁所在地を見てみよう。</p>}
+          <div className="atlas-pref-list" aria-label="県名一覧">{listed.map(p => <button key={p.id} type="button" aria-pressed={selected === p.id} onClick={() => pick(p.id)}><Ruby text={p.name} reading={p.kana}/>{progress.visited.includes(p.id) && <span aria-label="見た">✓</span>}</button>)}</div>
+        </div>
+      </section>}
+      {view === "themes" && <section className="atlas-layout">
+        <div className="atlas-panel"><h2>日本の特色をさがそう</h2>
+          <div className="atlas-options">{atlasCategories.map(c => <button key={c.id} type="button" aria-pressed={category === c.id} onClick={() => selectCategory(c.id)}><Ruby text={c.label} reading={c.reading}/></button>)}</div>
+          <AtlasMap region="all" highlighted={topic.prefectureIds}/>
+          <p className="atlas-caption">太い輪郭はこのカードに関係する県。正確な分布・施設位置や生産量は示していません。</p>
+          <p><strong>関係する県：</strong>{topic.prefectureIds.map(id => prefectureById.get(id)?.name).join("・")}</p>
+        </div>
+        <div className="atlas-panel"><h2>発見カード</h2><p>まずは {layerTopics.length} 件の例を見てみよう。</p>
+          <div className="atlas-topic-list">{layerTopics.map(t => <button key={t.id} type="button" aria-pressed={topic.id === t.id} onClick={() => setTopicId(t.id)}><Ruby text={t.title} reading={t.reading}/><span>→</span></button>)}</div>
+          <article className="atlas-detail" aria-live="polite"><h3><Ruby text={topic.title} reading={topic.reading}/></h3><p>{topic.summary}</p><p className="atlas-caption">出典：{topic.source.title}（{topic.source.checkedAt}確認）</p></article>
+          <button type="button" className="atlas-primary" onClick={() => switchView("quiz")}>ミッションでたしかめる →</button>
+        </div>
+      </section>}
+      {view === "quiz" && <section className="atlas-panel atlas-quiz" aria-label="地理ミッション">
+        {finished ? <div aria-live="polite"><p className="atlas-kicker">MISSION COMPLETE</p><h2>ミッションおつかれさま！</h2><p className="atlas-score">{score} / {atlasTopics.length} 問正解</p><p>見つけたことを、もう一度地図でたしかめよう。</p>
+          <div className="atlas-options"><button type="button" onClick={restart}>もう一回</button><button type="button" onClick={() => switchView("themes")}>テーマ地図へ</button></div></div> :
+        <><p className="atlas-kicker">MISSION {quizIndex+1} / {atlasTopics.length}</p><progress value={quizIndex} max={atlasTopics.length} aria-label="ミッションの進み具合"/><h2>{question.question}</h2>
+          <div className="atlas-answers">{question.choices.map((choice, i) => <button key={choice} type="button" disabled={answer !== null}
+            className={answer !== null && i === question.answerIndex ? "correct" : answer === i ? "incorrect" : ""} onClick={() => selectAnswer(i)}>{choice}{answer !== null && i === question.answerIndex ? " ✓ 正解" : answer === i ? " ×" : ""}</button>)}</div>
+          {answer !== null && <div className="atlas-feedback" role="status"><strong>{answer === question.answerIndex ? "正解！" : "ここでおぼえよう"}</strong><p>{question.summary}</p></div>}
+          {answer !== null && <button type="button" className="atlas-primary" onClick={nextQuestion}>{quizIndex === atlasTopics.length-1 ? "結果を見る" : "つぎの問題"} →</button>}
+        </>}
+      </section>}
+      {view === "guide" && <section className="atlas-panel atlas-guide">
+        <h2>保護者・先生へ</h2><p>都道府県の形・位置・県名・県庁所在地を結びつけた後、地域の特色を学ぶための教材です。既存パズルや練習はすべて従来どおり利用できます。</p>
+        <h3>家庭や授業での使い方</h3><ol><li>まず地方別「覚えるモード」で形と場所を確かめる。</li><li>日本地図ずかんで県名・県庁所在地を見て、テーマ地図の特色を比べる。</li><li>紙に考えを書き、パズルや地理ミッションで振り返る。速さだけで評価しない。</li></ol>
+        <h3>図鑑の学習記録</h3><p>「見た都道府県」は選択した県の数、「正解したミッション」は一度でも正解した問題数です。定着度や成績を判定するものではありません。端末内だけに保存し、外部には送信しません。</p>
+        <p>下のバックアップには新しい図鑑の記録だけが含まれます。既存のパズル・なぞり書き・タイム記録は対象外です。復元は加算方式で既存図鑑記録を消しません。</p>
+        <div className="atlas-options"><button type="button" onClick={downloadBackup}>図鑑記録を保存（JSON）</button><button type="button" onClick={() => fileRef.current?.click()}>図鑑記録を読み込む</button><input ref={fileRef} type="file" accept=".json,application/json" hidden onChange={e => void importBackup(e.target.files?.[0])}/></div>
+        <h3>紙とデジタルの連動・無料見本</h3><p>下の1枚を印刷して、テーマ地図と合わせて学べます。紙だけで取り組めるよう、先生・保護者が読み上げるヒントも記載しています。</p>
+        <div className="atlas-print-sample"><p className="atlas-kicker">まなびたね 学習パックシリーズ / 無料見本 v0.1</p><h2>日本の特色 発見シート</h2><p>地図帳や「日本地図ずかん」のテーマ地図を使おう。</p><p>1. 富士山がまたがる2つの県は？</p><div className="atlas-write-line"/><p>2. 琵琶湖がある県は？</p><div className="atlas-write-line"/><p>3. 津軽地方のりんごづくりを紹介した県は？</p><div className="atlas-write-line"/><p>4. 県境や地形とくらしの関係について、気づいたことを書こう。</p><div className="atlas-write-line atlas-write-tall"/><details><summary>保護者・先生用の答えとヒント</summary><p>1. 山梨県・静岡県　2. 滋賀県　3. 青森県。4は理由や気づきを自由に記述。ヒント：地図帳で山と湖、県境の位置を確認し、身近な産地表示も見てみましょう。</p></details></div>
+        <button type="button" className="atlas-primary" onClick={() => window.print()}>無料見本を印刷</button>
+        <h3>出典・地図について</h3><p>都道府県境界は既存アプリの学習用簡略データを再利用しています。テーマ地図は公的資料から選んだ代表例で、全国の統計や分布図ではありません。</p><ul>{atlasTopics.map(t => <li key={t.id}><a href={t.source.url} target="_blank" rel="noreferrer">{t.source.title}</a>（{t.source.checkedAt}確認）</li>)}</ul>
+      </section>}
+      <footer className="atlas-footer"><span>まなびたね · 地球探検シリーズ</span>{view !== "guide" && <button type="button" onClick={() => switchView("guide")}>保護者・先生へ</button>}</footer>
+    </div>
+  </main>;
+}

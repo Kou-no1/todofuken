@@ -5,11 +5,12 @@ import { ModeSelect } from "./components/Modes/ModeSelect";
 import { PrefecturePuzzleMode } from "./components/Modes/PrefecturePuzzleMode";
 import { RegionSelect } from "./components/Modes/RegionSelect";
 import { HandwritingMode } from "./components/Modes/HandwritingMode";
+import { AtlasMode } from "./components/Modes/AtlasMode";
 import type { PuzzleChallenge, PuzzlePlayMode } from "./types/puzzle";
 import type { CapitalQuizVariant } from "./utils/capitalQuiz";
 import { createDailyChallenge, createReviewChallenge } from "./utils/learningProgress";
 
-type Screen = "home" | "region-puzzle-select" | "region-quiz-select" | "prefecture-puzzle" | "capital-quiz" | "handwriting";
+type Screen = "home" | "region-puzzle-select" | "region-quiz-select" | "prefecture-puzzle" | "capital-quiz" | "handwriting" | "atlas" | "atlas-guide";
 
 export function App() {
   const [screen, setScreen] = useState<Screen>("home");
@@ -80,6 +81,8 @@ export function App() {
           onDaily={() => startChallenge(createDailyChallenge())}
           onReview={() => startChallenge(createReviewChallenge())}
           onHandwriting={() => setScreen("handwriting")}
+          onAtlas={() => setScreen("atlas")}
+          onAdultGuide={() => setScreen("atlas-guide")}
         />
       ) : null}
 
@@ -148,6 +151,9 @@ export function App() {
       ) : null}
 
       {screen === "handwriting" ? <HandwritingMode onHome={goHome} /> : null}
+      {screen === "atlas" || screen === "atlas-guide" ? (
+        <AtlasMode key={screen} initialView={screen === "atlas-guide" ? "guide" : "atlas"} onHome={goHome} />
+      ) : null}
     </AppShell>
   );
 }

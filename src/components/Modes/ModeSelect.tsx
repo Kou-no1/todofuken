@@ -29,6 +29,8 @@ type ModeSelectProps = {
   onDaily: () => void;
   onReview: () => void;
   onHandwriting: () => void;
+  onAtlas: () => void;
+  onAdultGuide: () => void;
 };
 
 const ONBOARDING_SEEN_KEY = "todofuken:onboarding:v1:seen";
@@ -161,7 +163,9 @@ export function ModeSelect({
   onCapitalQuiz,
   onDaily,
   onReview,
-  onHandwriting
+  onHandwriting,
+  onAtlas,
+  onAdultGuide
 }: ModeSelectProps) {
   const nationalBest = loadBestTime("prefecture-national");
   const nationalColorBest = loadBestTime("prefecture-national-color");
@@ -290,6 +294,9 @@ export function ModeSelect({
             <span><strong>漢字のなぞりがき</strong><small>県名・市名を1文字ずつ練習</small></span>
             <span className="shortcut-arrow" aria-hidden="true">→</span>
           </button>
+          <button type="button" className="learning-shortcut atlas-shortcut" disabled={launchingMode !== null} onClick={() => startLaunch("atlas", onAtlas)}>
+            <span aria-hidden="true">🗾</span><span><strong>日本地図ずかん</strong><small>47都道府県・地形・産業をたんけん</small></span><span className="shortcut-arrow" aria-hidden="true">→</span>
+          </button>
         </section>
         <ModeCard
           className="mode-card primary-mode mode-red"
@@ -374,8 +381,9 @@ export function ModeSelect({
         <span className="home-footer-tagline">「あったらいいな」をつくってる</span>
         <span className="home-footer-credit">
           <strong>まなびたね</strong>
-          <small>All rights reserves.</small>
+          <small>All rights reserved.</small>
         </span>
+        <button type="button" className="atlas-adult-entry" disabled={launchingMode !== null} onClick={onAdultGuide}>保護者・先生へ：学習のすすめ方</button>
       </footer>
     </main>
   );
