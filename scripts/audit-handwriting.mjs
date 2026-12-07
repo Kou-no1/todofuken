@@ -146,7 +146,7 @@ try {
   await page.getByRole("button", { name: "モードを選ぶ", exact: true }).click();
   assert.equal(await page.locator(".mode-card").count(), 6);
   assert.equal(await page.evaluate(() => localStorage.getItem("pref-puzzle:best:prefecture-national")), legacyBest);
-  assert.ok((await page.locator(".mode-card").first().textContent()).includes("1:48"));
+  assert.ok((await page.locator(".mode-card").filter({hasText:"全国47ピース"}).textContent()).includes("1:48"));
   await page.locator(".handwriting-shortcut").click();
   assert.ok((await page.locator(".handwriting-heading").textContent()).includes("1 / 47"));
   await page.reload();

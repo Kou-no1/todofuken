@@ -228,7 +228,8 @@ export function ModeSelect({
     isLaunchLockedRef.current = true;
     launchActionRef.current = action;
     setLaunchingMode(modeId);
-    launchTimerRef.current = window.setTimeout(finishLaunch, 460);
+    // The flagship home no longer uses the long launch animation.
+    launchTimerRef.current = window.setTimeout(finishLaunch, 100);
   };
 
   useEffect(() => {
@@ -285,7 +286,7 @@ export function ModeSelect({
           <h1 id="home-title"><ruby>都道府県<rt>とどうふけん</rt></ruby><span>パズル</span></h1>
           <p className="flagship-subtitle">日本地理大図鑑</p>
           <p className="flagship-intro">47都道府県を、遊んで、調べて、旅しよう。</p>
-          <button type="button" className="flagship-start" onClick={jumpToPuzzle}>パズルを選ぶ <span aria-hidden="true">↓</span></button>
+          <button type="button" className="flagship-start" disabled={launchingMode!==null} onClick={jumpToPuzzle}>パズルを選ぶ <span aria-hidden="true">↓</span></button>
         </div>
         <div className="flagship-map-wrap">
           <svg className="flagship-map" viewBox={`${JAPAN_BBOX.x-20} ${JAPAN_BBOX.y-20} ${JAPAN_BBOX.width+40} ${JAPAN_BBOX.height+40}`} aria-hidden="true">
