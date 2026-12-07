@@ -1,0 +1,29 @@
+{
+  "id": "food-gunma",
+  "status": "draft",
+  "origin": "generated",
+  "generatedAt": "2026-12-07",
+  "checkedAt": "2026-12-07",
+  "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/32_1_gunma.html",
+  "alt": "器に盛った幅広の小麦麺と野菜・きのこを煮込んだおっきりこみの水彩風イラスト",
+  "reviewNote": "資料と照合し幅広麺、野菜、きのこの特徴を目視確認。公開・商用利用の最終確認は未実施。",
+  "rightsNote": "GPT Imagesで独自生成。第三者の写真は使用せず、配布・商用の最終確認前。",
+  "originalWidth": 1254,
+  "originalHeight": 1254,
+  "originalSha256": "82d7bd29c216f5823b5dee2be9a61e4d61f22c4364023ef9decaaed9417d8d35",
+  "thumb": {
+    "path": "atlas-art/food-gunma-thumb-43dd32d1e179.webp",
+    "width": 320,
+    "height": 320,
+    "bytes": 16382,
+    "sha256": "43dd32d1e179027310ae9730b944c4e188421a21a937c9590a9f2d7c8dbff013"
+  },
+  "detail": {
+    "path": "atlas-art/food-gunma-detail-b627ee03db33.webp",
+    "width": 960,
+    "height": 960,
+    "bytes": 132734,
+    "sha256": "b627ee03db3322a3ad0ebc13936e8a2b741a3b23f64de6cb65e60f8761470b4c"
+  },
+  "binaryRegistration": "pending"
+}

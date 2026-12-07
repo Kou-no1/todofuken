@@ -157,3 +157,5 @@ npm run generate:prefectures
 ## Phase 2C：発見カード図鑑・画像管理（候補ブランチ）
 
 141件を検索・地方・種類・獲得状況で絞り込み、自由に閲覧できます。画像は承認済みの生成イラストのみに対応し、未登録は文字情報で学習できます。`python scripts/prepare-journey-art.py --help`（Pillow必要）で原画をリポジトリ外のアーカイブへ保存し、WebPを作成。確認前はdraft、正確性・権利を確認後に `--approve` と確認メモを指定します。`npm run verify:art` で台帳・画像SHA・形式・未登録ファイルを検査。原画は公開リポジトリに含めません。詳細は REGIONAL-ASSET-LEDGER.md を参照。現時点の公開画像0点。
+
+原画試作1点（群馬・おっきりこみ）の制作台帳を `artwork-drafts/food-gunma.json` に追加。画像ファイルの本リポジトリ登録は未実施、公開画像数は0点のままです。

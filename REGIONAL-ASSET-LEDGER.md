@@ -12,7 +12,7 @@
 | food-fukushima | fukushima | こづゆ | 未制作・資料照合待ち |
 | food-ibaraki | ibaraki | あんこうのどぶ汁 | 未制作・資料照合待ち |
 | food-tochigi | tochigi | しもつかれ | 未制作・資料照合待ち |
-| food-gunma | gunma | おっきりこみ | 未制作・資料照合待ち |
+| food-gunma | gunma | おっきりこみ | 原画・WebP 2種試作済み／承認・バイナリ登録待ち |
 | food-saitama | saitama | 中津川いも田楽 | 未制作・資料照合待ち |
 | food-chiba | chiba | 祭りずし | 未制作・資料照合待ち |
 | food-tokyo | tokyo | 深川めし | 未制作・資料照合待ち |
@@ -154,3 +154,6 @@
 
 ## Phase 2C：図鑑画像登録基盤
 公開台帳 src/data/journeyMedia.json は承認済み画像だけを登録する（現時点0点）。scripts/prepare-journey-art.py で private archive に原画をSHA-256別に保存し、320px以下のサムネイルと960px以下の詳細WebPを作る。原画の実寸・出典・生成日・確認日・正確性・権利の確認メモ・代替テキストを管理。--approve は実際の画像・権利の確認後のみ。未知のID・原画の拡大・未登録ファイルの公開を拒否。脚色したイラストは実写真ではないと表示。画像の追加は通常・Pagesビルドで検証。全画像の一括プリキャッシュはしない。141点の完全な画像制作・公開は未完了。平和記念式典のゲーム用イラスト登録は禁止し別の学習資料として扱う。
+
+### 原画試作 food-gunma（2026-12-07）
+GPT Imagesでオリジナル画像を1点生成。農林水産省「うちの郷土料理 おきりこみ／おっきりこみ」 https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/32_1_gunma.html を参照し幅広麺・野菜・きのこの特徴を目視照合。公開・商用利用の最終確認前のdraft。実寸1254×1254px、300ppiなら約10.6cm四方。A4全面300ppiや4K相当とは扱わない。サムネイル320×320px/16,382 bytes、詳細960×960px/132,734 bytes。原画・WebP・制作メタデータは会話で作成した素材パックに保管、GitHub側の公開用バイナリは未登録。原画SHA-256と派生素材の対応は `artwork-drafts/food-gunma.json`。承認後に登録スクリプトを使用する。
