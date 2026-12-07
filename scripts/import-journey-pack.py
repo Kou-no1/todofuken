@@ -15,7 +15,10 @@ def verified_image(raw,fmt,size):
     with Image.open(io.BytesIO(raw)) as image:
         require(image.format==fmt,"Unexpected image format")
         require(ImageOps.exif_transpose(image).size==tuple(size),"Image dimension mismatch")
-        image.verify() if image.format!="WEBP" else image.load()
+        image.load()
+    if fmt=="PNG":
+        with Image.open(io.BytesIO(raw)) as image:
+            image.verify()
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("pack",type=pathlib.Path)
