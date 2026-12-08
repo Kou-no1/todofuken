@@ -66,6 +66,11 @@ try {
   assert.equal(await offline.locator(".atlas-pref-list button").count(), 47);
   await offline.locator(".atlas-pref-list button").filter({ hasText: "東京都" }).click();
   assert.match(await offline.locator(".atlas-detail").textContent(), /東京都/);
+  await offline.locator(".atlas-nav button").filter({hasText:"総合地理テスト"}).click();
+  await offline.locator(".geo-test-start .atlas-primary").click();
+  await offline.locator(".geo-options button").first().click();
+  await offline.locator(".geo-submit").click();
+  assert.match(await offline.locator(".geo-question-top").textContent(),/2 \/ 10/);
   assert.deepEqual(errors, []);
   await offline.screenshot({ path: "artifacts/qa/pwa-offline.png" });
   const result = { manifest, cached, offlineStartUrl: offline.url(), offlinePieceCount: 47, offlineDailyPieceCount: 5, errors };

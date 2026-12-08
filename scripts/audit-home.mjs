@@ -25,7 +25,7 @@ try{
   await page.locator(".flagship-start").click();
   assert.equal(await page.locator("#flagship-puzzle-title").evaluate(el=>el===document.activeElement),true);
   assert.ok(await page.locator("#flagship-puzzle-title").evaluate(el=>el.getBoundingClientRect().top>=0&&el.getBoundingClientRect().top<innerHeight));
-  for(const [view,selector] of [["atlas",".atlas-pref-list"],["food",".regional-journey"],["gallery",".journey-gallery"],["compare",".regional-compare"],["themes",".atlas-topic-list"],["quiz",".atlas-quiz"],["capital-map",".capital-map-mode"]]){
+  for(const [view,selector] of [["atlas",".atlas-pref-list"],["food",".regional-journey"],["gallery",".journey-gallery"],["compare",".regional-compare"],["themes",".atlas-topic-list"],["quiz",".atlas-quiz"],["capital-map",".capital-map-mode"],["geography-test",".geo-test"]]){
     await page.locator(`.flagship-home [data-view="${view}"]`).click();
     await page.locator(selector).waitFor();
     if(view==="food")assert.match(await page.locator(".regional-passport-count").textContent(),/4 \/ 141/);

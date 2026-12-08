@@ -71,7 +71,7 @@ try {
 
   await page.goto("http://127.0.0.1:5174/");
   await page.locator(".mode-card").filter({ hasText: "4択クイズ" }).click();
-  await page.locator(".special-card").click();
+  await page.locator(".special-card").filter({hasText:"県名とちがう市"}).click();
   await page.waitForSelector(".option-button:not([disabled])");
   assert.equal(await page.locator(".option-button").count(), 6);
   results.push({ specialQuiz6Options: true });

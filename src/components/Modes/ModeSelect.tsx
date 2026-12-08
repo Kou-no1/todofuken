@@ -325,6 +325,7 @@ export function ModeSelect({
           <button type="button" data-view="themes" disabled={launchingMode!==null} onClick={()=>startLaunch("themes",()=>onAtlas("themes"))}><span className="secondary-visual" aria-hidden="true">地</span><span><strong>テーマ地図</strong><small>地形・農業・工業の例</small></span><span aria-hidden="true">→</span></button>
           <button type="button" data-view="quiz" disabled={launchingMode!==null} onClick={()=>startLaunch("quiz",()=>onAtlas("quiz"))}><span className="secondary-visual" aria-hidden="true">問</span><span><strong>地理ミッション</strong><small>学んだことを確かめる</small></span><span aria-hidden="true">→</span></button>
           <button type="button" data-view="capital-map" disabled={launchingMode!==null} onClick={()=>startLaunch("capital-map",()=>onAtlas("capital-map"))}><span className="secondary-visual" aria-hidden="true">都</span><span><strong>県庁所在地の地図</strong><small>市区名と位置を学ぶ</small></span><span aria-hidden="true">→</span></button>
+          <button type="button" data-view="geography-test" disabled={launchingMode!==null} onClick={()=>startLaunch("geography-test",()=>onAtlas("geography-test"))}><span className="secondary-visual" aria-hidden="true">試</span><span><strong>総合地理テスト</strong><small>10・30・50問と苦手の復習</small></span><span aria-hidden="true">→</span></button>
         </div>
       </section>
       <section className="flagship-section" aria-labelledby="flagship-daily-title">
