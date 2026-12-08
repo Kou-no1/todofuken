@@ -30,7 +30,7 @@ try{
    assert.match(await page.locator(".landmark-detail").textContent(),/木骨煉瓦造/);
    await page.getByRole("button",{name:"← ホーム",exact:true}).click();
    await page.locator('[data-view="geography-test"]').click();
-   assert.match(await page.locator(".geo-test-start").textContent(),/候補 561 問/);
+   assert.match(await page.locator(".geo-test-start").textContent(),/候補 582 問/);
    await page.evaluate(async()=>{await navigator.serviceWorker.ready;});
    await page.waitForFunction(()=>!!navigator.serviceWorker.controller,{timeout:15000});
    await context.setOffline(true);
@@ -41,7 +41,7 @@ try{
    await offline.waitForSelector(".puzzle-piece:not([disabled])");
    assert.equal(await offline.locator(".puzzle-piece").count(),5);
    assert.deepEqual(errors,[]);
-   results.push({url,resolved:page.url(),bundle,landmarks:141,questions:561,offlineDailyPieces:5,status:"pass"});
+   results.push({url,resolved:page.url(),bundle,landmarks:141,questions:582,offlineDailyPieces:5,status:"pass"});
   }catch(e){results.push({url,status:"fail",error:String(e),errors});}
   finally{await context.close();}
  }

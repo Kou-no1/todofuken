@@ -1,3 +1,4 @@
+import {geographyQuestions} from "../data/geographyQuestions";
 import {describe,it,expect} from "vitest";
 import {regionalFoodRecords,regionalFoodById,regionalFoodForPrefecture,extraRegionalFoods,filterRegionalFood} from "../data/regionalFoodCatalog";
 import {prefectures} from "../data/prefectures";
@@ -21,4 +22,10 @@ describe("multiple regional foods and specialties",()=>{
   expect(filterRegionalFood({...all,kind:"food",region:"kanto"})).toHaveLength(14);
   expect(filterRegionalFood({...all,kind:"food",query:"やきまんじゅう"}).map(r=>r.id)).toEqual(["food-extra-gunma-yakimanju"]);
  });
+});
+
+it("adds 21 description questions with stable IDs and distinct choices",()=>{
+ const q=geographyQuestions.filter(q=>q.id.startsWith("geo-food-extra-")||q.id.startsWith("geo-specialty-extra-"));
+ expect(q).toHaveLength(21);
+ for(const x of q){expect(x.answer.text).toBe(regionalFoodById.get(x.id.slice(4))?.name);expect(x.prompt).toContain("説明に合う");expect(new Set([x.answer.text,...x.distractors.map(o=>o.text)]).size).toBe(x.distractors.length+1);}
 });

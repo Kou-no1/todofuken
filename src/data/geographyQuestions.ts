@@ -1,6 +1,7 @@
 import {prefectures,prefectureById} from "./prefectures";
 import {journeyRecords} from "./journeyCatalog";
 import {extraLandmarks} from "./landmarkCatalog";
+import {extraRegionalFoods,regionalFoodRecords} from "./regionalFoodCatalog";
 import {regionalStudy,formatAgriculture,AGRICULTURE_SOURCE} from "./regionalStudy";
 import {atlasTopics} from "./atlasTopics";
 import {mapFeatures,mapFeatureKinds,mapFeatureSource,featureDistractors} from "./landIndustryMap";
@@ -96,5 +97,12 @@ const landmarkQuestions:GeoQuestion[]=extraLandmarks.map(r=>{
  const p=prefectureById.get(r.prefectureId)!;
  return {id:"geo-"+r.id,category:"place",prefectureIds:[r.prefectureId],prompt:r.id==="landmark-tokushima-naruto"?"鳴門の渦潮を観察できる鳴門市がある都道府県は？":r.name+"がある都道府県は？",reading:r.reading,answer:names(p),distractors:distinct(nearbyPrefectures(r.prefectureId).map(names),p.name).slice(0,6),explanation:p.name+"・"+r.area+"。"+r.summary+" "+r.observe,source:r.sourceTitle};
 });
-export const geographyQuestions:readonly GeoQuestion[]=[...baseQuestions,...agriQuestions,...cultureQuestions,...themeQuestions,...specialtyQuestions,...industryProductQuestions,...industryDataQuestions,...featureQuestions,...landmarkQuestions];
+const regionalFoodQuestions:GeoQuestion[]=extraRegionalFoods.map(r=>{
+ const p=prefectureById.get(r.prefectureId)!;
+ // Use a description clue rather than implying a food or crop exists in only one prefecture.
+ const pool=regionalFoodRecords.filter(o=>o.kind===r.kind&&o.id!==r.id&&o.prefectureId!==r.prefectureId);
+ const ordered=[...pool.filter(o=>prefectureById.get(o.prefectureId)?.regionId===p.regionId),...pool.filter(o=>prefectureById.get(o.prefectureId)?.regionId!==p.regionId)];
+ return {id:"geo-"+r.id,category:r.kind,prefectureIds:[p.id],prompt:p.name+"の題材として、次の説明に合うものは？ "+r.clue,answer:{text:r.name,reading:r.reading},distractors:distinct(ordered.map(o=>({text:o.name,reading:o.reading})),r.name).slice(0,6),explanation:r.summary+" "+r.observe+" 他地域にも同じ作物・料理がある場合があります。",source:r.sourceTitle};
+});
+export const geographyQuestions:readonly GeoQuestion[]=[...baseQuestions,...agriQuestions,...cultureQuestions,...themeQuestions,...specialtyQuestions,...industryProductQuestions,...industryDataQuestions,...featureQuestions,...landmarkQuestions,...regionalFoodQuestions];
 export const geographyQuestionById=new Map(geographyQuestions.map(q=>[q.id,q]));
