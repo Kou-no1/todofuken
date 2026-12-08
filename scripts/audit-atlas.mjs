@@ -95,6 +95,24 @@ try {
     const galleryLayout=await page.locator(".atlas-body").evaluate(el=>({width:el.clientWidth,scrollWidth:el.scrollWidth,overflow:[...el.querySelectorAll(".journey-gallery *")].map(node=>({tag:node.tagName,cls:typeof node.className==="string"?node.className:"",right:node.getBoundingClientRect().right,left:node.getBoundingClientRect().left,width:node.getBoundingClientRect().width})).filter(item=>item.right>el.getBoundingClientRect().right+1||item.left<el.getBoundingClientRect().left-1).slice(0,12)}));
     assert.ok(galleryLayout.scrollWidth<=galleryLayout.width+1,JSON.stringify(galleryLayout));
     await page.getByRole("button",{name:"閉じる",exact:true}).click();
+    await page.locator(".atlas-nav button").nth(6).click();
+    assert.match(await page.locator(".capital-study-answer").textContent(),/前橋市/);
+    await page.locator(".capital-map-regions").getByRole("button",{name:"関東地方",exact:true}).click();
+    assert.equal(await page.locator(".capital-study-list button").count(),7);
+    for(const [index,kind] of [[1,"label"],[2,"pin"]]){
+      await page.locator(".capital-map-modes button").nth(index).click();
+      await page.getByRole("button",{name:"5問練習",exact:true}).click();
+      assert.equal(await page.locator(".capital-map-marker").count(),3);
+      const q=page.locator(".capital-map-question");
+      const answer=Number(await q.getAttribute("data-answer"));
+      const target=await q.getAttribute("data-target");
+      await page.locator(".capital-map-choices button").nth(answer).click();
+      assert.match(await page.locator(".atlas-feedback").textContent(),/正解/);
+      assert.equal(await page.locator(".capital-map-marker.correct").count(),1);
+      assert.ok(await page.evaluate(({kind,target})=>JSON.parse(localStorage.getItem("pref-puzzle:capital-map:v1"))[kind].includes(target),{kind,target}));
+      await page.screenshot({path:`${out}/capital-map-${kind}-${width}.png`});
+      assert.ok(await page.locator(".atlas-body").evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+    }
     await page.locator(".atlas-footer button").click();
     const downloadPromise=page.waitForEvent("download");
     await page.getByRole("button",{name:"図鑑記録を保存（JSON）"}).click();

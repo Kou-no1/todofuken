@@ -8,8 +8,9 @@ import { AgricultureCompare, FoodJourney, PrefectureFeatures, RegionalSources } 
 import { journeyCounts, type JourneyCourse } from "../../utils/journeyMission";
 import { JourneyGallery } from "./JourneyGallery";
 import { ArtworkReview } from "./ArtworkReview";
+import { CapitalMapMode } from "./CapitalMapMode";
 
-export type AtlasView = "atlas" | "themes" | "quiz" | "guide" | "compare" | "food" | "gallery";
+export type AtlasView = "atlas" | "themes" | "quiz" | "guide" | "compare" | "food" | "gallery" | "capital-map";
 type View = AtlasView;
 const views = [
   { id: "atlas", name: "47都道府県ずかん", desc: "名前・形・県庁所在地" },
@@ -17,7 +18,8 @@ const views = [
   { id: "quiz", name: "地理ミッション", desc: "知ったことをたしかめる" },
   { id: "compare", name: "農業をくらべる", desc: "2県のデータを見くらべる" },
   { id: "food", name: "日本一周の旅", desc: "食・工芸・名所 141スタンプ" },
-  { id: "gallery", name: "発見カード図鑑", desc: "141種類を自由にしらべる" }
+  { id: "gallery", name: "発見カード図鑑", desc: "141種類を自由にしらべる" },
+  { id: "capital-map", name: "県庁所在地の地図", desc: "市区名・位置ピン" }
 ] as const;
 
 function Ruby({ text, reading }: { text: string; reading: string }) {
@@ -196,11 +198,12 @@ export function AtlasMode({ onHome, initialView = "atlas" }: { onHome: () => voi
       {view === "compare" && <AgricultureCompare initialId={selected}/>}
       {view === "food" && <FoodJourney initialCourse={journeyCourse} solved={progress.solved} onSolve={id=>{persist(addAtlasProgress(progressRef.current,"solved",id));}} onExplore={id=>{setRegion("all");pick(id);switchView("atlas");}}/>}
       {view === "gallery" && <JourneyGallery solved={progress.solved} onExplore={id=>{setRegion("all");pick(id);switchView("atlas");}} onTravel={kind=>{setJourneyCourse(kind);switchView("food");}}/>}
+      {view === "capital-map" && <CapitalMapMode/>}
       {view === "guide" && <section className="atlas-panel atlas-guide">
         <h2>保護者・先生へ</h2><p>都道府県の形・位置・県名・県庁所在地を結びつけた後、地域の特色を学ぶための教材です。既存パズルや練習はすべて従来どおり利用できます。</p>
         <h3>家庭や授業での使い方</h3><ol><li>まず地方別「覚えるモード」で形と場所を確かめる。</li><li>日本地図ずかんで県名・県庁所在地を見て、テーマ地図の特色を比べる。</li><li>紙に考えを書き、パズルや地理ミッションで振り返る。速さだけで評価しない。</li></ol>
         <h3>図鑑の学習記録</h3><p>「見た都道府県」は選択した県の数、「正解したミッション」はテーマ問題のうち一度でも正解した数、「旅のスタンプ」は郷土食・伝統的工芸品・名所や文化の問題に正解した種類数（各47、計141）です。定着度や成績を判定するものではありません。端末内だけに保存し、外部には送信しません。</p>
-        <p>下のバックアップには新しい図鑑の記録だけが含まれます。既存のパズル・なぞり書き・タイム記録は対象外です。復元は加算方式で既存図鑑記録を消しません。</p>
+        <p>下のバックアップには新しい図鑑の記録だけが含まれます。既存のパズル・なぞり書き・タイム記録・県庁所在地の地図トレーニング記録は対象外です。復元は加算方式で既存図鑑記録を消しません。</p>
         <div className="atlas-options"><button type="button" onClick={downloadBackup}>図鑑記録を保存（JSON）</button><button type="button" onClick={() => fileRef.current?.click()}>図鑑記録を読み込む</button><input id="atlas-backup-file" ref={fileRef} type="file" accept=".json,application/json" hidden onChange={e => void importBackup(e.target.files?.[0])}/></div>
         <h3>紙とデジタルの連動・無料見本</h3><p>下の1枚を印刷して、テーマ地図と合わせて学べます。紙だけで取り組めるよう、先生・保護者が読み上げるヒントも記載しています。</p>
         <div className="atlas-print-sample"><p className="atlas-kicker">まなびたね 学習パックシリーズ / 無料見本 v0.1</p><h2>日本の特色 発見シート</h2><p>地図帳や「日本地図ずかん」のテーマ地図を使おう。</p><p>1. 富士山がまたがる2つの県は？</p><div className="atlas-write-line"/><p>2. 琵琶湖がある県は？</p><div className="atlas-write-line"/><p>3. 津軽地方のりんごづくりを紹介した県は？</p><div className="atlas-write-line"/><p>4. 県境や地形とくらしの関係について、気づいたことを書こう。</p><div className="atlas-write-line atlas-write-tall"/><details><summary>保護者・先生用の答えとヒント</summary><p>1. 山梨県・静岡県　2. 滋賀県　3. 青森県。4は理由や気づきを自由に記述。ヒント：地図帳で山と湖、県境の位置を確認し、身近な産地表示も見てみましょう。</p></details></div>

@@ -324,6 +324,7 @@ export function ModeSelect({
           <button type="button" data-view="compare" disabled={launchingMode!==null} onClick={()=>startLaunch("compare",()=>onAtlas("compare"))}><span className="secondary-visual secondary-bars" aria-hidden="true"><i/><i/><i/></span><span><strong>農業をくらべる</strong><small>2県のデータを比較</small></span><span aria-hidden="true">→</span></button>
           <button type="button" data-view="themes" disabled={launchingMode!==null} onClick={()=>startLaunch("themes",()=>onAtlas("themes"))}><span className="secondary-visual" aria-hidden="true">地</span><span><strong>テーマ地図</strong><small>地形・農業・工業の例</small></span><span aria-hidden="true">→</span></button>
           <button type="button" data-view="quiz" disabled={launchingMode!==null} onClick={()=>startLaunch("quiz",()=>onAtlas("quiz"))}><span className="secondary-visual" aria-hidden="true">問</span><span><strong>地理ミッション</strong><small>学んだことを確かめる</small></span><span aria-hidden="true">→</span></button>
+          <button type="button" data-view="capital-map" disabled={launchingMode!==null} onClick={()=>startLaunch("capital-map",()=>onAtlas("capital-map"))}><span className="secondary-visual" aria-hidden="true">都</span><span><strong>県庁所在地の地図</strong><small>市区名と位置を学ぶ</small></span><span aria-hidden="true">→</span></button>
         </div>
       </section>
       <section className="flagship-section" aria-labelledby="flagship-daily-title">

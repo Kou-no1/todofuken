@@ -125,6 +125,9 @@ export function App() {
               meta: "ベストは別にのこります",
               onClick: startDifferentCapitalQuiz,
               mode: "capital-quiz-special"
+            },
+            {
+              emoji: "📍", label: "地図で学ぶ", title: "県庁所在地の位置", description: "地図で覚える・県名ラベル・位置ピン", meta: "47都道府県", onClick: () => {setAtlasView("capital-map");setScreen("atlas");}, mode: "capital-pin"
             }
           ]}
           onBack={goHome}
