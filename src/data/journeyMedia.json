@@ -1,1 +1,238 @@
-[]
+[
+  {
+    "appId": "todofuken",
+    "id": "specialty-hokkaido",
+    "name": "夕張メロン",
+    "status": "candidate",
+    "origin": "generated",
+    "generatedAt": "2026-12-08",
+    "checkedAt": "2026-12-08",
+    "sourceUrl": "https://www.maff.go.jp/j/shokusan/gi_act/register/0004/index.html",
+    "sourceTitle": "農林水産省 GI第4号",
+    "description": "網目のある果皮と橙色の果肉。北海道夕張市の産品の例。",
+    "alt": "網目模様のメロンと橙色の切り口",
+    "reviewNote": "資料の特徴と生成画像を目視照合。実物の産地・品種を証明しない。候補版。",
+    "rightsNote": "GPT Images独自生成。写真・認証マークの転載なし。商用・印刷・再配布の最終確認前。",
+    "originalWidth": 627,
+    "originalHeight": 627,
+    "originalSha256": "b072ca32396d576d916e23cb8dabe08bf83d9eaaef510fee1edaeacd52050711",
+    "originalPath": "private-artwork/specialty-hokkaido/original.png",
+    "sourceSheet": "source-sheet-20261208.png",
+    "cropBox": [
+      0,
+      0,
+      627,
+      627
+    ],
+    "version": "v0.2",
+    "thumb": {
+      "path": "atlas-art/specialty-hokkaido-thumb-b0083eb103ca.webp",
+      "width": 320,
+      "height": 320,
+      "bytes": 18426,
+      "sha256": "b0083eb103cae7c88fd475b41a5652f47371065764892b9373e50730910a916c"
+    },
+    "detail": {
+      "path": "atlas-art/specialty-hokkaido-detail-7264c5df385e.webp",
+      "width": 627,
+      "height": 627,
+      "bytes": 63444,
+      "sha256": "7264c5df385e63f0cb779f885c21c668147d335d2a62a4935c64a6af1d2101ff"
+    }
+  },
+  {
+    "appId": "todofuken",
+    "id": "specialty-yamagata",
+    "name": "東根さくらんぼ",
+    "status": "candidate",
+    "origin": "generated",
+    "generatedAt": "2026-12-08",
+    "checkedAt": "2026-12-08",
+    "sourceUrl": "https://www.maff.go.jp/j/shokusan/gi_act/register/0030/index.html",
+    "sourceTitle": "農林水産省 GI第30号",
+    "description": "赤く色づいた大きな果実の一例。山形県東根市と周辺地域で生産される。",
+    "alt": "赤く色づいたさくらんぼと葉",
+    "reviewNote": "資料の特徴と生成画像を目視照合。実物の産地・品種を証明しない。候補版。",
+    "rightsNote": "GPT Images独自生成。写真・認証マークの転載なし。商用・印刷・再配布の最終確認前。",
+    "originalWidth": 627,
+    "originalHeight": 627,
+    "originalSha256": "f222ac717a600ad47dbd5073f06ba33f0ac94850e13283b972742b686b090af9",
+    "originalPath": "private-artwork/specialty-yamagata/original.png",
+    "sourceSheet": "source-sheet-20261208.png",
+    "cropBox": [
+      627,
+      0,
+      1254,
+      627
+    ],
+    "version": "v0.2",
+    "thumb": {
+      "path": "atlas-art/specialty-yamagata-thumb-067eca314e68.webp",
+      "width": 320,
+      "height": 320,
+      "bytes": 11902,
+      "sha256": "067eca314e68959d4d11f779fed27044c354c130f555c4f82f607cd0f5c41a88"
+    },
+    "detail": {
+      "path": "atlas-art/specialty-yamagata-detail-72d3b62c5cb8.webp",
+      "width": 627,
+      "height": 627,
+      "bytes": 39746,
+      "sha256": "72d3b62c5cb83285875d1fc92949b8cec116ccebaf4cf3a11ec17a1967e57ddb"
+    }
+  },
+  {
+    "appId": "todofuken",
+    "id": "food-hokkaido",
+    "name": "石狩鍋",
+    "status": "candidate",
+    "origin": "generated",
+    "generatedAt": "2026-12-08",
+    "checkedAt": "2026-12-08",
+    "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/ishikarinabe_hokkaido.html",
+    "sourceTitle": "農林水産省 うちの郷土料理 石狩鍋",
+    "description": "サケとキャベツ、大根などを味噌仕立てで煮込む鍋料理。",
+    "alt": "サケとキャベツ、大根などの鍋料理",
+    "reviewNote": "資料の特徴と生成画像を目視照合。実物の産地・品種を証明しない。候補版。",
+    "rightsNote": "GPT Images独自生成。写真・認証マークの転載なし。商用・印刷・再配布の最終確認前。",
+    "originalWidth": 627,
+    "originalHeight": 627,
+    "originalSha256": "75819051c3e7dd5823484dae70534407e892e19f64efabe51d01a1952192b904",
+    "originalPath": "private-artwork/food-hokkaido/original.png",
+    "sourceSheet": "source-sheet-20261208.png",
+    "cropBox": [
+      0,
+      627,
+      627,
+      1254
+    ],
+    "version": "v0.2",
+    "thumb": {
+      "path": "atlas-art/food-hokkaido-thumb-7cd8a3c33e18.webp",
+      "width": 320,
+      "height": 320,
+      "bytes": 17226,
+      "sha256": "7cd8a3c33e188f3b1e232dd44e4d1fed4a82fdd8b08d5a10e6a8b28da1df2175"
+    },
+    "detail": {
+      "path": "atlas-art/food-hokkaido-detail-2f85753b4d98.webp",
+      "width": 627,
+      "height": 627,
+      "bytes": 60706,
+      "sha256": "2f85753b4d983f31beb3a8023f1aa57f595fbc50f2c6deb8fa8d27b52fde8edb"
+    }
+  },
+  {
+    "appId": "todofuken",
+    "id": "food-chiba",
+    "name": "祭りずし",
+    "status": "candidate",
+    "origin": "generated",
+    "generatedAt": "2026-12-08",
+    "checkedAt": "2026-12-08",
+    "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/futomaki_zushi_chiba.html",
+    "sourceTitle": "農林水産省 うちの郷土料理 太巻ずし",
+    "description": "卵・酢飯・海苔などを組み合わせ、切り口に花模様を表した例。",
+    "alt": "花模様の太巻きずし",
+    "reviewNote": "資料の特徴と生成画像を目視照合。実物の産地・品種を証明しない。候補版。",
+    "rightsNote": "GPT Images独自生成。写真・認証マークの転載なし。商用・印刷・再配布の最終確認前。",
+    "originalWidth": 627,
+    "originalHeight": 627,
+    "originalSha256": "2eb9e241795fb88e7018497f0ddaf45dc684e775ce14c276b421b150ec915c3a",
+    "originalPath": "private-artwork/food-chiba/original.png",
+    "sourceSheet": "source-sheet-20261208.png",
+    "cropBox": [
+      627,
+      627,
+      1254,
+      1254
+    ],
+    "version": "v0.2",
+    "thumb": {
+      "path": "atlas-art/food-chiba-thumb-d586717334f6.webp",
+      "width": 320,
+      "height": 320,
+      "bytes": 19868,
+      "sha256": "d586717334f6370f3d6db60a078e5e5df44dbd1482034ba767baf2126c27dfce"
+    },
+    "detail": {
+      "path": "atlas-art/food-chiba-detail-d5c88c5b9518.webp",
+      "width": 627,
+      "height": 627,
+      "bytes": 64274,
+      "sha256": "d5c88c5b9518160bfbdef85807ff21a2d77d6c19a58e513d7cb994e2f2f4b340"
+    }
+  },
+  {
+    "appId": "todofuken",
+    "id": "food-gunma",
+    "name": "おっきりこみ",
+    "status": "candidate",
+    "origin": "generated",
+    "generatedAt": "2026-12-07",
+    "checkedAt": "2026-12-08",
+    "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/32_1_gunma.html",
+    "sourceTitle": "農林水産省 うちの郷土料理 おっきりこみ",
+    "description": "幅広の小麦麺と野菜、きのこの煮込み料理。",
+    "alt": "幅広の麺と野菜・きのこの煮込み",
+    "reviewNote": "資料の特徴と生成画像を目視照合。実物の産地・品種を証明しない。候補版。",
+    "rightsNote": "GPT Images独自生成。写真・認証マークの転載なし。商用・印刷・再配布の最終確認前。",
+    "originalWidth": 1254,
+    "originalHeight": 1254,
+    "originalSha256": "82d7bd29c216f5823b5dee2be9a61e4d61f22c4364023ef9decaaed9417d8d35",
+    "originalPath": "private-artwork/food-gunma/original.png",
+    "sourceSheet": null,
+    "cropBox": null,
+    "version": "v0.2",
+    "thumb": {
+      "path": "atlas-art/food-gunma-thumb-43dd32d1e179.webp",
+      "width": 320,
+      "height": 320,
+      "bytes": 16382,
+      "sha256": "43dd32d1e179027310ae9730b944c4e188421a21a937c9590a9f2d7c8dbff013"
+    },
+    "detail": {
+      "path": "atlas-art/food-gunma-detail-b627ee03db33.webp",
+      "width": 960,
+      "height": 960,
+      "bytes": 132734,
+      "sha256": "b627ee03db3322a3ad0ebc13936e8a2b741a3b23f64de6cb65e60f8761470b4c"
+    }
+  },
+  {
+    "appId": "todofuken",
+    "id": "food-tokyo",
+    "name": "深川めし",
+    "status": "candidate",
+    "origin": "generated",
+    "generatedAt": "2026-12-07",
+    "checkedAt": "2026-12-08",
+    "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/34_1_tokyo.html",
+    "sourceTitle": "農林水産省 うちの郷土料理 深川めし",
+    "description": "米にアサリとねぎなどの汁をかけた料理の一例。",
+    "alt": "米とアサリ、ねぎの料理",
+    "reviewNote": "資料の特徴と生成画像を目視照合。実物の産地・品種を証明しない。候補版。",
+    "rightsNote": "GPT Images独自生成。写真・認証マークの転載なし。商用・印刷・再配布の最終確認前。",
+    "originalWidth": 1254,
+    "originalHeight": 1254,
+    "originalSha256": "c95f4831f3906fbc146ea4f9657e2547ff333a86373b8ec0ca89ccd43fdfb50b",
+    "originalPath": "private-artwork/food-tokyo/original.png",
+    "sourceSheet": null,
+    "cropBox": null,
+    "version": "v0.2",
+    "thumb": {
+      "path": "atlas-art/food-tokyo-thumb-503892267980.webp",
+      "width": 320,
+      "height": 320,
+      "bytes": 20670,
+      "sha256": "50389226798086701c6eedd7903487c92f7f55eefc894db3025347226c14f44b"
+    },
+    "detail": {
+      "path": "atlas-art/food-tokyo-detail-d846f777c703.webp",
+      "width": 960,
+      "height": 960,
+      "bytes": 167650,
+      "sha256": "d846f777c7032c695981b950f283bbabe8aa17d697fded0f13fe74ae7e87cd35"
+    }
+  }
+]

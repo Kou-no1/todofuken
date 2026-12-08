@@ -46,9 +46,9 @@ def main():
         require(all(not n.startswith("/") and "\\" not in n and ".." not in pathlib.PurePosixPath(n).parts for n in names),"Unsafe ZIP entry")
         pack=json.loads(z.read("manifest.json"))
         require(pack.get("schemaVersion")==1 and pack.get("status")=="draft" and isinstance(pack.get("items"),list),"Invalid draft pack")
-        require(0<len(pack["items"])<=141,"Invalid item count")
+        require(0<len(pack["items"])<=188,"Invalid item count")
         for m in pack["items"]:
-            id=m["id"]; match=re.fullmatch(r"(food|craft|place)-([a-z-]+)",id)
+            id=m["id"]; match=re.fullmatch(r"(food|craft|place|specialty)-([a-z-]+)",id)
             require(match and match.group(2) in pref_ids and id not in seen and id!="place-hiroshima","Invalid or duplicate content ID "+id)
             seen.add(id)
             require(m["status"]=="draft" and m["origin"]=="generated" and m["sourceUrl"].startswith("https://") and m["alt"].strip(),"Invalid origin or reference "+id)

@@ -3,6 +3,8 @@ import {prefectures,prefectureById,JAPAN_BBOX} from "../../data/prefectures";
 import {regions} from "../../data/regions";
 import {productionStudy,productionById,industryExamples,industryExampleById,industryRanking,industryRank,industryBand,industryMetrics,formatIndustry,specialtySource,GI_SOURCE,INDUSTRY_SOURCE,type IndustryMetric} from "../../data/productionStudy";
 import {normalizeSearch} from "../../utils/journeyGallery";
+import {JourneyArt} from "./JourneyArt";
+import {mediaFor,journeyMediaById} from "../../data/journeyMedia";
 import "../../styles/production-study.css";
 function Reading({text,reading}:{text:string;reading:string}){return <ruby>{text}<rt>{reading}</rt></ruby>;}
 function ProductionSource({id}:{id:string}){const s=specialtySource(id);const r=productionById.get(id)!;return <p className="atlas-caption">{r.gi? "GI登録番号 第"+r.gi+"号・": "地域の産品例・"}資料：{s.title}</p>;}
@@ -11,6 +13,8 @@ export function PrefectureProduction({id,onOpen}:{id:string;onOpen?:()=>void}){
  return <section className="regional-feature production-pref-card">
    <p className="atlas-kicker">05 / PRODUCTS & INDUSTRY</p><h4>特産品・工業</h4>
    <p className="regional-food-title"><Reading text={r.name} reading={r.reading}/></p><span className="regional-category">{r.kind}</span>
+   <JourneyArt id={"specialty-"+id}/>
+   {mediaFor("specialty-"+id)?.description&&<p>{mediaFor("specialty-"+id)?.description}</p>}
    <ProductionSource id={id}/>
    <p>製造品出荷額等（2023年）：<strong>{formatIndustry(r.shipments,"shipments")}</strong></p>
    {example&&<div className="production-local-example"><strong>{example.name}</strong><p>{example.summary}</p></div>}
@@ -49,9 +53,9 @@ export function ProductionStudy({initialId,onExplore}:{initialId?:string;onExplo
    <div className="gallery-query"><label htmlFor="specialty-search">県名・産品名・よみで探す</label><div><input id="specialty-search" type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="例：ふかや、ぐんま"/><button type="button" onClick={()=>setQuery("")}>消す</button></div></div>
    <div className="atlas-options" aria-label="産品の種類">{kinds.map(k=><button key={k} type="button" aria-pressed={kind===k} onClick={()=>setKind(k)}>{k}</button>)}</div>
    <label className="production-gi-filter"><input type="checkbox" checked={onlyGi} onChange={e=>setOnlyGi(e.target.checked)}/>GI登録産品だけ</label>
-   <p className="production-result-count" role="status">{filtered.length} 件の産品</p>
+   <p className="production-result-count" role="status">{filtered.length} 件の産品</p><p className="atlas-caption">イラスト掲載 {productionStudy.filter(r=>journeyMediaById.has("specialty-"+r.id)).length} / 47点。未掲載の産品も文字情報で学べます。</p>
    <p className="atlas-caption">GIは地域と結びついた産品の名称を保護する制度です。44件は国の登録一覧、3件は県の産品紹介に基づく例。生産量の順位や、県を代表する唯一の産品という意味ではありません。分類は学習用の簡易分類です。</p>
-   <div className="production-grid">{filtered.map(r=><article key={r.id} className="production-product-card"><span className="atlas-kicker">{prefectureById.get(r.id)?.name} / {r.kind}</span><h3><Reading text={r.name} reading={r.reading}/></h3><span className="atlas-caption">{r.gi?"GI登録 第"+r.gi+"号":"県の産品紹介"}</span><button type="button" onClick={()=>onExplore(r.id)}>都道府県カード →</button></article>)}</div>
+   <div className="production-grid">{filtered.map(r=><button type="button" key={r.id} className="production-product-card specialty-product-card" onClick={()=>onExplore(r.id)}><span className="atlas-kicker">{prefectureById.get(r.id)?.name} / {r.kind}</span><JourneyArt id={"specialty-"+r.id} variant="thumb" caption={false}/><strong className="specialty-name"><Reading text={r.name} reading={r.reading}/></strong><span className="atlas-caption">{r.gi?"GI登録 第"+r.gi+"号":"県の産品紹介"}</span><span className="specialty-card-link">県の特色をしらべる →</span></button>)}</div>
    {filtered.length===0&&<p>条件を変えて探してみよう。</p>}
   </>:<>
    <div className="atlas-options production-metrics" aria-label="くらべる指標">{industryMetrics.map(x=><button key={x.id} type="button" aria-pressed={metric===x.id} onClick={()=>setMetric(x.id)}>{x.label}（{x.year}年）</button>)}</div>

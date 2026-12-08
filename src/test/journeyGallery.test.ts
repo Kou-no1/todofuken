@@ -1,7 +1,7 @@
 import {describe,it,expect} from "vitest";
 import {journeyById,journeyRecords} from "../data/journeyCatalog";
 import {filterJourneyGallery,normalizeSearch} from "../utils/journeyGallery";
-import {journeyMedia,validateJourneyMedia,mediaFor,type JourneyMedia} from "../data/journeyMedia";
+import {journeyMedia,validateJourneyMedia,mediaFor,isKnownMediaId,type JourneyMedia} from "../data/journeyMedia";
 describe("discovery gallery",()=>{
   it("keeps all 141 educational cards accessible with or without stamps",()=>{
     expect(filterJourneyGallery("","all","all","all",[])).toHaveLength(141);
@@ -19,7 +19,12 @@ describe("discovery gallery",()=>{
   });
   it("registers only approved, local, valid artwork and keeps text fallback",()=>{
     expect(validateJourneyMedia(journeyMedia)).toEqual([]);
-    expect(journeyMedia.every(m=>journeyById.has(m.id))).toBe(true);
+    expect(journeyMedia.every(m=>isKnownMediaId(m.id))).toBe(true);
+    expect(journeyMedia).toHaveLength(6);
+    expect(journeyMedia.filter(m=>m.id.startsWith("food-"))).toHaveLength(4);
+    expect(journeyMedia.filter(m=>m.id.startsWith("specialty-"))).toHaveLength(2);
+    expect(validateJourneyMedia(journeyMedia,true)).toHaveLength(6);
+    expect(mediaFor("specialty-hokkaido")?.originalWidth).toBe(627);
     expect(mediaFor("invalid")).toBeUndefined();
     const hash="a".repeat(64);
     const m={id:"food-gunma",status:"approved",origin:"generated",generatedAt:"2026-12-07",checkedAt:"2026-12-07",sourceUrl:"https://www.maff.go.jp/",alt:"参考イラスト",reviewNote:"確認",rightsNote:"確認",originalWidth:1254,originalHeight:1254,originalSha256:hash,

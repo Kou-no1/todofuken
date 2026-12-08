@@ -34,3 +34,5 @@
 .production-local-example p{margin-bottom:0}
 @media(max-width:740px){.production-industry-layout{grid-template-columns:1fr}.production-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.production-product-card{padding:10px}.production-product-card h3{font-size:1rem}}
 @media(max-width:350px){.production-grid{grid-template-columns:1fr}.production-ranking button{grid-template-columns:42px minmax(0,1fr) auto;font-size:.77rem;padding:8px}.production-tabs button{padding:8px;font-size:.85rem}}
+
+.production-study .specialty-product-card{text-align:left;min-height:132px;cursor:pointer;box-shadow:0 2px 0 #d4e0e5;align-items:stretch;background:#fff;border-color:#adc5d0}.specialty-product-card .specialty-name{font-size:1.1rem;line-height:1.55}.specialty-card-link{font-size:.85rem;font-weight:800;margin-top:auto;color:#20586d}.specialty-product-card:hover,.specialty-product-card:focus-visible{border-color:#256b86}.specialty-product-card .journey-art{width:100%}

@@ -23,7 +23,7 @@ export function JourneyGallery({solved,onExplore,onTravel}:{solved:readonly stri
   useEffect(()=>{if(active)detailRef.current?.focus();},[active]);
   const close=()=>{setActive(undefined);lastCard.current?.focus();};
   return <section className="atlas-panel journey-gallery" aria-label="発見カード図鑑">
-    <div className="gallery-hero"><p className="atlas-kicker">JAPAN DISCOVERY ENCYCLOPEDIA</p><h2>発見カード図鑑</h2><p>日本全国の食・工芸・名所や文化を調べよう。スタンプがなくても、全てのカードを自由に読めます。</p><div className="gallery-summary"><strong>{journeyRecords.length}<small> 種類のカード</small></strong><span>イラスト掲載 {journeyMediaById.size} / {journeyRecords.length} 点</span></div></div>
+    <div className="gallery-hero"><p className="atlas-kicker">JAPAN DISCOVERY ENCYCLOPEDIA</p><h2>発見カード図鑑</h2><p>日本全国の食・工芸・名所や文化を調べよう。スタンプがなくても、全てのカードを自由に読めます。</p><div className="gallery-summary"><strong>{journeyRecords.length}<small> 種類のカード</small></strong><span>イラスト掲載 {journeyRecords.filter(r=>journeyMediaById.has(r.id)).length} / {journeyRecords.length} 点</span></div></div>
     <div className="gallery-filters">
       <div className="atlas-options" aria-label="カードの種類"><button type="button" aria-pressed={kind==="all"} onClick={()=>{change();setKind("all");}}>すべて</button>{journeyKinds.map(k=><button key={k.id} type="button" aria-pressed={kind===k.id} onClick={()=>{change();setKind(k.id);}}>{k.marker}・{k.label}</button>)}</div>
       <div className="atlas-options" aria-label="地方"><button type="button" aria-pressed={region==="all"} onClick={()=>{change();setRegion("all");}}>全国</button>{regions.map(r=><button key={r.id} type="button" aria-pressed={region===r.id} onClick={()=>{change();setRegion(r.id);}}>{r.name}</button>)}</div>
