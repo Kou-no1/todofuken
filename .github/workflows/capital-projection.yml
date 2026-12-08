@@ -1,0 +1,24 @@
+name: Verify capital map projection
+on:
+  push:
+    branches:
+      - 'rebuild/**'
+    paths:
+      - 'scripts/check-capital-projection.cjs'
+      - 'src/data/capitalCoordinates.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  projection:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Recover original map projection from pinned source
+        run: |
+          curl --fail --location --retry 2 --max-time 120 'https://raw.githubusercontent.com/piuccio/open-data-jp-prefectures-geojson/513fb852832c99470e16b95a30ddd68bf3469dc0/output/prefectures.geojson' --output "$RUNNER_TEMP/prefectures.geojson"
+          node scripts/check-capital-projection.cjs "$RUNNER_TEMP/prefectures.geojson"
