@@ -50,7 +50,7 @@ export function ProductionStudy({initialId,onExplore}:{initialId?:string;onExplo
    <div className="atlas-options" aria-label="産品の種類">{kinds.map(k=><button key={k} type="button" aria-pressed={kind===k} onClick={()=>setKind(k)}>{k}</button>)}</div>
    <label className="production-gi-filter"><input type="checkbox" checked={onlyGi} onChange={e=>setOnlyGi(e.target.checked)}/>GI登録産品だけ</label>
    <p className="production-result-count" role="status">{filtered.length} 件の産品</p>
-   <p className="atlas-caption">GIは地域と結びついた産品の名称を保護する制度です。44件は国の登録一覧、3件は県の産品紹介に基づく例。生産量の順位や、県を代表する唯一の産品という意味ではありません。</p>
+   <p className="atlas-caption">GIは地域と結びついた産品の名称を保護する制度です。44件は国の登録一覧、3件は県の産品紹介に基づく例。生産量の順位や、県を代表する唯一の産品という意味ではありません。分類は学習用の簡易分類です。</p>
    <div className="production-grid">{filtered.map(r=><article key={r.id} className="production-product-card"><span className="atlas-kicker">{prefectureById.get(r.id)?.name} / {r.kind}</span><h3><Reading text={r.name} reading={r.reading}/></h3><span className="atlas-caption">{r.gi?"GI登録 第"+r.gi+"号":"県の産品紹介"}</span><button type="button" onClick={()=>onExplore(r.id)}>都道府県カード →</button></article>)}</div>
    {filtered.length===0&&<p>条件を変えて探してみよう。</p>}
   </>:<>

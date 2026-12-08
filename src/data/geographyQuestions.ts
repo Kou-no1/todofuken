@@ -62,14 +62,24 @@ const specialtyQuestions:GeoQuestion[]=productionStudy.map(r=>{
  const ordered=[...same,...options.filter(o=>!same.includes(o))];
  return {id:"specialty-"+r.id,category:"specialty",prefectureIds:[r.id],prompt:p.name+"の産品として、この図鑑で紹介しているものは？",reading:p.kana,answer:{text:r.name,reading:r.reading},distractors:distinct(ordered.map(o=>({text:o.name,reading:o.reading})),r.name).slice(0,6),explanation:r.name+"は"+p.name+"の産品の例です。"+(r.gi?"GI登録番号は第"+r.gi+"号。":"県の産品紹介を参照。")+"生産量の順位や唯一の特産品という意味ではありません。",source:specialtySource(r.id).title};
 });
+const industrialProducts:Record<string,GeoOption>={
+ gunma:{text:"自動車・部品",reading:"じどうしゃ・ぶひん"},aichi:{text:"自動車・部品",reading:"じどうしゃ・ぶひん"},hiroshima:{text:"自動車・部品",reading:"じどうしゃ・ぶひん"},
+ fukui:{text:"眼鏡枠",reading:"めがねわく"},shizuoka:{text:"楽器",reading:"がっき"},ehime:{text:"タオル",reading:"たおる"}
+};
 const industryProductQuestions:GeoQuestion[]=industryExamples.map(r=>{
  const p=prefectureById.get(r.id)!;
- return {id:"industry-product-"+r.id,category:"industry",prefectureIds:[r.id],prompt:p.name+"の"+r.area+"について、この図鑑で紹介している工業製品は？",answer:{text:r.name,reading:r.reading},distractors:industryExamples.filter(o=>o.id!==r.id).map(o=>({text:o.name,reading:o.reading})),explanation:r.summary,source:r.title};
+ const answer=industrialProducts[r.id];
+ return {id:"industry-product-"+r.id,category:"industry",prefectureIds:[r.id],prompt:p.name+"の"+r.area+"について、この図鑑で紹介している工業製品は？",answer,distractors:distinct(Object.values(industrialProducts),answer.text),explanation:r.summary,source:r.title};
 });
 // Read a displayed set of actual statistics rather than memorizing exact monetary values.
-const industryDataQuestions:GeoQuestion[]=productionStudy.map((r,i)=>{
+const industryTriplets=new Set<string>();
+const industryDataQuestions:GeoQuestion[]=productionStudy.map(r=>{
  const others=productionStudy.filter(o=>o.id!==r.id&&prefectureById.get(o.id)?.regionId===prefectureById.get(r.id)?.regionId&&o.shipments!==r.shipments);
- const group=[r,others[(i+1)%others.length],others[(i+3)%others.length]].sort((a,b)=>prefectures.findIndex(p=>p.id===a.id)-prefectures.findIndex(p=>p.id===b.id));
+ const groups=others.flatMap((a,i)=>others.slice(i+1).map(b=>[r,a,b].sort((x,y)=>prefectures.findIndex(p=>p.id===x.id)-prefectures.findIndex(p=>p.id===y.id))));
+ const key=(group:typeof groups[number])=>group.map(o=>o.id).join("/");
+ const group=groups.find(g=>!industryTriplets.has(key(g))&&new Set(g.map(o=>o.shipments)).size===3);
+ if(!group)throw Error("No distinct industrial comparison for "+r.id);
+ industryTriplets.add(key(group));
  const highest=[...group].sort((a,b)=>b.shipments-a.shipments)[0];
  const prompt="2023年の製造品出荷額等を比べよう。"+group.map(o=>prefectureById.get(o.id)!.name+"："+formatIndustry(o.shipments,"shipments")).join("、")+"。この3県で最も大きいのは？";
  return {id:"industry-data-"+r.id,category:"industry",prefectureIds:group.map(o=>o.id),prompt,answer:names(prefectureById.get(highest.id)!),distractors:group.filter(o=>o.id!==highest.id).map(o=>names(prefectureById.get(o.id)!)),explanation:"この3県の中では"+prefectureById.get(highest.id)!.name+"が"+formatIndustry(highest.shipments,"shipments")+"で最大です。製造品出荷額等は利益ではありません。",source:INDUSTRY_SOURCE.title};

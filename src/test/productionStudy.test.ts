@@ -24,6 +24,12 @@ describe("official industry and specialty dataset",()=>{
   expect(industryExamples).toHaveLength(6);
   expect(geographyQuestions.filter(q=>q.category==="specialty")).toHaveLength(47);
   expect(geographyQuestions.filter(q=>q.category==="industry")).toHaveLength(53);
-  for(const q of geographyQuestions.filter(q=>q.id.startsWith("industry-data-")))expect(new Set(q.prefectureIds).size).toBe(3);
+  const data=geographyQuestions.filter(q=>q.id.startsWith("industry-data-"));
+  expect(new Set(data.map(q=>q.prompt)).size).toBe(47);
+  for(const q of data)expect(new Set(q.prefectureIds).size).toBe(3);
+  for(const q of geographyQuestions.filter(q=>q.id.startsWith("industry-product-"))) {
+   expect(q.distractors).toHaveLength(3);
+   expect(q.answer.text).not.toMatch(/[（(]/);
+  }
  });
 });
