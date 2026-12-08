@@ -15,7 +15,7 @@ try{for(const [width,height] of [[320,640],[375,667],[390,844],[768,1024],[1440,
  }
  assert.equal(await page.locator(".destination-production img").count(),2);
  await page.locator('[data-view="production"]').click();
- assert.equal(await page.locator(".specialty-product-card").count(),93);
+ assert.equal(await page.locator(".specialty-product-card").count(),107);
  await page.locator("#specialty-search").fill("夕張");
  const melon=page.locator(".specialty-product-card");
  assert.equal(await melon.count(),1);

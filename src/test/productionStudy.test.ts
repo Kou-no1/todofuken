@@ -22,7 +22,7 @@ describe("official industry and specialty dataset",()=>{
  });
  it("integrates every specialty and 53 industry questions",()=>{
   expect(industryExamples).toHaveLength(6);
-  expect(geographyQuestions.filter(q=>q.category==="specialty")).toHaveLength(93);
+  expect(geographyQuestions.filter(q=>q.category==="specialty")).toHaveLength(107);
   expect(geographyQuestions.filter(q=>q.category==="industry")).toHaveLength(53);
   const data=geographyQuestions.filter(q=>q.id.startsWith("industry-data-"));
   expect(new Set(data.map(q=>q.prompt)).size).toBe(47);

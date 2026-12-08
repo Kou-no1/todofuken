@@ -319,3 +319,26 @@ Batch 02の4題材・8WebPを候補版へ登録。ハッシュ・実寸・出典
 | food-extra-gifu-hoobamiso | 朴葉味噌 | 未制作・監修前 |
 | food-extra-shizuoka-oden | 静岡おでん | 未制作・監修前 |
 | food-extra-aichi-misonikomi | 味噌煮込みうどん | 未制作・監修前 |
+
+## Phase 4K 近畿追加題材（画像未制作）
+- `specialty-extra-mie-isecha` — 伊勢茶：資料 https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/ise_tya.html。GPT Images生成・原画監修・採用承認は未実施。
+- `specialty-extra-mie-mikan` — 温州みかん（三重）：資料 https://www.jaise.jp/nogyo/tokusanhin/。GPT Images生成・原画監修・採用承認は未実施。
+- `food-extra-mie-iseudon` — 伊勢うどん：資料 https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/iseudon_mie.html。GPT Images生成・原画監修・採用承認は未実施。
+- `specialty-extra-shiga-omimai` — 近江米：資料 https://www.ja-higashibiwako.jp/meal/product/。GPT Images生成・原画監修・採用承認は未実施。
+- `specialty-extra-shiga-hikonenashi` — 彦根梨：資料 https://www.ja-higashibiwako.jp/meal/product/。GPT Images生成・原画監修・採用承認は未実施。
+- `food-extra-shiga-ebimame` — えび豆：資料 https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/ebimame_shiga.html。GPT Images生成・原画監修・採用承認は未実施。
+- `specialty-extra-kyoto-kujonegi` — 九条ねぎ：資料 https://www.pref.kyoto.jp/brand/1-1kyobrandnatu.html。GPT Images生成・原画監修・採用承認は未実施。
+- `specialty-extra-kyoto-kyotakenoko` — 京たけのこ：資料 https://www.pref.kyoto.jp/brand/1-1kyobrandnatu.html。GPT Images生成・原画監修・採用承認は未実施。
+- `food-extra-kyoto-kamonasu-dengaku` — 賀茂なすの田楽：資料 https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/kamonasunodengaku_kyoto.html。GPT Images生成・原画監修・採用承認は未実施。
+- `specialty-extra-osaka-osakabudo` — 大阪ぶどう：資料 https://www.kouiki-kansai.jp/koikirengo/jisijimu/nosui/chisanchisyo/632.html。GPT Images生成・原画監修・採用承認は未実施。
+- `specialty-extra-osaka-senshucabbage` — 泉州キャベツ：資料 https://www.kouiki-kansai.jp/koikirengo/jisijimu/nosui/chisanchisyo/632.html。GPT Images生成・原画監修・採用承認は未実施。
+- `food-extra-osaka-takoyaki` — たこ焼き：資料 https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/area/osaka.html。GPT Images生成・原画監修・採用承認は未実施。
+- `specialty-extra-hyogo-awajionion` — 淡路島たまねぎ：資料 https://www.city.minamiawaji.hyogo.jp/soshiki/shoku/minamiawaji-tabetsukusu.html。GPT Images生成・原画監修・採用承認は未実施。
+- `specialty-extra-hyogo-awajilettuce` — レタス（淡路島）：資料 https://www.city.minamiawaji.hyogo.jp/soshiki/shoku/minamiawaji-tabetsukusu.html。GPT Images生成・原画監修・採用承認は未実施。
+- `food-extra-hyogo-akashiyaki` — 明石焼（玉子焼）：資料 https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/area/hyogo.html。GPT Images生成・原画監修・採用承認は未実施。
+- `specialty-extra-nara-kaki` — 柿（奈良）：資料 https://www.kouiki-kansai.jp/koikirengo/jisijimu/nosui/chisanchisyo/10404.html。GPT Images生成・原画監修・採用承認は未実施。
+- `specialty-extra-nara-yamatocha` — 大和茶：資料 https://www.pref.nara.lg.jp/n116/58619.html。GPT Images生成・原画監修・採用承認は未実施。
+- `food-extra-nara-chagayu` — 茶粥：資料 https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/chagayu_nara.html。GPT Images生成・原画監修・採用承認は未実施。
+- `specialty-extra-wakayama-mikan` — 温州みかん（和歌山）：資料 https://www.kouiki-kansai.jp/koikirengo/jisijimu/nosui/chisanchisyo/636.html。GPT Images生成・原画監修・採用承認は未実施。
+- `specialty-extra-wakayama-ume` — うめ（和歌山）：資料 https://www.kouiki-kansai.jp/koikirengo/jisijimu/nosui/chisanchisyo/636.html。GPT Images生成・原画監修・採用承認は未実施。
+- `food-extra-wakayama-sanmazushi` — さんまずし：資料 https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/area/wakayama.html。GPT Images生成・原画監修・採用承認は未実施。
