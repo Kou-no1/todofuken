@@ -5,7 +5,7 @@ import { landmarkById } from "./landmarkCatalog";
 export type JourneyImageVariant = {path:string;width:number;height:number;bytes:number;sha256:string};
 export type JourneyMedia = {
   id:string; status:"approved"|"candidate"; origin:"generated"; generatedAt:string; checkedAt:string; sourceUrl:string;
-  alt:string; description?:string; sourceTitle?:string; reviewNote:string; rightsNote:string; originalWidth:number; originalHeight:number; originalSha256:string;
+  alt:string; description?:string; sourceTitle?:string; approvalScope?:string; reviewNote:string; rightsNote:string; originalWidth:number; originalHeight:number; originalSha256:string;
   thumb:JourneyImageVariant; detail:JourneyImageVariant;
 };
 export function isKnownMediaId(id:string){return journeyById.has(id)||landmarkById.has(id)||(id.startsWith("specialty-")&&productionById.has(id.slice("specialty-".length)));}

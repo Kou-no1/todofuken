@@ -3,7 +3,7 @@
     "appId": "todofuken",
     "id": "specialty-hokkaido",
     "name": "夕張メロン",
-    "status": "candidate",
+    "status": "approved",
     "origin": "generated",
     "generatedAt": "2026-12-08",
     "checkedAt": "2026-12-08",
@@ -11,8 +11,8 @@
     "sourceTitle": "農林水産省 GI第4号",
     "description": "網目のある果皮と橙色の果肉。北海道夕張市の産品の例。",
     "alt": "網目模様のメロンと橙色の切り口",
-    "reviewNote": "資料の特徴と生成画像を目視照合。実物の産地・品種を証明しない。候補版。",
-    "rightsNote": "GPT Images独自生成。写真・認証マークの転載なし。商用・印刷・再配布の最終確認前。",
+    "reviewNote": "資料の特徴と生成画像を目視照合。実物の産地・品種を証明しない。候補版。 2026-12-08に登録済みサムネイル14点を目視再確認。題材を識別するための参考画として無料アプリで利用。精密な実景再現・品種同定・現況写真ではない。専門家による最終監修は未実施。",
+    "rightsNote": "GPT Imagesで独自生成した参考イラスト。今回のユーザーの無料アプリ本番公開指示の範囲で利用。販売用原本・商用印刷・再配布の承認とは区別する。",
     "originalWidth": 627,
     "originalHeight": 627,
     "originalSha256": "b072ca32396d576d916e23cb8dabe08bf83d9eaaef510fee1edaeacd52050711",
@@ -38,13 +38,14 @@
       "height": 627,
       "bytes": 63444,
       "sha256": "7264c5df385e63f0cb779f885c21c668147d335d2a62a4935c64a6af1d2101ff"
-    }
+    },
+    "approvalScope": "free-educational-reference-only"
   },
   {
     "appId": "todofuken",
     "id": "specialty-yamagata",
     "name": "東根さくらんぼ",
-    "status": "candidate",
+    "status": "approved",
     "origin": "generated",
     "generatedAt": "2026-12-08",
     "checkedAt": "2026-12-08",
@@ -52,8 +53,8 @@
     "sourceTitle": "農林水産省 GI第30号",
     "description": "赤く色づいた大きな果実の一例。山形県東根市と周辺地域で生産される。",
     "alt": "赤く色づいたさくらんぼと葉",
-    "reviewNote": "資料の特徴と生成画像を目視照合。実物の産地・品種を証明しない。候補版。",
-    "rightsNote": "GPT Images独自生成。写真・認証マークの転載なし。商用・印刷・再配布の最終確認前。",
+    "reviewNote": "資料の特徴と生成画像を目視照合。実物の産地・品種を証明しない。候補版。 2026-12-08に登録済みサムネイル14点を目視再確認。題材を識別するための参考画として無料アプリで利用。精密な実景再現・品種同定・現況写真ではない。専門家による最終監修は未実施。",
+    "rightsNote": "GPT Imagesで独自生成した参考イラスト。今回のユーザーの無料アプリ本番公開指示の範囲で利用。販売用原本・商用印刷・再配布の承認とは区別する。",
     "originalWidth": 627,
     "originalHeight": 627,
     "originalSha256": "f222ac717a600ad47dbd5073f06ba33f0ac94850e13283b972742b686b090af9",
@@ -79,13 +80,14 @@
       "height": 627,
       "bytes": 39746,
       "sha256": "72d3b62c5cb83285875d1fc92949b8cec116ccebaf4cf3a11ec17a1967e57ddb"
-    }
+    },
+    "approvalScope": "free-educational-reference-only"
   },
   {
     "appId": "todofuken",
     "id": "food-hokkaido",
     "name": "石狩鍋",
-    "status": "candidate",
+    "status": "approved",
     "origin": "generated",
     "generatedAt": "2026-12-08",
     "checkedAt": "2026-12-08",
@@ -93,8 +95,8 @@
     "sourceTitle": "農林水産省 うちの郷土料理 石狩鍋",
     "description": "サケとキャベツ、大根などを味噌仕立てで煮込む鍋料理。",
     "alt": "サケとキャベツ、大根などの鍋料理",
-    "reviewNote": "資料の特徴と生成画像を目視照合。実物の産地・品種を証明しない。候補版。",
-    "rightsNote": "GPT Images独自生成。写真・認証マークの転載なし。商用・印刷・再配布の最終確認前。",
+    "reviewNote": "資料の特徴と生成画像を目視照合。実物の産地・品種を証明しない。候補版。 2026-12-08に登録済みサムネイル14点を目視再確認。題材を識別するための参考画として無料アプリで利用。精密な実景再現・品種同定・現況写真ではない。専門家による最終監修は未実施。",
+    "rightsNote": "GPT Imagesで独自生成した参考イラスト。今回のユーザーの無料アプリ本番公開指示の範囲で利用。販売用原本・商用印刷・再配布の承認とは区別する。",
     "originalWidth": 627,
     "originalHeight": 627,
     "originalSha256": "75819051c3e7dd5823484dae70534407e892e19f64efabe51d01a1952192b904",
@@ -120,13 +122,14 @@
       "height": 627,
       "bytes": 60706,
       "sha256": "2f85753b4d983f31beb3a8023f1aa57f595fbc50f2c6deb8fa8d27b52fde8edb"
-    }
+    },
+    "approvalScope": "free-educational-reference-only"
   },
   {
     "appId": "todofuken",
     "id": "food-chiba",
     "name": "祭りずし",
-    "status": "candidate",
+    "status": "approved",
     "origin": "generated",
     "generatedAt": "2026-12-08",
     "checkedAt": "2026-12-08",
@@ -134,8 +137,8 @@
     "sourceTitle": "農林水産省 うちの郷土料理 太巻ずし",
     "description": "卵・酢飯・海苔などを組み合わせ、切り口に花模様を表した例。",
     "alt": "花模様の太巻きずし",
-    "reviewNote": "資料の特徴と生成画像を目視照合。実物の産地・品種を証明しない。候補版。",
-    "rightsNote": "GPT Images独自生成。写真・認証マークの転載なし。商用・印刷・再配布の最終確認前。",
+    "reviewNote": "資料の特徴と生成画像を目視照合。実物の産地・品種を証明しない。候補版。 2026-12-08に登録済みサムネイル14点を目視再確認。題材を識別するための参考画として無料アプリで利用。精密な実景再現・品種同定・現況写真ではない。専門家による最終監修は未実施。",
+    "rightsNote": "GPT Imagesで独自生成した参考イラスト。今回のユーザーの無料アプリ本番公開指示の範囲で利用。販売用原本・商用印刷・再配布の承認とは区別する。",
     "originalWidth": 627,
     "originalHeight": 627,
     "originalSha256": "2eb9e241795fb88e7018497f0ddaf45dc684e775ce14c276b421b150ec915c3a",
@@ -161,13 +164,14 @@
       "height": 627,
       "bytes": 64274,
       "sha256": "d5c88c5b9518160bfbdef85807ff21a2d77d6c19a58e513d7cb994e2f2f4b340"
-    }
+    },
+    "approvalScope": "free-educational-reference-only"
   },
   {
     "appId": "todofuken",
     "id": "food-gunma",
     "name": "おっきりこみ",
-    "status": "candidate",
+    "status": "approved",
     "origin": "generated",
     "generatedAt": "2026-12-07",
     "checkedAt": "2026-12-08",
@@ -175,8 +179,8 @@
     "sourceTitle": "農林水産省 うちの郷土料理 おっきりこみ",
     "description": "幅広の小麦麺と野菜、きのこの煮込み料理。",
     "alt": "幅広の麺と野菜・きのこの煮込み",
-    "reviewNote": "資料の特徴と生成画像を目視照合。実物の産地・品種を証明しない。候補版。",
-    "rightsNote": "GPT Images独自生成。写真・認証マークの転載なし。商用・印刷・再配布の最終確認前。",
+    "reviewNote": "資料の特徴と生成画像を目視照合。実物の産地・品種を証明しない。候補版。 2026-12-08に登録済みサムネイル14点を目視再確認。題材を識別するための参考画として無料アプリで利用。精密な実景再現・品種同定・現況写真ではない。専門家による最終監修は未実施。",
+    "rightsNote": "GPT Imagesで独自生成した参考イラスト。今回のユーザーの無料アプリ本番公開指示の範囲で利用。販売用原本・商用印刷・再配布の承認とは区別する。",
     "originalWidth": 1254,
     "originalHeight": 1254,
     "originalSha256": "82d7bd29c216f5823b5dee2be9a61e4d61f22c4364023ef9decaaed9417d8d35",
@@ -197,13 +201,14 @@
       "height": 960,
       "bytes": 132734,
       "sha256": "b627ee03db3322a3ad0ebc13936e8a2b741a3b23f64de6cb65e60f8761470b4c"
-    }
+    },
+    "approvalScope": "free-educational-reference-only"
   },
   {
     "appId": "todofuken",
     "id": "food-tokyo",
     "name": "深川めし",
-    "status": "candidate",
+    "status": "approved",
     "origin": "generated",
     "generatedAt": "2026-12-07",
     "checkedAt": "2026-12-08",
@@ -211,8 +216,8 @@
     "sourceTitle": "農林水産省 うちの郷土料理 深川めし",
     "description": "米にアサリとねぎなどの汁をかけた料理の一例。",
     "alt": "米とアサリ、ねぎの料理",
-    "reviewNote": "資料の特徴と生成画像を目視照合。実物の産地・品種を証明しない。候補版。",
-    "rightsNote": "GPT Images独自生成。写真・認証マークの転載なし。商用・印刷・再配布の最終確認前。",
+    "reviewNote": "資料の特徴と生成画像を目視照合。実物の産地・品種を証明しない。候補版。 2026-12-08に登録済みサムネイル14点を目視再確認。題材を識別するための参考画として無料アプリで利用。精密な実景再現・品種同定・現況写真ではない。専門家による最終監修は未実施。",
+    "rightsNote": "GPT Imagesで独自生成した参考イラスト。今回のユーザーの無料アプリ本番公開指示の範囲で利用。販売用原本・商用印刷・再配布の承認とは区別する。",
     "originalWidth": 1254,
     "originalHeight": 1254,
     "originalSha256": "c95f4831f3906fbc146ea4f9657e2547ff333a86373b8ec0ca89ccd43fdfb50b",
@@ -233,7 +238,8 @@
       "height": 960,
       "bytes": 167650,
       "sha256": "d846f777c7032c695981b950f283bbabe8aa17d697fded0f13fe74ae7e87cd35"
-    }
+    },
+    "approvalScope": "free-educational-reference-only"
   },
   {
     "appId": "todofuken",
@@ -241,7 +247,7 @@
     "name": "草津温泉・湯畑",
     "prefecture": "群馬県",
     "location": "草津町",
-    "status": "candidate",
+    "status": "approved",
     "origin": "generated",
     "generatedAt": "2026-12-08",
     "checkedAt": "2026-12-08",
@@ -249,8 +255,8 @@
     "sourceTitle": "文化庁 国指定文化財等データベース 湯畑",
     "description": "温泉の湯が木の樋を流れ、岩場から流れ落ちる。火山の熱を生かした温泉文化を学ぼう。",
     "alt": "湯けむりが立つ木の湯樋と湯滝を中心に描いた風景イラスト",
-    "reviewNote": "公式資料の主要な特徴を目視で照合。建物の部材数・正確な景観や地形は未監修。生成イラストであり実写ではない。",
-    "rightsNote": "GPT Imagesによる独自生成。第三者の写真の転載なし。公開・商用印刷・再配布の最終確認前。",
+    "reviewNote": "公式資料の主要な特徴を目視で照合。建物の部材数・正確な景観や地形は未監修。生成イラストであり実写ではない。 2026-12-08に登録済みサムネイル14点を目視再確認。題材を識別するための参考画として無料アプリで利用。精密な実景再現・品種同定・現況写真ではない。専門家による最終監修は未実施。",
+    "rightsNote": "GPT Imagesで独自生成した参考イラスト。今回のユーザーの無料アプリ本番公開指示の範囲で利用。販売用原本・商用印刷・再配布の承認とは区別する。",
     "originalWidth": 760,
     "originalHeight": 503,
     "originalSha256": "8aaf37dd2394f497b1fa339ef0515218dd6fe72c11939c67539e83c05b0d2d5c",
@@ -276,7 +282,8 @@
       "height": 503,
       "bytes": 106384,
       "sha256": "f88af773b050272664fe65e7f47bf28751f5107aa2619df568f9d718238c7ca9"
-    }
+    },
+    "approvalScope": "free-educational-reference-only"
   },
   {
     "appId": "todofuken",
@@ -284,7 +291,7 @@
     "name": "富岡製糸場",
     "prefecture": "群馬県",
     "location": "富岡市",
-    "status": "candidate",
+    "status": "approved",
     "origin": "generated",
     "generatedAt": "2026-12-08",
     "checkedAt": "2026-12-08",
@@ -292,8 +299,8 @@
     "sourceTitle": "富岡市 富岡製糸場 建物の紹介",
     "description": "明治時代に生糸をつくった工場。東置繭所の木骨煉瓦造と日本瓦に、日本と西洋の技術の組み合わせが見られる。",
     "alt": "木骨煉瓦造の二階建ての繭倉庫と瓦屋根の風景イラスト",
-    "reviewNote": "公式資料の主要な特徴を目視で照合。建物の部材数・正確な景観や地形は未監修。生成イラストであり実写ではない。",
-    "rightsNote": "GPT Imagesによる独自生成。第三者の写真の転載なし。公開・商用印刷・再配布の最終確認前。",
+    "reviewNote": "公式資料の主要な特徴を目視で照合。建物の部材数・正確な景観や地形は未監修。生成イラストであり実写ではない。 2026-12-08に登録済みサムネイル14点を目視再確認。題材を識別するための参考画として無料アプリで利用。精密な実景再現・品種同定・現況写真ではない。専門家による最終監修は未実施。",
+    "rightsNote": "GPT Imagesで独自生成した参考イラスト。今回のユーザーの無料アプリ本番公開指示の範囲で利用。販売用原本・商用印刷・再配布の承認とは区別する。",
     "originalWidth": 760,
     "originalHeight": 503,
     "originalSha256": "20c900c800d6dc2f99f53be8fd2237f6e68ff6b899e71ed2f85d6719ce3cb872",
@@ -319,7 +326,8 @@
       "height": 503,
       "bytes": 114404,
       "sha256": "c4f49d8a8e643521759ff378fdf3faa739bd01c5c012a08eb62e803121e106fd"
-    }
+    },
+    "approvalScope": "free-educational-reference-only"
   },
   {
     "appId": "todofuken",
@@ -327,7 +335,7 @@
     "name": "川越・時の鐘",
     "prefecture": "埼玉県",
     "location": "川越市",
-    "status": "candidate",
+    "status": "approved",
     "origin": "generated",
     "generatedAt": "2026-12-08",
     "checkedAt": "2026-12-08",
@@ -335,8 +343,8 @@
     "sourceTitle": "川越市 時の鐘",
     "description": "川越の人々に時刻を知らせてきた鐘楼。現在の建物は1893年の大火の翌年に再建された。町のくらしと防火の工夫に注目しよう。",
     "alt": "蔵造りの町並みと木造の鐘楼の風景イラスト",
-    "reviewNote": "公式資料の主要な特徴を目視で照合。建物の部材数・正確な景観や地形は未監修。生成イラストであり実写ではない。",
-    "rightsNote": "GPT Imagesによる独自生成。第三者の写真の転載なし。公開・商用印刷・再配布の最終確認前。",
+    "reviewNote": "公式資料の主要な特徴を目視で照合。建物の部材数・正確な景観や地形は未監修。生成イラストであり実写ではない。 2026-12-08に登録済みサムネイル14点を目視再確認。題材を識別するための参考画として無料アプリで利用。精密な実景再現・品種同定・現況写真ではない。専門家による最終監修は未実施。",
+    "rightsNote": "GPT Imagesで独自生成した参考イラスト。今回のユーザーの無料アプリ本番公開指示の範囲で利用。販売用原本・商用印刷・再配布の承認とは区別する。",
     "originalWidth": 760,
     "originalHeight": 505,
     "originalSha256": "25ca6c23f90eb4603fbe923938785d0d90d38d3d3eafb92dc15ab2b3429256b2",
@@ -362,7 +370,8 @@
       "height": 505,
       "bytes": 94452,
       "sha256": "c69f88c9a8bb34cde865ab2254dfdfdf9951f81f903ba56cf3d6827ed125c1c6"
-    }
+    },
+    "approvalScope": "free-educational-reference-only"
   },
   {
     "appId": "todofuken",
@@ -370,7 +379,7 @@
     "name": "長瀞・岩畳",
     "prefecture": "埼玉県",
     "location": "長瀞町",
-    "status": "candidate",
+    "status": "approved",
     "origin": "generated",
     "generatedAt": "2026-12-08",
     "checkedAt": "2026-12-08",
@@ -378,8 +387,8 @@
     "sourceTitle": "長瀞町観光協会 岩畳",
     "description": "荒川のそばに結晶片岩が広がる。岩の層や川沿いの形を観察し、地形の成り立ちを考えよう。",
     "alt": "荒川の青緑の水と平らな層状の岩、対岸の岩壁を描いた風景イラスト",
-    "reviewNote": "公式資料の主要な特徴を目視で照合。建物の部材数・正確な景観や地形は未監修。生成イラストであり実写ではない。",
-    "rightsNote": "GPT Imagesによる独自生成。第三者の写真の転載なし。公開・商用印刷・再配布の最終確認前。",
+    "reviewNote": "公式資料の主要な特徴を目視で照合。建物の部材数・正確な景観や地形は未監修。生成イラストであり実写ではない。 2026-12-08に登録済みサムネイル14点を目視再確認。題材を識別するための参考画として無料アプリで利用。精密な実景再現・品種同定・現況写真ではない。専門家による最終監修は未実施。",
+    "rightsNote": "GPT Imagesで独自生成した参考イラスト。今回のユーザーの無料アプリ本番公開指示の範囲で利用。販売用原本・商用印刷・再配布の承認とは区別する。",
     "originalWidth": 760,
     "originalHeight": 505,
     "originalSha256": "5bb2e96a49292008a2afb10d40e557fb3a7c02bb76fb441b3b6971443309aa3d",
@@ -405,11 +414,12 @@
       "height": 505,
       "bytes": 128220,
       "sha256": "fb5358e7718c593b9d80fd6473abfe428b171ef003770e28a3ca4ec87f0cf5d1"
-    }
+    },
+    "approvalScope": "free-educational-reference-only"
   },
   {
     "id": "landmark-hokkaido-otaru",
-    "status": "candidate",
+    "status": "approved",
     "origin": "generated",
     "generatedAt": "2026-12-08",
     "checkedAt": "2026-12-08",
@@ -417,8 +427,8 @@
     "sourceTitle": "北海道観光機構 小樽運河",
     "description": "港に届く貨物を船で運ぶため1923年に完成した運河。水辺の石造倉庫が港町の歴史を伝える。",
     "alt": "水辺に並ぶ石造倉庫、運河、ガス灯を描いた風景イラスト",
-    "reviewNote": "公式資料で題材の主要な特徴を確認した生成風景。地形・建築の寸法や細部の正確性、実景との一致は最終監修前。弘前城は工事前の景観を参考とする。",
-    "rightsNote": "GPT Images独自生成。第三者の写真の転載なし。商用印刷・配布の最終確認前。",
+    "reviewNote": "公式資料で題材の主要な特徴を確認した生成風景。地形・建築の寸法や細部の正確性、実景との一致は最終監修前。弘前城は工事前の景観を参考とする。 2026-12-08に登録済みサムネイル14点を目視再確認。題材を識別するための参考画として無料アプリで利用。精密な実景再現・品種同定・現況写真ではない。専門家による最終監修は未実施。",
+    "rightsNote": "GPT Imagesで独自生成した参考イラスト。今回のユーザーの無料アプリ本番公開指示の範囲で利用。販売用原本・商用印刷・再配布の承認とは区別する。",
     "originalWidth": 762,
     "originalHeight": 505,
     "originalSha256": "7c3201b3c80eab45e6521c532ae7e05c767a5aabd2c037963f2d725906b5866a",
@@ -444,11 +454,12 @@
       "height": 505,
       "bytes": 124302,
       "sha256": "a8ab9bd2ccbdbce585d5880abe0d69eb4734cfd2d42bc7696258187636af67ca"
-    }
+    },
+    "approvalScope": "free-educational-reference-only"
   },
   {
     "id": "landmark-hokkaido-furano",
-    "status": "candidate",
+    "status": "approved",
     "origin": "generated",
     "generatedAt": "2026-12-08",
     "checkedAt": "2026-12-08",
@@ -456,8 +467,8 @@
     "sourceTitle": "ファーム富田 トラディショナルラベンダー畑",
     "description": "紫色のラベンダーが丘を彩る。富良野盆地の農地や十勝岳連峰を背景に、花の栽培と観光のつながりを学べる。",
     "alt": "紫のラベンダー畑と遠くの山々を描いた風景イラスト",
-    "reviewNote": "公式資料で題材の主要な特徴を確認した生成風景。地形・建築の寸法や細部の正確性、実景との一致は最終監修前。弘前城は工事前の景観を参考とする。",
-    "rightsNote": "GPT Images独自生成。第三者の写真の転載なし。商用印刷・配布の最終確認前。",
+    "reviewNote": "公式資料で題材の主要な特徴を確認した生成風景。地形・建築の寸法や細部の正確性、実景との一致は最終監修前。弘前城は工事前の景観を参考とする。 2026-12-08に登録済みサムネイル14点を目視再確認。題材を識別するための参考画として無料アプリで利用。精密な実景再現・品種同定・現況写真ではない。専門家による最終監修は未実施。",
+    "rightsNote": "GPT Imagesで独自生成した参考イラスト。今回のユーザーの無料アプリ本番公開指示の範囲で利用。販売用原本・商用印刷・再配布の承認とは区別する。",
     "originalWidth": 762,
     "originalHeight": 505,
     "originalSha256": "b63fc7378bc44099910b1e60410cff4eb8d8aa349f469b723fa233370cd8127b",
@@ -483,11 +494,12 @@
       "height": 505,
       "bytes": 141788,
       "sha256": "e2c5b12d27b5d9c846eb7574acadc04bc088a6fc7c70243bdb125853b2d1fd7b"
-    }
+    },
+    "approvalScope": "free-educational-reference-only"
   },
   {
     "id": "landmark-aomori-hirosaki",
-    "status": "candidate",
+    "status": "approved",
     "origin": "generated",
     "generatedAt": "2026-12-08",
     "checkedAt": "2026-12-08",
@@ -495,8 +507,8 @@
     "sourceTitle": "青森県公式観光情報サイト 弘前公園／弘前城",
     "description": "三層の現存天守や門・濠が残る城跡。桜の名所としても知られる。工事前の代表的な景観を描いたイラストです。",
     "alt": "桜と赤い橋、三層天守を描いた工事前の景観を参考とするイラスト",
-    "reviewNote": "公式資料で題材の主要な特徴を確認した生成風景。地形・建築の寸法や細部の正確性、実景との一致は最終監修前。弘前城は工事前の景観を参考とする。",
-    "rightsNote": "GPT Images独自生成。第三者の写真の転載なし。商用印刷・配布の最終確認前。",
+    "reviewNote": "公式資料で題材の主要な特徴を確認した生成風景。地形・建築の寸法や細部の正確性、実景との一致は最終監修前。弘前城は工事前の景観を参考とする。 2026-12-08に登録済みサムネイル14点を目視再確認。題材を識別するための参考画として無料アプリで利用。精密な実景再現・品種同定・現況写真ではない。専門家による最終監修は未実施。",
+    "rightsNote": "GPT Imagesで独自生成した参考イラスト。今回のユーザーの無料アプリ本番公開指示の範囲で利用。販売用原本・商用印刷・再配布の承認とは区別する。",
     "originalWidth": 762,
     "originalHeight": 505,
     "originalSha256": "25bd5908961e55f1a987d29051311175e6a481e50853328dbf8144729bab10b4",
@@ -522,11 +534,12 @@
       "height": 505,
       "bytes": 126596,
       "sha256": "6ba5c45170e8bce2c5a3acf34e316955ed9eaf42c674ffde0228e0b75afdb97e"
-    }
+    },
+    "approvalScope": "free-educational-reference-only"
   },
   {
     "id": "landmark-aomori-oirase",
-    "status": "candidate",
+    "status": "approved",
     "origin": "generated",
     "generatedAt": "2026-12-08",
     "checkedAt": "2026-12-08",
@@ -534,8 +547,8 @@
     "sourceTitle": "青森県公式観光情報サイト 奥入瀬渓流",
     "description": "森の中を約14kmにわたって流れる渓流。岩、苔、滝などから川の働きと森林の環境を学べる。",
     "alt": "緑豊かな森の中の清流、苔むした岩、小さな滝を描いた風景イラスト",
-    "reviewNote": "公式資料で題材の主要な特徴を確認した生成風景。地形・建築の寸法や細部の正確性、実景との一致は最終監修前。弘前城は工事前の景観を参考とする。",
-    "rightsNote": "GPT Images独自生成。第三者の写真の転載なし。商用印刷・配布の最終確認前。",
+    "reviewNote": "公式資料で題材の主要な特徴を確認した生成風景。地形・建築の寸法や細部の正確性、実景との一致は最終監修前。弘前城は工事前の景観を参考とする。 2026-12-08に登録済みサムネイル14点を目視再確認。題材を識別するための参考画として無料アプリで利用。精密な実景再現・品種同定・現況写真ではない。専門家による最終監修は未実施。",
+    "rightsNote": "GPT Imagesで独自生成した参考イラスト。今回のユーザーの無料アプリ本番公開指示の範囲で利用。販売用原本・商用印刷・再配布の承認とは区別する。",
     "originalWidth": 762,
     "originalHeight": 505,
     "originalSha256": "e74b174f1bca1954690a99d0e8235d95bdf50804b6ba4c05a8038cf0015ec710",
@@ -561,6 +574,7 @@
       "height": 505,
       "bytes": 143664,
       "sha256": "f0480d5d5b94e5586cab96e0366d99bad57e23d4246b2d6e8f39da654403838a"
-    }
+    },
+    "approvalScope": "free-educational-reference-only"
   }
 ]

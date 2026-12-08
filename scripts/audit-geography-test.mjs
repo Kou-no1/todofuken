@@ -12,7 +12,7 @@ try{
   await page.goto(base);await dismissOnboarding(page);
   await page.locator('[data-view="geography-test"]').click();
   await page.locator(".geo-test-start").waitFor();
-  assert.match(await page.locator(".geo-test-start").textContent(),/候補 495 問/);
+  assert.match(await page.locator(".geo-test-start").textContent(),/候補 513 問/);
   await page.locator(".geo-count-grid button").nth(2).click();
   assert.match(await page.locator(".geo-test-start").textContent(),/この条件で 50 問/);
   await page.locator(".geo-category-grid button").filter({hasText:"地形・産業"}).click();

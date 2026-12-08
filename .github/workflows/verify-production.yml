@@ -1,0 +1,40 @@
+name: Verify flagship production
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/index.html'
+      - 'docs/assets/**'
+      - '.github/workflows/verify-production.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Wait for the exact staged Pages bundle
+        shell: bash
+        run: |
+          bundle=$(grep -oE 'assets/index-[^"]+\.js' docs/index.html | head -1)
+          test -n "$bundle"
+          for i in $(seq 1 24); do
+            if curl -fsSL --max-time 15 "https://manabitane.jp/todofuken/docs/index.html?release=${{ github.sha }}" | grep -Fq "$bundle" && curl -fsSL --max-time 15 "https://kou-no1.github.io/todofuken/docs/index.html?release=${{ github.sha }}" | grep -Fq "$bundle"; then
+              echo "Verified deployed entry bundle: $bundle"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo 'Expected new bundle not yet observable' >&2
+          exit 1
+      - name: Install isolated browser
+        run: |
+          npm install --prefix "$RUNNER_TEMP/atlas-browser" --no-save --package-lock=false playwright
+          "$RUNNER_TEMP/atlas-browser/node_modules/.bin/playwright" install --with-deps chromium
+          echo "BROWSER_NODE_MODULES=$RUNNER_TEMP/atlas-browser/node_modules" >> "$GITHUB_ENV"
+      - run: node scripts/audit-release-public.mjs

@@ -24,7 +24,8 @@ describe("discovery gallery",()=>{
     expect(journeyMedia.filter(m=>m.id.startsWith("landmark-"))).toHaveLength(8);
     expect(journeyMedia.filter(m=>m.id.startsWith("food-"))).toHaveLength(4);
     expect(journeyMedia.filter(m=>m.id.startsWith("specialty-"))).toHaveLength(2);
-    expect(validateJourneyMedia(journeyMedia,true)).toHaveLength(14);
+    expect(validateJourneyMedia(journeyMedia,true)).toEqual([]);
+    expect(journeyMedia.every(m=>m.approvalScope==="free-educational-reference-only")).toBe(true);
     expect(mediaFor("specialty-hokkaido")?.originalWidth).toBe(627);
     expect(mediaFor("invalid")).toBeUndefined();
     const hash="a".repeat(64);

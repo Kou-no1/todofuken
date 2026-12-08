@@ -1,0 +1,47 @@
+name: Prepare flagship production build
+on:
+  push:
+    branches:
+      - 'rebuild/flagship-atlas-20261207'
+    paths:
+      - '.github/workflows/prepare-release.yml'
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Production dependency and asset gates
+        run: |
+          npm audit --omit=dev --audit-level=high
+          npm audit --audit-level=high
+          npm run verify:art -- --require-approved
+      - run: npm test
+      - run: npm run build:pages
+      - name: Check publication artifacts and stage only generated build
+        shell: bash
+        run: |
+          test -f docs/index.html
+          test -f docs/sw.js
+          test -f sw.js
+          cmp docs/sw.js sw.js
+          test -f docs/manifest.webmanifest
+          test "$(find docs/atlas-art -name '*.webp' | wc -l)" -eq 28
+          test "$(find docs -type f \( -name '*.pdf' -o -name '*.zip' -o -name 'original.png' \) | wc -l)" -eq 0
+          git add -A docs sw.js
+          git diff --cached --stat
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "build: stage verified flagship Pages assets"
+          git push origin HEAD:refs/heads/rebuild/flagship-atlas-20261207
+          echo "STAGED_RELEASE_SHA=$(git rev-parse HEAD)"
