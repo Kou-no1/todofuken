@@ -227,3 +227,7 @@
 .art-review-result .art-viewer-viewport img {max-height:none;}
 @media(max-width:380px){.art-viewer-header,.art-viewer-toolbar{padding:8px;}.art-viewer button{font-size:.85rem;padding:6px 8px;}.art-viewer-header small{font-size:.7rem;}}
 @media print{.art-review,.art-viewer{display:none!important;}}
+
+/* Captioned illustrations share zoom controls; images do not stand in for labels. */
+.journey-art-expand{min-height:48px!important}.gallery-card:active{transform:translateY(1px)}.gallery-card[aria-pressed="true"]{border:2px solid #275f7b}.gallery-card:focus-visible,.specialty-product-card:focus-visible{outline:3px solid #a64810;outline-offset:2px}.atlas-screen .atlas-primary{min-height:48px}.atlas-nav button{min-height:56px}.atlas-options button{min-height:48px}
+@media(prefers-reduced-motion:reduce){.gallery-card:active,.specialty-product-card:active{transform:none}}

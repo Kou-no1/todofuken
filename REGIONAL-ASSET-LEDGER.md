@@ -160,3 +160,6 @@ GPT Imagesでオリジナル画像を1点生成。農林水産省「うちの郷
 
 ## Phase 2D 関東郷土食 Batch 01
 群馬・おっきりこみ（前回）と東京・深川めし（今回）の2点を、原画PNG、320/960px WebP、各metadata.json、manifest.json、review.htmlを含む `todofuken_kanto_artwork_batch01.zip` として会話内に作成。東京の原画は1254×1254px、詳細167650 bytes、サムネイル20670 bytes。個別資料は農林水産省「深川めし／深川丼」。千葉の祭りずしは画像出力が指定題材と不一致だったため除外し未完成扱い。原画・公開用バイナリをGitHubへは未登録。承認済み画像数0、生成試作2。`scripts/import-journey-pack.py` は既定で検証のみ、承認したIDと監修・権利メモ、私的原画保管先を明示した場合だけ公開用派生画像をローカルに登録する。
+
+## Phase 4B：GPT Images 特産品・郷土食（2026-12-08）
+現行台帳は `src/data/journeyMedia.json`。food-gunma / food-tokyo（旧原画）・food-hokkaido / food-chiba（新規）、specialty-hokkaido / specialty-yamagata の6題材、WebP12実ファイル登録。原データとGit blob SHAが全件一致。status candidate、正式承認0、候補6、94目標中88未制作。原画ZIPは別保管、シート1254×1254、切出し627×627、旧2原画1254×1254。高山きゅうり・深谷ねぎ・落花生・ずんだ餅の追加生成は不一致画像となり不採用。商用・印刷・再配布の最終確認前。

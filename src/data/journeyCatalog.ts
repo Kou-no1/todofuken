@@ -134,6 +134,7 @@ export const placeRecords: readonly JourneyRecord[] = placeRows.map(r=>{
     sourceUrl:r.id==="gunma"?GUNMA_PLACE_URL:existing?.url??("https://www.japan.travel/en/"+r.sourcePath), sourceTitle:r.id==="gunma"?"桐生市 第63回桐生八木節まつり（2026年開催記録）":existing?.title??PLACE_SOURCE.title, checkedAt:existing?.checkedAt??PLACE_SOURCE.checkedAt};
 });
 const FOOD_EDITORIAL: Record<string,{summary:string;sourceUrl:string;sourceTitle:string}> = {
+  hokkaido:{summary:"石狩地方で伝えられてきた鍋料理。サケとキャベツ、大根などを味噌仕立てで煮込みます。川や海の漁業と食文化の関係を調べよう。",sourceUrl:"https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/ishikarinabe_hokkaido.html",sourceTitle:"農林水産省 うちの郷土料理 石狩鍋"},
   gunma:{summary:"幅広の小麦麺を季節の野菜やきのこと煮込む料理。地域の小麦づくりと粉食文化のつながりを考えよう。家庭によって具材や味付けは異なります。",sourceUrl:GUNMA_FOOD_URL,sourceTitle:"農林水産省 うちの郷土料理 おきりこみ／おっきりこみ"},
   tokyo:{summary:"江東区の深川に伝わる、アサリと米を使う料理。味噌仕立ての汁をご飯にかけるものと、具を米と合わせる炊き込みのものがあります。昔の漁師のくらしと東京湾の関係を調べよう。",sourceUrl:"https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/34_1_tokyo.html",sourceTitle:"農林水産省 うちの郷土料理 深川めし／深川丼"},
   chiba:{summary:"房総に伝わる太巻き祭りずしは、すし飯や海苔、卵などを組み合わせ、切り口に花などの絵柄を表す料理。祝いごとや地域の行事で親しまれてきました。",sourceUrl:"https://www.maff.go.jp/j/syokuiku/kodomo_navi/cuisine/cuisine2_5.html",sourceTitle:"農林水産省 子どもの食育 太巻き祭りずし"}

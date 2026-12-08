@@ -1,0 +1,53 @@
+import assert from "node:assert/strict";
+import fs from "node:fs/promises";
+import {openBrowser,dismissOnboarding} from "./browser-helpers.mjs";
+const browser=await openBrowser(),out="artifacts/qa";
+await fs.mkdir(out,{recursive:true});
+const manifest=JSON.parse(await fs.readFile("src/data/journeyMedia.json","utf8"));
+const base=process.env.APP_URL??"http://127.0.0.1:5174/";
+try{for(const [width,height] of [[320,640],[375,667],[390,844],[768,1024],[1440,900]]){
+ const context=await browser.newContext({viewport:{width,height},reducedMotion:"reduce"});
+ const page=await context.newPage();const errors=[];page.on("pageerror",e=>errors.push(e.message));
+ await page.goto(base);await dismissOnboarding(page);
+ for(const m of manifest)for(const v of [m.thumb,m.detail]){
+  const result=await page.evaluate(async v=>{const image=new Image();image.src=new URL(v.path,document.baseURI).href;await image.decode();return [image.naturalWidth,image.naturalHeight]},v);
+  assert.deepEqual(result,[v.width,v.height]);
+ }
+ assert.equal(await page.locator(".destination-production img").count(),2);
+ await page.locator('[data-view="production"]').click();
+ assert.equal(await page.locator(".specialty-product-card").count(),47);
+ await page.locator("#specialty-search").fill("夕張");
+ const melon=page.locator(".specialty-product-card");
+ assert.equal(await melon.count(),1);
+ await melon.locator("img").scrollIntoViewIfNeeded();
+ await page.waitForFunction(()=>{const img=document.querySelector(".specialty-product-card img");return img?.complete&&img.naturalWidth===320});
+ await page.screenshot({path:`${out}/specialty-illustration-${width}.png`});
+ await melon.click();
+ await page.locator(".production-pref-card").waitFor();
+ await page.locator(".production-pref-card .journey-art img").scrollIntoViewIfNeeded();
+ await page.waitForFunction(()=>document.querySelector(".production-pref-card .journey-art img")?.naturalWidth===627);
+ await page.locator(".production-pref-card .journey-art-expand").click();
+ await page.locator(".art-viewer[open]").waitFor();
+ await page.keyboard.press("+");
+ assert.match(await page.locator(".art-viewer-toolbar").textContent(),/150%/);
+ await page.keyboard.press("Escape");assert.equal(await page.locator(".art-viewer[open]").count(),0);
+ await page.getByRole("button",{name:"← ホーム",exact:true}).click();
+ await page.locator('[data-view="gallery"]').click();
+ assert.match(await page.locator(".gallery-summary").textContent(),/4 \/ 141/);
+ await page.locator("#journey-gallery-search").fill("祭りずし");
+ await page.locator(".gallery-card").click();
+ await page.locator(".gallery-detail img").scrollIntoViewIfNeeded();
+ await page.waitForFunction(()=>document.querySelector(".gallery-detail img")?.naturalWidth===627);
+ assert.match(await page.locator(".gallery-detail").textContent(),/生成イラスト/);
+ assert.ok(await page.locator(".atlas-body").evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+ await page.screenshot({path:`${out}/food-illustration-${width}.png`});
+ await page.getByRole("button",{name:"← ホーム",exact:true}).click();
+ await page.route("**/atlas-art/**",route=>route.abort());
+ await page.reload();await dismissOnboarding(page);
+ await page.locator('[data-view="production"]').click();
+ await page.locator("#specialty-search").fill("夕張");
+ await page.locator(".specialty-product-card").click();
+ assert.match(await page.locator(".production-pref-card").textContent(),/夕張メロン/);
+ assert.deepEqual(errors,[]);
+ console.log("Illustrated CTA audit passed "+width);await context.close();
+}}finally{await browser.close();}

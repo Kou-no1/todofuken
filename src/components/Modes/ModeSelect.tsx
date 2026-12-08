@@ -8,6 +8,7 @@ import { loadAtlasProgress } from "../../utils/atlasProgress";
 import { journeyCounts } from "../../utils/journeyMission";
 import { prefectures, JAPAN_BBOX } from "../../data/prefectures";
 import { getRegionColor } from "../../data/regionColors";
+import { JourneyArt } from "./JourneyArt";
 import type { AtlasView } from "./AtlasMode";
 import "../../styles/flagship-home.css";
 
@@ -309,15 +310,23 @@ export function ModeSelect({
           </button>
           <button type="button" className="home-destination destination-atlas atlas-shortcut" data-view="atlas" disabled={launchingMode!==null} onClick={()=>startLaunch("atlas",()=>onAtlas("atlas"))}>
             <span className="destination-visual destination-map" aria-hidden="true"><svg viewBox={`${JAPAN_BBOX.x-20} ${JAPAN_BBOX.y-20} ${JAPAN_BBOX.width+40} ${JAPAN_BBOX.height+40}`}>{prefectures.map(p=><path key={p.id} d={p.path} fill={getRegionColor(p.regionId).main} stroke="#315e74" strokeWidth="1" vectorEffect="non-scaling-stroke"/>)}</svg></span>
-            <strong>都道府県ずかん</strong><span>県庁所在地・農業・文化</span><small>47県の特色を調べる</small><span className="destination-arrow" aria-hidden="true">→</span>
+            <strong>47県をしらべる</strong><span>県庁所在地・農業・文化</span><small>47県の特色を調べる</small><span className="destination-arrow" aria-hidden="true">→</span>
           </button>
           <button type="button" className="home-destination destination-journey" data-view="food" disabled={launchingMode!==null} onClick={()=>startLaunch("food",()=>onAtlas("food"))}>
-            <span className="destination-visual destination-passport" aria-hidden="true"><span>日本一周</span><span className="destination-stamp">食</span><span className="destination-stamp">技</span><span className="destination-stamp">旅</span></span>
-            <strong>日本一周の旅</strong><span>食・工芸・名所をめぐる</span><small>スタンプ {discovery.total}/141</small><span className="destination-arrow" aria-hidden="true">→</span>
+            <span className="destination-visual destination-art-strip" aria-hidden="true"><JourneyArt id="food-hokkaido" variant="thumb" caption={false}/><span className="destination-passport-preview"><span>旅の手帳</span><span className="destination-stamp">食</span><span className="destination-stamp">旅</span></span></span>
+            <strong>日本一周の旅へ</strong><span>食・工芸・名所をめぐる</span><small>スタンプ {discovery.total}/141</small><span className="destination-arrow" aria-hidden="true">→</span>
           </button>
           <button type="button" className="home-destination destination-gallery" data-view="gallery" disabled={launchingMode!==null} onClick={()=>startLaunch("gallery",()=>onAtlas("gallery"))}>
-            <span className="destination-visual destination-card-stack" aria-hidden="true"><span>食</span><span>技</span><span>旅</span></span>
-            <strong>発見カード図鑑</strong><span>全国の食・工芸・名所</span><small>141種類を自由に調べる</small><span className="destination-arrow" aria-hidden="true">→</span>
+            <span className="destination-visual destination-art-strip" aria-hidden="true"><JourneyArt id="food-gunma" variant="thumb" caption={false}/><JourneyArt id="food-chiba" variant="thumb" caption={false}/></span>
+            <strong>発見カードでしらべる</strong><span>全国の食・工芸・名所</span><small>141種類を自由に調べる</small><span className="destination-arrow" aria-hidden="true">→</span>
+          </button>
+          <button type="button" className="home-destination destination-production" data-view="production" disabled={launchingMode!==null} onClick={()=>startLaunch("production",()=>onAtlas("production"))}>
+            <span className="destination-visual destination-art-strip" aria-hidden="true"><JourneyArt id="specialty-hokkaido" variant="thumb" caption={false}/><JourneyArt id="specialty-yamagata" variant="thumb" caption={false}/></span>
+            <strong>特産品・産業をしらべる</strong><span>47県の産品・工業統計</span><small>絵と数字で地域をくらべる</small><span className="destination-arrow" aria-hidden="true">→</span>
+          </button>
+          <button type="button" className="home-destination destination-test" data-view="geography-test" disabled={launchingMode!==null} onClick={()=>startLaunch("geography-test",()=>onAtlas("geography-test"))}>
+            <span className="destination-visual destination-quiz-preview" aria-hidden="true"><span>群馬県の県庁所在地は？</span><span><b>A</b> 前橋市</span><span><b>B</b> 水戸市</span></span>
+            <strong>地理テストに挑戦</strong><span>形・地理・産業を確かめる</span><small>10・30・50問 / 苦手復習</small><span className="destination-arrow" aria-hidden="true">→</span>
           </button>
         </div>
         <div className="flagship-secondary">
@@ -325,8 +334,6 @@ export function ModeSelect({
           <button type="button" data-view="themes" disabled={launchingMode!==null} onClick={()=>startLaunch("themes",()=>onAtlas("themes"))}><span className="secondary-visual" aria-hidden="true">地</span><span><strong>テーマ地図</strong><small>地形・農業・工業の例</small></span><span aria-hidden="true">→</span></button>
           <button type="button" data-view="quiz" disabled={launchingMode!==null} onClick={()=>startLaunch("quiz",()=>onAtlas("quiz"))}><span className="secondary-visual" aria-hidden="true">問</span><span><strong>地理ミッション</strong><small>学んだことを確かめる</small></span><span aria-hidden="true">→</span></button>
           <button type="button" data-view="capital-map" disabled={launchingMode!==null} onClick={()=>startLaunch("capital-map",()=>onAtlas("capital-map"))}><span className="secondary-visual" aria-hidden="true">都</span><span><strong>県庁所在地の地図</strong><small>市区名と位置を学ぶ</small></span><span aria-hidden="true">→</span></button>
-          <button type="button" data-view="geography-test" disabled={launchingMode!==null} onClick={()=>startLaunch("geography-test",()=>onAtlas("geography-test"))}><span className="secondary-visual" aria-hidden="true">試</span><span><strong>総合地理テスト</strong><small>10・30・50問と苦手の復習</small></span><span aria-hidden="true">→</span></button>
-          <button type="button" data-view="production" disabled={launchingMode!==null} onClick={()=>startLaunch("production",()=>onAtlas("production"))}><span className="secondary-visual" aria-hidden="true">産</span><span><strong>産業・特産品</strong><small>47県の産品・工業統計</small></span><span aria-hidden="true">→</span></button>
           <button type="button" data-view="feature-map" disabled={launchingMode!==null} onClick={()=>startLaunch("feature-map",()=>onAtlas("feature-map"))}><span className="secondary-visual" aria-hidden="true">山</span><span><strong>地形・工業地域マップ</strong><small>山・川・平野・工業地域</small></span><span aria-hidden="true">→</span></button>
           <button type="button" data-view="song" disabled={launchingMode!==null} onClick={()=>startLaunch("song",()=>onAtlas("song"))}><span className="secondary-visual" aria-hidden="true">歌</span><span><strong>歌でおぼえる</strong><small>音源と都道府県の地図</small></span><span aria-hidden="true">→</span></button>
           <button type="button" data-view="learning" disabled={launchingMode!==null} onClick={()=>startLaunch("learning",()=>onAtlas("learning"))}><span className="secondary-visual" aria-hidden="true">録</span><span><strong>学習のきろく</strong><small>地方・分野別の進み具合</small></span><span aria-hidden="true">→</span></button>

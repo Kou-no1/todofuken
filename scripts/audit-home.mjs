@@ -6,7 +6,7 @@ const out="artifacts/qa";
 await fs.mkdir(out,{recursive:true});
 const base=process.env.APP_URL??"http://127.0.0.1:5174/";
 try{
- for(const [width,height] of [[320,640],[390,844],[768,1024],[1024,768],[1440,900],[844,390]]){
+ for(const [width,height] of [[320,640],[375,667],[390,844],[768,1024],[1024,768],[1440,900],[844,390]]){
   const context=await browser.newContext({viewport:{width,height},reducedMotion:"reduce"});
   await context.addInitScript(()=>{if(!sessionStorage.getItem("home-fixture")){sessionStorage.setItem("home-fixture","1");localStorage.setItem("pref-puzzle:atlas:v1",JSON.stringify({schemaVersion:1,visited:["gunma","tokyo"],solved:["food-gunma","craft-gunma","place-gunma","food-tokyo","land-fuji"]}));}});
   const page=await context.newPage();const errors=[];page.on("pageerror",error=>errors.push(error.message));
@@ -19,6 +19,10 @@ try{
   assert.match(await page.locator(".flagship-stat").nth(1).textContent(),/4 \/ 141/);
   assert.match(await page.locator(".flagship-stat").nth(2).textContent(),/1 \/ 47/);
   assert.equal(await page.locator(".mode-card").count(),6);
+  assert.equal(await page.locator(".home-destination").count(),6);
+  assert.equal(await page.locator(".flagship-destinations [data-view]").count(),6);
+  const ctaSizes=await page.locator(".home-destination,.flagship-start,.flagship-secondary button").evaluateAll(els=>els.map(el=>({label:el.textContent.trim().slice(0,45),w:el.getBoundingClientRect().width,h:el.getBoundingClientRect().height})));
+  assert.ok(ctaSizes.every(x=>x.w>=48&&x.h>=48),JSON.stringify(ctaSizes));
   const layout=await home.evaluate(el=>({width:el.clientWidth,scroll:el.scrollWidth,bodyWidth:document.body.scrollWidth,viewport:innerWidth}));
   assert.ok(layout.scroll<=layout.width+1&&layout.bodyWidth<=layout.viewport+1,JSON.stringify(layout));
   await page.screenshot({path:`${out}/flagship-home-${width}x${height}.png`});

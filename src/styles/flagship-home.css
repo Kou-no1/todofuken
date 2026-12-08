@@ -99,3 +99,26 @@
 .flagship-home .onboarding-card {overflow:auto;clip-path:none;overscroll-behavior:contain;}
 .flagship-home .onboarding-card:focus-within {scrollbar-width:thin;}
 @media(max-height:480px){.flagship-home .onboarding-backdrop{padding:10px;}.flagship-home .onboarding-card{max-height:calc(100dvh - 20px);gap:8px;padding:14px;}.flagship-home .onboarding-demo{min-height:100px;max-height:120px;}.flagship-home .onboarding-steps{margin-block:4px;}.flagship-home .onboarding-actions{margin-top:4px;}}
+
+/* Master v2.3: concrete learning goals; no image-baked labels or controls. */
+.flagship-destinations{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.destination-production{--tile:#256348;--tile-pale:#e8f3e8}
+.destination-test{--tile:#3b5791;--tile-pale:#e8edf8}
+.destination-art-strip{background:#f6f4ee;gap:4px;padding:5px}
+.flagship-home .destination-art-strip .journey-art{display:flex;align-items:center;justify-content:center;flex:1;min-width:0;width:auto;max-width:50%;margin:0;height:100%}
+.flagship-home .destination-art-strip .journey-art img{height:100%;width:100%;object-fit:contain;border:0;border-radius:8px;background:#fff}
+.destination-passport-preview{display:flex;flex-direction:column;gap:3px;align-items:center;font-size:.72rem;font-weight:800}
+.destination-passport-preview .destination-stamp{width:27px;height:27px;font-size:.85rem}
+.destination-quiz-preview{display:grid;align-content:center;justify-content:stretch;padding:9px;gap:3px;font-size:.7rem;font-weight:800;line-height:1.3}
+.destination-quiz-preview>span{min-width:0;overflow-wrap:anywhere}
+.destination-quiz-preview>span:not(:first-child){background:#fff;border:1px solid #bbc9e0;border-radius:5px;padding:3px 6px}
+.home-destination{border-color:#a6bdc8;min-height:208px}
+.home-destination:active{transform:translateY(2px);box-shadow:none}
+.home-destination:disabled{opacity:.65;cursor:wait}
+.flagship-home .flagship-start,.flagship-home .flagship-help{min-height:48px}
+.flagship-home .flagship-secondary button,.flagship-home .learning-shortcut{min-height:60px}
+@media(min-width:1200px){.flagship-destinations{grid-template-columns:repeat(6,minmax(0,1fr))}.home-destination strong{font-size:1.05rem}}
+@media(max-width:850px){.flagship-destinations{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}}
+@media(max-width:600px){.home-destination{min-height:184px;padding:10px}.home-destination strong{font-size:1rem}.destination-visual{height:75px}.destination-passport-preview .destination-stamp{width:22px;height:22px}.destination-quiz-preview{font-size:.64rem;gap:2px;padding:6px}.flagship-intro{font-size:.82rem}}
+@media(max-width:350px){.home-destination{padding:8px}.home-destination strong{font-size:1rem}}
+@media(prefers-reduced-motion:reduce){.home-destination:active{transform:none}}
