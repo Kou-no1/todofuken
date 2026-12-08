@@ -35,6 +35,7 @@ jobs:
           node scripts/audit-home.mjs
           node scripts/audit-atlas.mjs
           node scripts/audit-geography-test.mjs
+          node scripts/audit-production.mjs
           node scripts/audit-ui.mjs
           node scripts/audit-learning.mjs
           node scripts/audit-handwriting.mjs

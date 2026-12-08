@@ -3,9 +3,9 @@ import {geoCategories,geographyQuestions,geographyQuestionById} from "../data/ge
 import {regions} from "../data/regions";
 import {emptyGeoProgress,makeGeoTest,scopeGeoQuestions,recordGeoAnswer,parseGeoProgress,saveGeoProgress,geoCategoryStats,summarizeGeoRun,GEO_TEST_KEY} from "../utils/geographyTest";
 describe("geography question bank",()=>{
- it("builds 334 distinct questions with unique options",()=>{
-  expect(geographyQuestions).toHaveLength(334);
-  expect(geographyQuestionById.size).toBe(334);
+ it("builds 434 distinct questions with unique options",()=>{
+  expect(geographyQuestions).toHaveLength(434);
+  expect(geographyQuestionById.size).toBe(434);
   for(const q of geographyQuestions){
    expect(q.prefectureIds.length).toBeGreaterThan(0);
    expect(q.distractors.length).toBeGreaterThanOrEqual(2);

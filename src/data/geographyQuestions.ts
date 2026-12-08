@@ -2,6 +2,7 @@ import {prefectures,prefectureById} from "./prefectures";
 import {journeyRecords} from "./journeyCatalog";
 import {regionalStudy,formatAgriculture,AGRICULTURE_SOURCE} from "./regionalStudy";
 import {atlasTopics} from "./atlasTopics";
+import {productionStudy,industryExamples,specialtySource,INDUSTRY_SOURCE,formatIndustry} from "./productionStudy";
 
 export const geoCategories=[
  {id:"shape",label:"都道府県の形",reading:"とどうふけんのかたち"},
@@ -10,7 +11,9 @@ export const geoCategories=[
  {id:"food",label:"郷土食",reading:"きょうどしょく"},
  {id:"craft",label:"伝統工芸",reading:"でんとうこうげい"},
  {id:"place",label:"名所・文化",reading:"めいしょ・ぶんか"},
- {id:"theme",label:"地形・産業",reading:"ちけい・さんぎょう"}
+ {id:"theme",label:"地形・産業",reading:"ちけい・さんぎょう"},
+ {id:"specialty",label:"特産品",reading:"とくさんひん"},
+ {id:"industry",label:"工業",reading:"こうぎょう"}
 ] as const;
 export type GeoCategory=typeof geoCategories[number]["id"];
 export type GeoOption={text:string;reading?:string};
@@ -52,5 +55,24 @@ const agriQuestions:GeoQuestion[]=regionalStudy.filter(r=>r.sectors[0].amount>r.
  answer:{text:r.sectors[0].label},distractors:r.sectors.slice(1).map(s=>({text:s.label})),explanation:"2024年の"+p.name+"の農業産出額は"+formatAgriculture(r.total)+"。最大の部門は"+r.sectors[0].label+"（"+formatAgriculture(r.sectors[0].amount)+"）です。生産量や利益とは異なります。",source:AGRICULTURE_SOURCE.title};
 });
 const themeQuestions:GeoQuestion[]=atlasTopics.map(t=>({id:"theme-"+t.id,category:"theme",prefectureIds:t.prefectureIds,prompt:t.question,answer:{text:t.choices[t.answerIndex]},distractors:t.choices.filter((_,i)=>i!==t.answerIndex).map(text=>({text})),explanation:t.summary,source:t.source.title}));
-export const geographyQuestions:readonly GeoQuestion[]=[...baseQuestions,...agriQuestions,...cultureQuestions,...themeQuestions];
+const specialtyQuestions:GeoQuestion[]=productionStudy.map(r=>{
+ const p=prefectureById.get(r.id)!;
+ const options=productionStudy.filter(o=>o.id!==r.id&&o.name!==r.name);
+ const same=options.filter(o=>prefectureById.get(o.id)?.regionId===p.regionId);
+ const ordered=[...same,...options.filter(o=>!same.includes(o))];
+ return {id:"specialty-"+r.id,category:"specialty",prefectureIds:[r.id],prompt:p.name+"の産品として、この図鑑で紹介しているものは？",reading:p.kana,answer:{text:r.name,reading:r.reading},distractors:distinct(ordered.map(o=>({text:o.name,reading:o.reading})),r.name).slice(0,6),explanation:r.name+"は"+p.name+"の産品の例です。"+(r.gi?"GI登録番号は第"+r.gi+"号。":"県の産品紹介を参照。")+"生産量の順位や唯一の特産品という意味ではありません。",source:specialtySource(r.id).title};
+});
+const industryProductQuestions:GeoQuestion[]=industryExamples.map(r=>{
+ const p=prefectureById.get(r.id)!;
+ return {id:"industry-product-"+r.id,category:"industry",prefectureIds:[r.id],prompt:p.name+"の"+r.area+"について、この図鑑で紹介している工業製品は？",answer:{text:r.name,reading:r.reading},distractors:industryExamples.filter(o=>o.id!==r.id).map(o=>({text:o.name,reading:o.reading})),explanation:r.summary,source:r.title};
+});
+// Read a displayed set of actual statistics rather than memorizing exact monetary values.
+const industryDataQuestions:GeoQuestion[]=productionStudy.map((r,i)=>{
+ const others=productionStudy.filter(o=>o.id!==r.id&&prefectureById.get(o.id)?.regionId===prefectureById.get(r.id)?.regionId&&o.shipments!==r.shipments);
+ const group=[r,others[(i+1)%others.length],others[(i+3)%others.length]].sort((a,b)=>prefectures.findIndex(p=>p.id===a.id)-prefectures.findIndex(p=>p.id===b.id));
+ const highest=[...group].sort((a,b)=>b.shipments-a.shipments)[0];
+ const prompt="2023年の製造品出荷額等を比べよう。"+group.map(o=>prefectureById.get(o.id)!.name+"："+formatIndustry(o.shipments,"shipments")).join("、")+"。この3県で最も大きいのは？";
+ return {id:"industry-data-"+r.id,category:"industry",prefectureIds:group.map(o=>o.id),prompt,answer:names(prefectureById.get(highest.id)!),distractors:group.filter(o=>o.id!==highest.id).map(o=>names(prefectureById.get(o.id)!)),explanation:"この3県の中では"+prefectureById.get(highest.id)!.name+"が"+formatIndustry(highest.shipments,"shipments")+"で最大です。製造品出荷額等は利益ではありません。",source:INDUSTRY_SOURCE.title};
+});
+export const geographyQuestions:readonly GeoQuestion[]=[...baseQuestions,...agriQuestions,...cultureQuestions,...themeQuestions,...specialtyQuestions,...industryProductQuestions,...industryDataQuestions];
 export const geographyQuestionById=new Map(geographyQuestions.map(q=>[q.id,q]));

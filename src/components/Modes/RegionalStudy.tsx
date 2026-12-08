@@ -6,6 +6,7 @@ import { CRAFT_SOURCE, PLACE_SOURCE, journeyKinds, journeyRecords, journeyById, 
 import { createJourneyMission, scopedJourney, journeyCounts, type JourneyCourse, type JourneyQuestion } from "../../utils/journeyMission";
 import { JAPAN_BBOX } from "../../data/prefectures";
 import { JourneyArt } from "./JourneyArt";
+import { PrefectureProduction } from "./ProductionStudy";
 
 function Reading({text,reading}:{text:string;reading:string}) {
   return <ruby>{text}<rt>{reading}</rt></ruby>;
@@ -24,7 +25,7 @@ function AgricultureBars({record,scale=record.total}:{record:RegionalStudy;scale
     </div>)}
   </div>;
 }
-export function PrefectureFeatures({id,onCompare,onTravel}:{id:string;onCompare:()=>void;onTravel:(kind:JourneyKind)=>void}) {
+export function PrefectureFeatures({id,onCompare,onTravel,onProduction}:{id:string;onCompare:()=>void;onTravel:(kind:JourneyKind)=>void;onProduction?:()=>void}) {
   const record=regionalStudyById.get(id);
   if(!record) return null;
   return <div className="regional-pref-features">
@@ -49,6 +50,7 @@ export function PrefectureFeatures({id,onCompare,onTravel}:{id:string;onCompare:
       <h4>{kind==="craft"?"伝統的工芸品の例":"名所・文化の例"}</h4><JourneyArt id={entry.id}/><p className="regional-food-title"><Reading text={entry.name} reading={entry.reading}/></p>
       <span className="regional-category">{entry.category}</span><p>{entry.summary}</p><button type="button" onClick={()=>onTravel(kind)}>{kind==="craft"?"ものづくりの旅":"名所・文化の旅"}へ →</button>
     </section>;})}
+    <PrefectureProduction id={id} onOpen={onProduction}/>
   </div>;
 }
 export function AgricultureCompare({initialId}:{initialId?:string}) {

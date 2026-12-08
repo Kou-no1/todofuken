@@ -26,6 +26,7 @@ try {
     assert.match(await page.locator(".regional-culture").textContent(),/深川めし/);
     assert.match(await page.locator(".regional-craft").textContent(),/江戸切子/);
     assert.match(await page.locator(".regional-place").textContent(),/浅草/);
+    assert.match(await page.locator(".production-pref-card").textContent(),/東京しゃも/);
     assert.equal(await page.locator(".atlas-map .is-selected").count(),1);
     await page.getByRole("button",{name:"関東地方",exact:true}).click();
     assert.equal(await page.locator(".atlas-pref-list button").count(),7);

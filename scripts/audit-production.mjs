@@ -1,0 +1,33 @@
+import assert from "node:assert/strict";
+import fs from "node:fs/promises";
+import {openBrowser,dismissOnboarding} from "./browser-helpers.mjs";
+const browser=await openBrowser(),out="artifacts/qa";
+await fs.mkdir(out,{recursive:true});
+try{for(const [width,height] of [[320,640],[390,844],[768,1024],[1440,900]]){
+ const context=await browser.newContext({viewport:{width,height},reducedMotion:"reduce"});
+ const page=await context.newPage();const errors=[];page.on("pageerror",e=>errors.push(e.message));
+ await page.goto(process.env.APP_URL??"http://127.0.0.1:5174/");await dismissOnboarding(page);
+ await page.locator('[data-view="production"]').click();await page.locator(".production-study").waitFor();
+ assert.equal(await page.locator(".production-product-card").count(),47);
+ await page.locator(".production-gi-filter input").check();assert.equal(await page.locator(".production-product-card").count(),44);
+ await page.locator(".production-gi-filter input").uncheck();
+ await page.locator("#specialty-search").fill("ふかや");assert.equal(await page.locator(".production-product-card").count(),1);
+ assert.match(await page.locator(".production-product-card").textContent(),/深谷ねぎ/);
+ await page.locator(".gallery-query button").click();
+ await page.screenshot({path:`${out}/specialty-${width}.png`});
+ await page.locator(".production-tabs button").nth(1).click();
+ assert.equal(await page.locator(".production-map path").count(),47);
+ assert.equal(await page.locator(".production-ranking button").count(),47);
+ assert.match(await page.locator(".production-ranking button").first().textContent(),/愛知県.*580,218億円/);
+ await page.locator(".production-metrics button").nth(2).click();
+ assert.match(await page.locator(".production-ranking button").first().textContent(),/大阪府/);
+ await page.locator(".production-regions").getByRole("button",{name:"関東地方",exact:true}).click();
+ assert.equal(await page.locator(".production-ranking button").count(),7);
+ await page.locator(".production-ranking button").filter({hasText:"埼玉県"}).click();
+ assert.match(await page.locator(".production-compare").textContent(),/埼玉県/);
+ assert.ok(await page.locator(".atlas-body").evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+ await page.screenshot({path:`${out}/industry-${width}.png`});
+ assert.deepEqual(errors,[]);
+ console.log("Production study audit passed "+width);
+ await context.close();
+}}finally{await browser.close();}

@@ -326,6 +326,7 @@ export function ModeSelect({
           <button type="button" data-view="quiz" disabled={launchingMode!==null} onClick={()=>startLaunch("quiz",()=>onAtlas("quiz"))}><span className="secondary-visual" aria-hidden="true">問</span><span><strong>地理ミッション</strong><small>学んだことを確かめる</small></span><span aria-hidden="true">→</span></button>
           <button type="button" data-view="capital-map" disabled={launchingMode!==null} onClick={()=>startLaunch("capital-map",()=>onAtlas("capital-map"))}><span className="secondary-visual" aria-hidden="true">都</span><span><strong>県庁所在地の地図</strong><small>市区名と位置を学ぶ</small></span><span aria-hidden="true">→</span></button>
           <button type="button" data-view="geography-test" disabled={launchingMode!==null} onClick={()=>startLaunch("geography-test",()=>onAtlas("geography-test"))}><span className="secondary-visual" aria-hidden="true">試</span><span><strong>総合地理テスト</strong><small>10・30・50問と苦手の復習</small></span><span aria-hidden="true">→</span></button>
+          <button type="button" data-view="production" disabled={launchingMode!==null} onClick={()=>startLaunch("production",()=>onAtlas("production"))}><span className="secondary-visual" aria-hidden="true">産</span><span><strong>産業・特産品</strong><small>47県の産品・工業統計</small></span><span aria-hidden="true">→</span></button>
         </div>
       </section>
       <section className="flagship-section" aria-labelledby="flagship-daily-title">
