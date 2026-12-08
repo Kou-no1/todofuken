@@ -7,7 +7,13 @@ try{for(const [width,height] of [[320,640],[390,844],[768,1024],[1440,900]]){
  page.on("pageerror",e=>errors.push(e.message));
  await page.goto(process.env.APP_URL??"http://127.0.0.1:5174/");await dismissOnboarding(page);
  await page.locator('[data-view="landmarks"]').click();await page.locator(".landmark-explorer").waitFor();
- assert.match(await page.locator(".landmark-result-count").textContent(),/61件/);
+ assert.match(await page.locator(".landmark-result-count").textContent(),/75件/);
+ await page.locator(".landmark-regions").getByRole("button",{name:"北海道・東北地方",exact:true}).click();
+ assert.match(await page.locator(".landmark-result-count").textContent(),/21件/);
+ await page.locator(".landmark-pref-filter button").filter({hasText:"青森県"}).click();
+ assert.equal(await page.locator(".landmark-grid .landmark-card").count(),3);
+ await page.locator('[data-landmark-id="landmark-aomori-oirase"]').click();
+ assert.match(await page.locator(".landmark-detail").textContent(),/森林の環境/);
  await page.locator(".landmark-regions").getByRole("button",{name:"関東地方",exact:true}).click();
  assert.match(await page.locator(".landmark-result-count").textContent(),/21件/);
  await page.locator(".landmark-pref-filter button").filter({hasText:"群馬県"}).click();

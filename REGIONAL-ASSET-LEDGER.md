@@ -182,3 +182,6 @@ GPT Imagesでオリジナル画像を1点生成。農林水産省「うちの郷
 | landmark-kanagawa-ashinoko | 芦ノ湖 | 未制作・個別資料あり |
 | landmark-kanagawa-akarenga | 横浜赤レンガ倉庫 | 未制作・個別資料あり |
 原画シート1536×1024、各760×503または760×505。詳細はjourneyMedia.json。正確な実景・部材数を保証せず、画像・商用最終監修前。原画は別制作ZIPで保管する。印刷サイズを大きくしすぎない。制作候補は計10点、WebP20個（特産品2、郷土食4、追加名所4）。既存候補を維持。名所61題材のうち57件の画像は未制作。既存原画を上書きしない。
+
+## 名所図鑑 Batch 02（2026-12-08）
+原画シート1536×1024pxから4題材を切り出し、原画・320pxサムネイル・実寸詳細WebP・ハッシュ・出典を別素材パックに保管。実寸約762×505pxで大型印刷用原画とはしない。landmark-hokkaido-otaru / landmark-hokkaido-furano / landmark-aomori-hirosaki / landmark-aomori-oirase。最終監修前。岩手・宮城の生成出力は題材不一致で除外。残り10件の新規名所画像は未制作。
