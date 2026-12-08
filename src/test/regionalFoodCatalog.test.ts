@@ -5,18 +5,22 @@ import {prefectures} from "../data/prefectures";
 import {journeyRecords} from "../data/journeyCatalog";
 import {productionStudy} from "../data/productionStudy";
 describe("multiple regional foods and specialties",()=>{
- it("adds 28 specialties and 14 foods while preserving original statistics and stamps",()=>{
-  expect(extraRegionalFoods).toHaveLength(42);expect(regionalFoodById.size).toBe(136);
-  expect(regionalFoodRecords.filter(r=>r.kind==="specialty")).toHaveLength(75);
-  expect(regionalFoodRecords.filter(r=>r.kind==="food")).toHaveLength(61);
+ it("adds 46 specialties and 23 foods while preserving original statistics and stamps",()=>{
+  expect(extraRegionalFoods).toHaveLength(69);expect(regionalFoodById.size).toBe(163);
+  expect(regionalFoodRecords.filter(r=>r.kind==="specialty")).toHaveLength(93);
+  expect(regionalFoodRecords.filter(r=>r.kind==="food")).toHaveLength(70);
   expect(productionStudy).toHaveLength(47);expect(journeyRecords).toHaveLength(141);
-  for(const p of prefectures){expect(regionalFoodForPrefecture(p.id,"specialty")).toHaveLength(["kanto","hokkaido-tohoku"].includes(p.regionId)?3:1);expect(regionalFoodForPrefecture(p.id,"food")).toHaveLength(["kanto","hokkaido-tohoku"].includes(p.regionId)?2:1);}
+  for(const p of prefectures){expect(regionalFoodForPrefecture(p.id,"specialty")).toHaveLength(["kanto","hokkaido-tohoku","chubu"].includes(p.regionId)?3:1);expect(regionalFoodForPrefecture(p.id,"food")).toHaveLength(["kanto","hokkaido-tohoku","chubu"].includes(p.regionId)?2:1);}
   expect(extraRegionalFoods.every(r=>r.gi===0&&r.sourceUrl.startsWith("https://")&&r.observe&&r.clue)).toBe(true);
  });
  it("filters region, prefecture, reading and GI",()=>{
   const all={kind:"specialty" as const,region:"all",prefectureId:"all",category:"すべて",query:"",onlyGi:false};
   expect(filterRegionalFood({...all,region:"kanto"})).toHaveLength(21);
   expect(filterRegionalFood({...all,region:"hokkaido-tohoku"})).toHaveLength(21);
+  expect(filterRegionalFood({...all,region:"chubu"})).toHaveLength(27);
+  expect(filterRegionalFood({...all,kind:"food",region:"chubu"})).toHaveLength(18);
+  expect(filterRegionalFood({...all,query:"ごろうじまきんとき"}).map(r=>r.id)).toEqual(["specialty-extra-ishikawa-kintoki"]);
+  expect(filterRegionalFood({...all,kind:"food",query:"ほおばみそ"}).map(r=>r.id)).toEqual(["food-extra-gifu-hoobamiso"]);
   expect(filterRegionalFood({...all,kind:"food",region:"hokkaido-tohoku"})).toHaveLength(14);
   expect(filterRegionalFood({...all,query:"だだちゃ豆"}).map(r=>r.id)).toEqual(["specialty-extra-yamagata-dadacha"]);
   expect(filterRegionalFood({...all,kind:"food",query:"はらこめし"}).map(r=>r.id)).toEqual(["food-extra-miyagi-harako"]);
@@ -28,8 +32,8 @@ describe("multiple regional foods and specialties",()=>{
  });
 });
 
-it("adds 42 description questions with stable IDs and distinct choices",()=>{
+it("adds 69 description questions with stable IDs and distinct choices",()=>{
  const q=geographyQuestions.filter(q=>q.id.startsWith("geo-food-extra-")||q.id.startsWith("geo-specialty-extra-"));
- expect(q).toHaveLength(42);
+ expect(q).toHaveLength(69);
  for(const x of q){expect(x.answer.text).toBe(regionalFoodById.get(x.id.slice(4))?.name);expect(x.prompt).toContain("説明に合う");expect(new Set([x.answer.text,...x.distractors.map(o=>o.text)]).size).toBe(x.distractors.length+1);}
 });

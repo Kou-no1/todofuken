@@ -288,3 +288,34 @@ Batch 02の4題材・8WebPを候補版へ登録。ハッシュ・実寸・出典
 - food-extra-akita-shottsuru：しょっつる鍋（未制作・個別監修前）
 - food-extra-yamagata-tamakonnyaku：玉こんにゃく（未制作・個別監修前）
 - food-extra-fukushima-ikaninjin：いかにんじん（未制作・個別監修前）
+
+## Phase 4J 中部の追加素材（未制作）
+| assetId | 題材 | 状態 |
+|---|---|---|
+| specialty-extra-niigata-rice | 米（新潟） | 未制作・監修前 |
+| specialty-extra-niigata-watermelon | すいか（新潟） | 未制作・監修前 |
+| specialty-extra-toyama-onion | たまねぎ（富山） | 未制作・監修前 |
+| specialty-extra-toyama-taro | さといも（富山） | 未制作・監修前 |
+| specialty-extra-ishikawa-kintoki | 五郎島金時 | 未制作・監修前 |
+| specialty-extra-ishikawa-watermelon | 金沢のすいか | 未制作・監修前 |
+| specialty-extra-fukui-soba | そば（福井） | 未制作・監修前 |
+| specialty-extra-fukui-ume | 福井梅 | 未制作・監修前 |
+| specialty-extra-yamanashi-grape | ぶどう（山梨） | 未制作・監修前 |
+| specialty-extra-yamanashi-peach | もも（山梨） | 未制作・監修前 |
+| specialty-extra-nagano-apple | りんご（長野） | 未制作・監修前 |
+| specialty-extra-nagano-lettuce | レタス（長野） | 未制作・監修前 |
+| specialty-extra-gifu-persimmon | 富有柿 | 未制作・監修前 |
+| specialty-extra-gifu-chestnut | くり（岐阜） | 未制作・監修前 |
+| specialty-extra-shizuoka-tea | 茶（静岡） | 未制作・監修前 |
+| specialty-extra-shizuoka-mikan | 温州みかん（静岡） | 未制作・監修前 |
+| specialty-extra-aichi-cabbage | キャベツ（愛知） | 未制作・監修前 |
+| specialty-extra-aichi-ooba | 大葉（愛知） | 未制作・監修前 |
+| food-extra-niigata-sasadango | 笹団子 | 未制作・監修前 |
+| food-extra-toyama-itokoni | いとこ煮／にざい | 未制作・監修前 |
+| food-extra-ishikawa-kaburazushi | かぶらずし | 未制作・監修前 |
+| food-extra-fukui-oroshisoba | おろしそば | 未制作・監修前 |
+| food-extra-yamanashi-yoshidaudon | 吉田のうどん | 未制作・監修前 |
+| food-extra-nagano-goheimochi | 五平餅（長野） | 未制作・監修前 |
+| food-extra-gifu-hoobamiso | 朴葉味噌 | 未制作・監修前 |
+| food-extra-shizuoka-oden | 静岡おでん | 未制作・監修前 |
+| food-extra-aichi-misonikomi | 味噌煮込みうどん | 未制作・監修前 |
