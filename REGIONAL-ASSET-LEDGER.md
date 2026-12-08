@@ -163,3 +163,22 @@ GPT Imagesでオリジナル画像を1点生成。農林水産省「うちの郷
 
 ## Phase 4B：GPT Images 特産品・郷土食（2026-12-08）
 現行台帳は `src/data/journeyMedia.json`。food-gunma / food-tokyo（旧原画）・food-hokkaido / food-chiba（新規）、specialty-hokkaido / specialty-yamagata の6題材、WebP12実ファイル登録。原データとGit blob SHAが全件一致。status candidate、正式承認0、候補6、94目標中88未制作。原画ZIPは別保管、シート1254×1254、切出し627×627、旧2原画1254×1254。高山きゅうり・深谷ねぎ・落花生・ずんだ餅の追加生成は不一致画像となり不採用。商用・印刷・再配布の最終確認前。
+
+## Phase 4C 名所原画 Batch 01（2026-12-08）
+| ID | 題材 | 状態 |
+|---|---|---|
+| landmark-ibaraki-tsukuba | 筑波山 | 未制作・個別資料あり |
+| landmark-ibaraki-ryujin | 竜神大吊橋 | 未制作・個別資料あり |
+| landmark-tochigi-kegon | 華厳滝 | 未制作・個別資料あり |
+| landmark-tochigi-oya | 大谷資料館 | 未制作・個別資料あり |
+| landmark-gunma-kusatsu | 草津温泉・湯畑 | 原画シート切出・候補WebP登録 |
+| landmark-gunma-tomioka | 富岡製糸場 | 原画シート切出・候補WebP登録 |
+| landmark-saitama-tokinokane | 川越・時の鐘 | 原画シート切出・候補WebP登録 |
+| landmark-saitama-nagatoro | 長瀞・岩畳 | 原画シート切出・候補WebP登録 |
+| landmark-chiba-inubosaki | 犬吠埼灯台 | 未制作・個別資料あり |
+| landmark-chiba-nokogiri | 鋸山 | 未制作・個別資料あり |
+| landmark-tokyo-tower | 東京タワー | 未制作・個別資料あり |
+| landmark-tokyo-takao | 高尾山 | 未制作・個別資料あり |
+| landmark-kanagawa-ashinoko | 芦ノ湖 | 未制作・個別資料あり |
+| landmark-kanagawa-akarenga | 横浜赤レンガ倉庫 | 未制作・個別資料あり |
+原画シート1536×1024、各760×503または760×505。詳細はjourneyMedia.json。正確な実景・部材数を保証せず、画像・商用最終監修前。原画は別制作ZIPで保管する。印刷サイズを大きくしすぎない。制作候補は計10点、WebP20個（特産品2、郷土食4、追加名所4）。既存候補を維持。名所61題材のうち57件の画像は未制作。既存原画を上書きしない。

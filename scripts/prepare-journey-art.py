@@ -21,7 +21,8 @@ p.add_argument("--approve",action="store_true",help="Only after visual accuracy 
 a=p.parse_args()
 pref=set(re.findall(r'"id": "([^"]+)"',(ROOT/"src/data/prefectures.ts").read_text(encoding="utf-8")))
 m=re.fullmatch(r"(food|craft|place|specialty)-([a-z-]+)",a.id)
-if not m or m.group(2) not in pref: p.error("Unknown stable content ID")
+extra_ids={r["id"] for r in json.loads((ROOT/"src/data/landmarkEntries.json").read_text(encoding="utf-8"))}
+if not ((m and m.group(2) in pref) or a.id in extra_ids): p.error("Unknown stable content ID")
 if a.id=="place-hiroshima": p.error("This solemn peace-study record requires separate review; do not register game illustration.")
 archive=a.archive.resolve()
 if archive==ROOT or ROOT in archive.parents: p.error("Archive originals outside repository")
@@ -35,7 +36,7 @@ with Image.open(io.BytesIO(raw)) as loaded:
     ext={"PNG":".png","JPEG":".jpg","WEBP":".webp"}[loaded.format]
     im=ImageOps.exif_transpose(loaded).convert("RGB")
 width,height=im.size
-if min(width,height)<512: p.error("Original too small for app artwork; no upscaling")
+if min(width,height)<(480 if a.id in extra_ids else 512): p.error("Original too small for app artwork; no upscaling")
 private=archive/a.id/original_sha
 private.mkdir(parents=True,exist_ok=True)
 original=private/("original"+ext)

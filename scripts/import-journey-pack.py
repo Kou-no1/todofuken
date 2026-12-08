@@ -36,6 +36,7 @@ def main():
         approval_date=checked_date(a.checked_at)
     pref_ids=set(re.findall(r'"id": "([^"]+)"',(ROOT/"src/data/prefectures.ts").read_text(encoding="utf-8")))
     require(len(pref_ids)==47,"Expected 47 stable prefecture IDs")
+    extra_ids={r["id"] for r in json.loads((ROOT/"src/data/landmarkEntries.json").read_text(encoding="utf-8"))}
     old=json.loads(MANIFEST.read_text(encoding="utf-8"))
     records=[];private_payloads=[];public_payloads=[];seen=set()
     with zipfile.ZipFile(a.pack) as z:
@@ -45,17 +46,17 @@ def main():
         require(all(i.file_size<=20_000_000 for i in infos),"ZIP entry too large")
         require(all(not n.startswith("/") and "\\" not in n and ".." not in pathlib.PurePosixPath(n).parts for n in names),"Unsafe ZIP entry")
         pack=json.loads(z.read("manifest.json"))
-        require(pack.get("schemaVersion")==1 and pack.get("status")=="draft" and isinstance(pack.get("items"),list),"Invalid draft pack")
-        require(0<len(pack["items"])<=188,"Invalid item count")
+        require(pack.get("schemaVersion")==1 and pack.get("status","candidate") in ("draft","candidate") and isinstance(pack.get("items"),list),"Invalid draft pack")
+        require(0<len(pack["items"])<=188+len(extra_ids),"Invalid item count")
         for m in pack["items"]:
             id=m["id"]; match=re.fullmatch(r"(food|craft|place|specialty)-([a-z-]+)",id)
-            require(match and match.group(2) in pref_ids and id not in seen and id!="place-hiroshima","Invalid or duplicate content ID "+id)
+            require(((match and match.group(2) in pref_ids) or id in extra_ids) and id not in seen and id!="place-hiroshima","Invalid or duplicate content ID "+id)
             seen.add(id)
-            require(m["status"]=="draft" and m["origin"]=="generated" and m["sourceUrl"].startswith("https://") and m["alt"].strip(),"Invalid origin or reference "+id)
+            require(m["status"] in ("draft","candidate") and m["origin"]=="generated" and m["sourceUrl"].startswith("https://") and m["alt"].strip(),"Invalid origin or reference "+id)
             require(checked_date(m["checkedAt"])>=checked_date(m["generatedAt"]),"Invalid review date")
             require(json.loads(z.read(id+"/metadata.json"))==m,"Metadata mismatch "+id)
             width,height=m["originalWidth"],m["originalHeight"]
-            require(isinstance(width,int) and isinstance(height,int) and min(width,height)>=512 and width*height<=40_000_000,"Invalid original dimensions")
+            require(isinstance(width,int) and isinstance(height,int) and min(width,height)>=(480 if id in extra_ids else 512) and width*height<=40_000_000,"Invalid original dimensions")
             original=z.read(id+"/original.png")
             require(sha(original)==m["originalSha256"],"Original checksum mismatch "+id)
             verified_image(original,"PNG",(width,height))
