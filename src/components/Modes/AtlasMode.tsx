@@ -12,8 +12,9 @@ import { CapitalMapMode } from "./CapitalMapMode";
 import { GeographyTest } from "./GeographyTest";
 import { ProductionStudy } from "./ProductionStudy";
 import { FeatureMapStudy } from "./FeatureMapStudy";
+import { SongPractice } from "./SongPractice";
 
-export type AtlasView = "atlas" | "themes" | "quiz" | "guide" | "compare" | "food" | "gallery" | "capital-map" | "geography-test" | "production" | "feature-map";
+export type AtlasView = "atlas" | "themes" | "quiz" | "guide" | "compare" | "food" | "gallery" | "capital-map" | "geography-test" | "production" | "feature-map" | "song";
 type View = AtlasView;
 const views = [
   { id: "atlas", name: "47都道府県ずかん", desc: "名前・形・県庁所在地" },
@@ -25,7 +26,8 @@ const views = [
   { id: "capital-map", name: "県庁所在地の地図", desc: "市区名・位置ピン" },
   { id: "geography-test", name: "総合地理テスト", desc: "10・30・50問と苦手の復習" },
   { id: "production", name: "産業・特産品", desc: "47県の産品・工業統計" },
-  { id: "feature-map", name: "地形・工業地域マップ", desc: "山・川・平野・工業地域" }
+  { id: "feature-map", name: "地形・工業地域マップ", desc: "山・川・平野・工業地域" },
+  { id: "song", name: "歌でおぼえる", desc: "音源と47県の地図" }
 ] as const;
 
 function Ruby({ text, reading }: { text: string; reading: string }) {
@@ -208,6 +210,7 @@ export function AtlasMode({ onHome, initialView = "atlas" }: { onHome: () => voi
       {view === "geography-test" && <GeographyTest/>}
       {view === "production" && <ProductionStudy initialId={selected} onExplore={id=>{setRegion("all");pick(id);switchView("atlas");}}/>}
       {view === "feature-map" && <FeatureMapStudy/>}
+      {view === "song" && <SongPractice/>}
       {view === "guide" && <section className="atlas-panel atlas-guide">
         <h2>保護者・先生へ</h2><p>都道府県の形・位置・県名・県庁所在地を結びつけた後、地域の特色を学ぶための教材です。既存パズルや練習はすべて従来どおり利用できます。</p>
         <h3>家庭や授業での使い方</h3><ol><li>まず地方別「覚えるモード」で形と場所を確かめる。</li><li>日本地図ずかんで県名・県庁所在地を見て、テーマ地図の特色を比べる。</li><li>紙に考えを書き、パズルや地理ミッションで振り返る。速さだけで評価しない。</li></ol>

@@ -1,7 +1,7 @@
 import {useRef,useState} from "react";
 import {prefectures,prefectureById,JAPAN_BBOX} from "../../data/prefectures";
 import {projectCapital} from "../../data/capitalMapPoints";
-import {mapFeatures,mapFeatureKinds,mapFeatureById,mapFeatureSource,MAP_FEATURE_CHECKED,type MapFeatureKind,type MapFeature} from "../../data/landIndustryMap";
+import {mapFeatures,mapFeatureKinds,mapFeatureById,mapFeatureSource,MAP_FEATURE_CHECKED,featureDistractors,type MapFeatureKind,type MapFeature} from "../../data/landIndustryMap";
 import {shuffleItems} from "../../utils/foodMission";
 import {readStoredValue,writeStoredValue} from "../../utils/storage";
 import "../../styles/feature-map.css";
@@ -30,7 +30,7 @@ export function FeatureMap({id,reveal=false,closeup=false}:{id:string;reveal?:bo
 type Question={target:MapFeature;choices:MapFeature[]};
 export function makeFeatureQuiz(kind:MapFeatureKind,solved:readonly string[],missing:boolean,rng=Math.random):Question[]{
  const pool=mapFeatures.filter(r=>r.kind===kind);
- return shuffleItems(pool.filter(r=>!missing||!solved.includes(r.id)),rng).map(target=>({target,choices:shuffleItems([target,...shuffleItems(pool.filter(r=>r.id!==target.id),rng).slice(0,2)],rng)}));
+ return shuffleItems(pool.filter(r=>!missing||!solved.includes(r.id)),rng).map(target=>({target,choices:shuffleItems([target,...shuffleItems(featureDistractors(target),rng).slice(0,2)],rng)}));
 }
 export function FeatureMapStudy(){
  const [kind,setKind]=useState<MapFeatureKind>("mountain");
@@ -66,7 +66,7 @@ export function FeatureMapStudy(){
    <div><div className="atlas-options feature-zoom"><button type="button" aria-pressed={!closeup} onClick={()=>setCloseup(false)}>全国</button><button type="button" aria-pressed={closeup} onClick={()=>setCloseup(true)}>周辺を拡大</button></div><FeatureMap id={active.id} reveal closeup={closeup}/></div>
    <div><article className="feature-detail" aria-live="polite"><p className="atlas-kicker">{kinds.find(k=>k.id===kind)?.label}</p><h3><Reading r={active}/></h3><p><strong>{active.location}</strong></p><p>{active.summary}</p><p className="atlas-caption">資料：{mapFeatureSource(active).title}</p></article><div className="feature-list">{records.map(r=><button type="button" key={r.id} aria-pressed={active.id===r.id} onClick={()=>setSelected(r.id)}><Reading r={r}/><small>{solved.includes(r.id)?"✓ 正解済み":r.location}</small></button>)}</div></div>
   </div>:!run.length?<div className="feature-quiz-start"><h3>この分野の位置クイズ</h3><p>{records.length}題材・未正解 {remaining}件。地図の代表地点から名前を選ぶよ。</p><div className="atlas-options"><button type="button" className="atlas-primary" onClick={()=>start(false)}>全{records.length}問に挑戦</button><button type="button" disabled={!remaining} onClick={()=>start(true)}>まだの問題（{remaining}問）</button></div></div>:done?<div className="feature-quiz-result" aria-live="polite"><h3>位置クイズ 完了！</h3><p className="atlas-score">{score} / {run.length} 問正解</p><button type="button" className="atlas-primary" onClick={reset}>問題を選び直す</button></div>:q?<div className="feature-quiz-question" data-feature-id={q.target.id}><div className="feature-question-top"><span>QUESTION {index+1} / {run.length}</span><button type="button" onClick={reset}>もどる</button></div><h3>印が示す題材の名前は？</h3>
-   <FeatureMap id={q.target.id} reveal={answer!==null}/>
+   <div className="atlas-options feature-zoom"><button type="button" aria-pressed={!closeup} onClick={()=>setCloseup(false)}>全国</button><button type="button" aria-pressed={closeup} onClick={()=>setCloseup(true)}>周辺を拡大</button></div><FeatureMap id={q.target.id} reveal={answer!==null} closeup={closeup}/>
    <div className="feature-choices">{q.choices.map(r=><button type="button" key={r.id} data-choice-id={r.id} disabled={answer!==null} className={answer!==null&&r.id===q.target.id?"correct":answer===r.id?"incorrect":""} onClick={()=>pick(r.id)}><Reading r={r}/>{answer!==null&&r.id===q.target.id?" ✓ 正解":answer===r.id?" ×":""}</button>)}</div>
    {answer!==null&&<><div className="atlas-feedback" role="status"><strong>{answer===q.target.id?"正解！":"ここで覚えよう"}</strong><p>{q.target.name}：{q.target.summary}</p></div><button type="button" className="atlas-primary" onClick={next}>{index===run.length-1?"結果を見る":"次の問題"} →</button></>}
   </div>:null}

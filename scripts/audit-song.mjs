@@ -1,0 +1,37 @@
+import assert from "node:assert/strict";
+import fs from "node:fs/promises";
+import {openBrowser,dismissOnboarding} from "./browser-helpers.mjs";
+const browser=await openBrowser(),out="artifacts/qa";
+await fs.mkdir(out,{recursive:true});
+try{for(const [width,height] of [[320,640],[768,1024],[1440,900]]){
+ const context=await browser.newContext({viewport:{width,height},reducedMotion:"reduce"});
+ const page=await context.newPage(),errors=[],videoRequests=[];
+ page.on("pageerror",e=>errors.push(e.message));page.on("request",r=>{if(/youtube|youtu\.be/.test(r.url()))videoRequests.push(r.url());});
+ await page.goto(process.env.APP_URL??"http://127.0.0.1:5174/");await dismissOnboarding(page);
+ await page.locator('[data-view="song"]').click();
+ await page.locator(".song-practice").waitFor();
+ assert.equal(await page.locator(".song-prefecture-list button").count(),47);
+ await page.locator(".song-region").getByRole("button",{name:"関東地方",exact:true}).click();
+ assert.equal(await page.locator(".song-prefecture-list button").count(),7);
+ await page.locator(".song-prefecture-list button").filter({hasText:"群馬県"}).click();
+ assert.match(await page.locator(".song-current").textContent(),/前橋市/);
+ await page.getByRole("button",{name:"次の県 →",exact:true}).click();
+ assert.match(await page.locator(".song-current").textContent(),/埼玉県/);
+ const wav=Buffer.alloc(44+1600);
+ wav.write("RIFF",0);wav.writeUInt32LE(wav.length-8,4);wav.write("WAVE",8);wav.write("fmt ",12);wav.writeUInt32LE(16,16);wav.writeUInt16LE(1,20);wav.writeUInt16LE(1,22);wav.writeUInt32LE(8000,24);wav.writeUInt32LE(16000,28);wav.writeUInt16LE(2,32);wav.writeUInt16LE(16,34);wav.write("data",36);wav.writeUInt32LE(1600,40);
+ await page.locator("#song-local-file").setInputFiles({name:"qa-silence.wav",mimeType:"audio/wav",buffer:wav});
+ await page.locator(".song-local-player audio").waitFor();
+ assert.match(await page.locator(".song-local-player audio").getAttribute("src"),/^blob:/);
+ await page.getByRole("button",{name:"音源を外す",exact:true}).click();
+ assert.equal(await page.locator(".song-local-player audio").count(),0);
+ await page.locator(".song-video-settings summary").click();
+ await page.locator("#song-video-url").fill("https://youtu.be/abcdefghijk?si=sample");
+ await page.getByRole("button",{name:"リンクを確認する",exact:true}).click();
+ assert.equal(await page.locator(".song-video-settings a").getAttribute("href"),"https://www.youtube.com/watch?v=abcdefghijk");
+ assert.deepEqual(videoRequests,[]);
+ assert.ok(await page.locator(".atlas-body").evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+ await page.screenshot({path:`${out}/song-practice-${width}.png`});
+ await page.getByRole("button",{name:"← ホーム",exact:true}).click();await page.locator('[data-view="song"]').click();
+ assert.equal(await page.locator("#song-video-url").inputValue(),"");
+ assert.deepEqual(errors,[]);console.log("Song practice audit passed "+width);await context.close();
+}}finally{await browser.close();}

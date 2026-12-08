@@ -1,0 +1,25 @@
+.song-practice{max-width:1000px;width:100%;min-width:0}
+.song-practice-hero{padding:clamp(14px,3vw,26px);background:#e6f0f5;border:1px solid #c3d7df;border-radius:16px}
+.song-practice-hero h2{font-size:clamp(1.3rem,3vw,2rem)}
+.song-practice button{border:1px solid #acc5d1;border-radius:11px;background:#fff;color:#18334b;font-weight:700;padding:10px;min-width:0;max-width:100%;overflow-wrap:anywhere;cursor:pointer}
+.song-practice button:disabled{opacity:.55;cursor:default}
+.song-practice-player,.song-video-settings{padding:14px;background:#f3f7f9;border:1px solid #cfdee5;border-radius:13px;margin:14px 0;min-width:0}
+.song-practice-player label,.song-video-settings label{display:block;font-weight:700;font-size:.85rem;margin:10px 0}
+.song-practice-player input{display:block;max-width:100%;font:inherit}
+.song-local-player audio{display:block;width:100%;max-width:100%;margin:8px 0}
+.song-map-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px}
+.song-map{display:block;width:100%;height:clamp(240px,45vh,450px);background:#e5f2f7;border:1px solid #c2d9e4;border-radius:14px}
+.song-map path{stroke:#718994;stroke-width:1;fill:#f1e9d6;cursor:pointer}
+.song-map path.song-map-selected{fill:#ebba60;stroke:#583c1d;stroke-width:3}
+.song-map path.song-map-muted{fill:#dce4e8;cursor:default}
+.song-current{padding:14px;background:#f8f3e9;border:1px solid #decda9;border-radius:12px}
+.song-current h3{font-size:clamp(1.6rem,4vw,2.1rem);margin:6px 0}
+.song-current span{font-weight:700;font-variant-numeric:tabular-nums}
+.song-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.song-prefecture-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:7px}
+.song-prefecture-list button{font-size:.88rem;padding:8px 3px}
+.song-video-settings summary{font-weight:800;cursor:pointer;min-height:44px}
+.song-video-settings input{display:block;max-width:100%;width:100%;border:1px solid #9ebbc9;background:#fff;color:#18334b;font:inherit;min-height:44px;border-radius:9px;padding:10px;margin-bottom:8px}
+.song-video-settings a{color:#124e80;overflow-wrap:anywhere}
+@media(max-width:740px){.song-map-layout{grid-template-columns:1fr}.song-map{height:clamp(230px,40vh,370px)}}
+@media(max-width:350px){.song-prefecture-list{grid-template-columns:repeat(2,minmax(0,1fr))}}

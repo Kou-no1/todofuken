@@ -2,7 +2,7 @@ import {prefectures,prefectureById} from "./prefectures";
 import {journeyRecords} from "./journeyCatalog";
 import {regionalStudy,formatAgriculture,AGRICULTURE_SOURCE} from "./regionalStudy";
 import {atlasTopics} from "./atlasTopics";
-import {mapFeatures,mapFeatureKinds,mapFeatureSource} from "./landIndustryMap";
+import {mapFeatures,mapFeatureKinds,mapFeatureSource,featureDistractors} from "./landIndustryMap";
 import {productionStudy,industryExamples,specialtySource,INDUSTRY_SOURCE,formatIndustry} from "./productionStudy";
 
 export const geoCategories=[
@@ -88,7 +88,7 @@ const industryDataQuestions:GeoQuestion[]=productionStudy.map(r=>{
 const featureQuestions:GeoQuestion[]=mapFeatures.map(r=>({
  id:"map-feature-"+r.id,category:"theme",prefectureIds:[r.anchorPrefectureId],
  prompt:"地図の印が示す"+mapFeatureKinds.find(k=>k.id===r.kind)!.label+"の名前は？",mapFeatureId:r.id,
- answer:{text:r.name,reading:r.reading},distractors:mapFeatures.filter(o=>o.kind===r.kind&&o.id!==r.id).map(o=>({text:o.name,reading:o.reading})),
+ answer:{text:r.name,reading:r.reading},distractors:featureDistractors(r).map(o=>({text:o.name,reading:o.reading})),
  explanation:r.name+"。"+r.location+"を示しています。"+r.summary+" 印は題材の正確な範囲ではありません。",source:mapFeatureSource(r).title
 }));
 export const geographyQuestions:readonly GeoQuestion[]=[...baseQuestions,...agriQuestions,...cultureQuestions,...themeQuestions,...specialtyQuestions,...industryProductQuestions,...industryDataQuestions,...featureQuestions];

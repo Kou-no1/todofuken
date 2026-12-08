@@ -1,5 +1,5 @@
 import {describe,it,expect} from "vitest";
-import {mapFeatures,mapFeatureById,mapFeatureKinds,mapFeatureSource} from "../data/landIndustryMap";
+import {mapFeatures,mapFeatureById,mapFeatureKinds,mapFeatureSource,featureDistractors} from "../data/landIndustryMap";
 import {prefectureById,JAPAN_BBOX} from "../data/prefectures";
 import {projectCapital} from "../data/capitalMapPoints";
 import {geographyQuestions} from "../data/geographyQuestions";
@@ -28,5 +28,8 @@ describe("land and industry map",()=>{
   const q=geographyQuestions.filter(q=>!!q.mapFeatureId);
   expect(q).toHaveLength(33);expect(new Set(q.map(r=>r.mapFeatureId)).size).toBe(33);
   expect(q.every(r=>r.answer.text===mapFeatureById.get(r.mapFeatureId!)?.name)).toBe(true);
+  for(const r of mapFeatures){expect(featureDistractors(r).length).toBeGreaterThanOrEqual(2);expect(featureDistractors(r).every(o=>Math.hypot(o.lat-r.lat,o.lon-r.lon)>=1.4)).toBe(true);}
+  expect(featureDistractors(mapFeatureById.get("river-shinano")!).some(r=>r.id==="river-agano")).toBe(false);
+  expect(featureDistractors(mapFeatureById.get("industrial-keihin")!).some(r=>r.id==="industrial-keiyo")).toBe(false);
  });
 });

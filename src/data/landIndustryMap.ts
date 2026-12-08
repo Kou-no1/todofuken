@@ -81,3 +81,12 @@ export const mapFeatures:readonly MapFeature[]=[
 export const mapFeatureById=new Map(mapFeatures.map(r=>[r.id,r]));
 export function mapFeatureSource(r:MapFeature){return sources[r.source];}
 export const MAP_FEATURE_CHECKED="2026-12-08";
+
+// Distant choices are essential: a national-map marker cannot distinguish very close
+// river mouths or neighbouring coastal industrial clusters.
+export function featureDistractors(target:MapFeature){
+ const pool=mapFeatures.filter(r=>r.kind===target.kind&&r.id!==target.id);
+ const far=pool.filter(r=>Math.hypot(r.lat-target.lat,r.lon-target.lon)>=1.4);
+ if(far.length<2)throw Error("Insufficient separated map choices for "+target.id);
+ return far;
+}
