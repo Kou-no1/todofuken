@@ -406,5 +406,161 @@
       "bytes": 128220,
       "sha256": "fb5358e7718c593b9d80fd6473abfe428b171ef003770e28a3ca4ec87f0cf5d1"
     }
+  },
+  {
+    "id": "landmark-hokkaido-otaru",
+    "status": "candidate",
+    "origin": "generated",
+    "generatedAt": "2026-12-08",
+    "checkedAt": "2026-12-08",
+    "sourceUrl": "https://www.visit-hokkaido.jp/spot/detail_10040.html",
+    "sourceTitle": "北海道観光機構 小樽運河",
+    "description": "港に届く貨物を船で運ぶため1923年に完成した運河。水辺の石造倉庫が港町の歴史を伝える。",
+    "alt": "水辺に並ぶ石造倉庫、運河、ガス灯を描いた風景イラスト",
+    "reviewNote": "公式資料で題材の主要な特徴を確認した生成風景。地形・建築の寸法や細部の正確性、実景との一致は最終監修前。弘前城は工事前の景観を参考とする。",
+    "rightsNote": "GPT Images独自生成。第三者の写真の転載なし。商用印刷・配布の最終確認前。",
+    "originalWidth": 762,
+    "originalHeight": 505,
+    "originalSha256": "7c3201b3c80eab45e6521c532ae7e05c767a5aabd2c037963f2d725906b5866a",
+    "originalPath": "landmark-hokkaido-otaru/original.png",
+    "sourceSheet": "source-sheet.png",
+    "cropBox": [
+      0,
+      0,
+      762,
+      505
+    ],
+    "version": "v0.1",
+    "thumb": {
+      "path": "atlas-art/landmark-hokkaido-otaru-thumb-bd0cb7692a6e.webp",
+      "width": 320,
+      "height": 212,
+      "bytes": 23452,
+      "sha256": "bd0cb7692a6e6a03cd549d82ad4cae2846faf2081dc0428cece4edd39e9ee7e9"
+    },
+    "detail": {
+      "path": "atlas-art/landmark-hokkaido-otaru-detail-a8ab9bd2ccbd.webp",
+      "width": 762,
+      "height": 505,
+      "bytes": 124302,
+      "sha256": "a8ab9bd2ccbdbce585d5880abe0d69eb4734cfd2d42bc7696258187636af67ca"
+    }
+  },
+  {
+    "id": "landmark-hokkaido-furano",
+    "status": "candidate",
+    "origin": "generated",
+    "generatedAt": "2026-12-08",
+    "checkedAt": "2026-12-08",
+    "sourceUrl": "https://www.farm-tomita.co.jp/farm/flower_guide.asp?id=4",
+    "sourceTitle": "ファーム富田 トラディショナルラベンダー畑",
+    "description": "紫色のラベンダーが丘を彩る。富良野盆地の農地や十勝岳連峰を背景に、花の栽培と観光のつながりを学べる。",
+    "alt": "紫のラベンダー畑と遠くの山々を描いた風景イラスト",
+    "reviewNote": "公式資料で題材の主要な特徴を確認した生成風景。地形・建築の寸法や細部の正確性、実景との一致は最終監修前。弘前城は工事前の景観を参考とする。",
+    "rightsNote": "GPT Images独自生成。第三者の写真の転載なし。商用印刷・配布の最終確認前。",
+    "originalWidth": 762,
+    "originalHeight": 505,
+    "originalSha256": "b63fc7378bc44099910b1e60410cff4eb8d8aa349f469b723fa233370cd8127b",
+    "originalPath": "landmark-hokkaido-furano/original.png",
+    "sourceSheet": "source-sheet.png",
+    "cropBox": [
+      774,
+      0,
+      1536,
+      505
+    ],
+    "version": "v0.1",
+    "thumb": {
+      "path": "atlas-art/landmark-hokkaido-furano-thumb-96db54be2027.webp",
+      "width": 320,
+      "height": 212,
+      "bytes": 26522,
+      "sha256": "96db54be20276054b91fdc9aba02eaf6e2480757e6ce319bdb8a9e19457454a7"
+    },
+    "detail": {
+      "path": "atlas-art/landmark-hokkaido-furano-detail-e2c5b12d27b5.webp",
+      "width": 762,
+      "height": 505,
+      "bytes": 141788,
+      "sha256": "e2c5b12d27b5d9c846eb7574acadc04bc088a6fc7c70243bdb125853b2d1fd7b"
+    }
+  },
+  {
+    "id": "landmark-aomori-hirosaki",
+    "status": "candidate",
+    "origin": "generated",
+    "generatedAt": "2026-12-08",
+    "checkedAt": "2026-12-08",
+    "sourceUrl": "https://aomori-tourism.com/spot/detail_205.html",
+    "sourceTitle": "青森県公式観光情報サイト 弘前公園／弘前城",
+    "description": "三層の現存天守や門・濠が残る城跡。桜の名所としても知られる。工事前の代表的な景観を描いたイラストです。",
+    "alt": "桜と赤い橋、三層天守を描いた工事前の景観を参考とするイラスト",
+    "reviewNote": "公式資料で題材の主要な特徴を確認した生成風景。地形・建築の寸法や細部の正確性、実景との一致は最終監修前。弘前城は工事前の景観を参考とする。",
+    "rightsNote": "GPT Images独自生成。第三者の写真の転載なし。商用印刷・配布の最終確認前。",
+    "originalWidth": 762,
+    "originalHeight": 505,
+    "originalSha256": "25bd5908961e55f1a987d29051311175e6a481e50853328dbf8144729bab10b4",
+    "originalPath": "landmark-aomori-hirosaki/original.png",
+    "sourceSheet": "source-sheet.png",
+    "cropBox": [
+      0,
+      519,
+      762,
+      1024
+    ],
+    "version": "v0.1",
+    "thumb": {
+      "path": "atlas-art/landmark-aomori-hirosaki-thumb-6beac172227c.webp",
+      "width": 320,
+      "height": 212,
+      "bytes": 24806,
+      "sha256": "6beac172227cae0fd2f7c69845c01ff9b0cc07ace760c5498fa5817888ef0de9"
+    },
+    "detail": {
+      "path": "atlas-art/landmark-aomori-hirosaki-detail-6ba5c45170e8.webp",
+      "width": 762,
+      "height": 505,
+      "bytes": 126596,
+      "sha256": "6ba5c45170e8bce2c5a3acf34e316955ed9eaf42c674ffde0228e0b75afdb97e"
+    }
+  },
+  {
+    "id": "landmark-aomori-oirase",
+    "status": "candidate",
+    "origin": "generated",
+    "generatedAt": "2026-12-08",
+    "checkedAt": "2026-12-08",
+    "sourceUrl": "https://aomori-tourism.com/spot/detail_339.html",
+    "sourceTitle": "青森県公式観光情報サイト 奥入瀬渓流",
+    "description": "森の中を約14kmにわたって流れる渓流。岩、苔、滝などから川の働きと森林の環境を学べる。",
+    "alt": "緑豊かな森の中の清流、苔むした岩、小さな滝を描いた風景イラスト",
+    "reviewNote": "公式資料で題材の主要な特徴を確認した生成風景。地形・建築の寸法や細部の正確性、実景との一致は最終監修前。弘前城は工事前の景観を参考とする。",
+    "rightsNote": "GPT Images独自生成。第三者の写真の転載なし。商用印刷・配布の最終確認前。",
+    "originalWidth": 762,
+    "originalHeight": 505,
+    "originalSha256": "e74b174f1bca1954690a99d0e8235d95bdf50804b6ba4c05a8038cf0015ec710",
+    "originalPath": "landmark-aomori-oirase/original.png",
+    "sourceSheet": "source-sheet.png",
+    "cropBox": [
+      774,
+      519,
+      1536,
+      1024
+    ],
+    "version": "v0.1",
+    "thumb": {
+      "path": "atlas-art/landmark-aomori-oirase-thumb-7c553662b178.webp",
+      "width": 320,
+      "height": 212,
+      "bytes": 27720,
+      "sha256": "7c553662b178bbf427ab3033e575216a05b05565168420663052ed5bdc061362"
+    },
+    "detail": {
+      "path": "atlas-art/landmark-aomori-oirase-detail-f0480d5d5b94.webp",
+      "width": 762,
+      "height": 505,
+      "bytes": 143664,
+      "sha256": "f0480d5d5b94e5586cab96e0366d99bad57e23d4246b2d6e8f39da654403838a"
+    }
   }
 ]

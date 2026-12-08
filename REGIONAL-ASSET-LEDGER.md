@@ -185,3 +185,5 @@ GPT Imagesでオリジナル画像を1点生成。農林水産省「うちの郷
 
 ## 名所図鑑 Batch 02（2026-12-08）
 原画シート1536×1024pxから4題材を切り出し、原画・320pxサムネイル・実寸詳細WebP・ハッシュ・出典を別素材パックに保管。実寸約762×505pxで大型印刷用原画とはしない。landmark-hokkaido-otaru / landmark-hokkaido-furano / landmark-aomori-hirosaki / landmark-aomori-oirase。最終監修前。岩手・宮城の生成出力は題材不一致で除外。残り10件の新規名所画像は未制作。
+
+Batch 02の4題材・8WebPを候補版へ登録。ハッシュ・実寸・出典はjourneyMedia.jsonで管理。原画は別ZIP。累計14題材（名所8、食4、特産品2）。
