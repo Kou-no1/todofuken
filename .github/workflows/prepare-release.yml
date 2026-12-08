@@ -22,9 +22,12 @@ jobs:
           cache: npm
       - name: Update audited development dependencies and lockfile
         run: |
+          npm install --prefix "$RUNNER_TEMP/atlas-npm" --no-save --package-lock=false --ignore-scripts npm@11
+          npmcli="$RUNNER_TEMP/atlas-npm/node_modules/npm/bin/npm-cli.js"
+          node "$npmcli" --version
           lockdir=$(mktemp -d "$RUNNER_TEMP/atlas-lock.XXXXXX")
           cp package.json "$lockdir/package.json"
-          (cd "$lockdir" && npm pkg set devDependencies.vite=8.4.2 devDependencies.vitest=4.1.12 && npm install --package-lock-only --ignore-scripts && npm audit --audit-level=high)
+          (cd "$lockdir" && node "$npmcli" pkg set devDependencies.vite=8.4.2 devDependencies.vitest=4.1.12 && node "$npmcli" install --package-lock-only --ignore-scripts && node "$npmcli" audit --audit-level=high)
           cp "$lockdir/package.json" package.json
           cp "$lockdir/package-lock.json" package-lock.json
           git diff --stat -- package.json package-lock.json
