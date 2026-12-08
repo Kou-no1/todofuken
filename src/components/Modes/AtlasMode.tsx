@@ -13,6 +13,8 @@ import { GeographyTest } from "./GeographyTest";
 import { ProductionStudy } from "./ProductionStudy";
 import { FeatureMapStudy } from "./FeatureMapStudy";
 import { SongPractice } from "./SongPractice";
+import { LearningPackGuide } from "./LearningPackGuide";
+import "../../styles/learning-pack-guide.css";
 import { LearningDashboard, LearningBackupPanel } from "./LearningDashboard";
 
 export type AtlasView = "atlas" | "themes" | "quiz" | "guide" | "compare" | "food" | "gallery" | "capital-map" | "geography-test" | "production" | "feature-map" | "song" | "learning";
@@ -221,6 +223,7 @@ export function AtlasMode({ onHome, initialView = "atlas" }: { onHome: () => voi
         <p>下のバックアップには新しい図鑑の記録だけが含まれます。既存のパズル・なぞり書き・タイム記録・県庁所在地の地図トレーニング記録・総合地理テスト記録・地形工業地域マップの記録は対象外です。復元は加算方式で既存図鑑記録を消しません。</p>
         <div className="atlas-options"><button type="button" onClick={downloadBackup}>図鑑記録を保存（JSON）</button><button type="button" onClick={() => fileRef.current?.click()}>図鑑記録を読み込む</button><input id="atlas-backup-file" ref={fileRef} type="file" accept=".json,application/json" hidden onChange={e => void importBackup(e.target.files?.[0])}/></div>
         <LearningBackupPanel onRestored={()=>{const next=mergeAtlasProgress(progressRef.current,loadAtlasProgress());progressRef.current=next;setProgress(next);}}/>
+        <LearningPackGuide onNavigate={switchView}/>
         <h3>紙とデジタルの連動・無料見本</h3><p>下の1枚を印刷して、テーマ地図と合わせて学べます。紙だけで取り組めるよう、先生・保護者が読み上げるヒントも記載しています。</p>
         <div className="atlas-print-sample"><p className="atlas-kicker">まなびたね 学習パックシリーズ / 無料見本 v0.1</p><h2>日本の特色 発見シート</h2><p>地図帳や「日本地図ずかん」のテーマ地図を使おう。</p><p>1. 富士山がまたがる2つの県は？</p><div className="atlas-write-line"/><p>2. 琵琶湖がある県は？</p><div className="atlas-write-line"/><p>3. 津軽地方のりんごづくりを紹介した県は？</p><div className="atlas-write-line"/><p>4. 県境や地形とくらしの関係について、気づいたことを書こう。</p><div className="atlas-write-line atlas-write-tall"/><details><summary>保護者・先生用の答えとヒント</summary><p>1. 山梨県・静岡県　2. 滋賀県　3. 青森県。4は理由や気づきを自由に記述。ヒント：地図帳で山と湖、県境の位置を確認し、身近な産地表示も見てみましょう。</p></details></div>
         <button type="button" className="atlas-primary" onClick={() => window.print()}>無料見本を印刷</button>

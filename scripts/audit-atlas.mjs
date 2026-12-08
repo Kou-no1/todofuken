@@ -136,6 +136,11 @@ try {
     assert.equal(await page.locator(".mode-card").count(),6);
     await page.locator(".atlas-adult-entry").click();
     assert.equal(await page.locator(".atlas-guide").count(),1);
+    assert.equal(await page.locator(".learning-pack-steps button").count(),6);
+    await page.locator('[data-pack-view="feature-map"]').click();
+    await page.locator(".feature-map-study").waitFor();
+    await page.locator(".atlas-footer button").click();
+    assert.equal(await page.locator(".atlas-guide").count(),1);
     await page.locator(".art-review summary").click();
     const fixture=Buffer.from(await page.evaluate(()=>{const c=document.createElement("canvas");c.width=24;c.height=24;const ctx=c.getContext("2d");ctx.fillStyle="#e8d6aa";ctx.fillRect(0,0,24,24);return c.toDataURL("image/png").split(",")[1];}),"base64");
     await page.locator("#art-review-file").setInputFiles({name:"qa-preview.png",mimeType:"image/png",buffer:fixture});

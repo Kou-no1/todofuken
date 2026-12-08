@@ -1,0 +1,6 @@
+.learning-pack-guide{margin:18px 0;border:1px solid #c6d9df;background:#f4f8fa;border-radius:14px;padding:14px;min-width:0;max-width:100%}
+.learning-pack-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.learning-pack-steps button{display:grid;gap:4px;min-height:74px;text-align:left;border:1px solid #aec7d3;border-radius:10px;background:#fff;color:#18334b;padding:10px;min-width:0;overflow-wrap:anywhere}
+.learning-pack-steps small{font-size:.8rem;color:#4e6575;line-height:1.5}
+@media(max-width:550px){.learning-pack-steps{grid-template-columns:1fr}}
+@media print{.learning-pack-guide{display:none!important}}
