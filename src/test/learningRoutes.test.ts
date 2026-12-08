@@ -7,7 +7,7 @@ describe("grade and unit routes",()=>{
   expect(gradeBands).toHaveLength(5);
   expect(routeUnitById.size).toBe(routeUnits.length);
   for(const g of gradeBands){const u=unitsForGrade(g.id);expect(u.length).toBeGreaterThanOrEqual(3);expect(u.every(r=>r.goal&&r.curriculumRef&&ROUTE_CURRICULUM[r.source].url.startsWith("https://"))).toBe(true);}
-  for(const u of routeUnits)if(u.target.kind==="atlas"&&u.target.options?.geoCategory&&u.target.options.geoCategory!=="all")expect(geoCategories.some(c=>c.id===u.target.options?.geoCategory)).toBe(true);
+  for(const u of routeUnits){const category=u.target.kind==="atlas"?u.target.options?.geoCategory:undefined;if(category&&category!=="all")expect(geoCategories.some(c=>c.id===category)).toBe(true);}
   expect(routeUnitById.get("g4-puzzle")?.alignment).toBe("verified");
   expect(routeUnitById.get("g4-capital")?.alignment).toBe("recommended");
   expect(routeUnitById.get("g5-industry")?.target).toEqual({kind:"atlas",view:"production",options:{industryTab:"industry"}});
