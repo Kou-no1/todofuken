@@ -19,7 +19,7 @@ try{
    assert.equal(await page.locator(".mode-card").count(),6);
    assert.ok(await page.locator("script[type=module]").evaluateAll((scripts,name)=>scripts.some(s=>s.src.endsWith(name)),bundle),"Wrong deployed JS bundle");
    await page.locator('[data-view="landmarks"]').click();
-   assert.match(await page.locator(".landmark-result-count").textContent(),/93件/);
+   assert.match(await page.locator(".landmark-result-count").textContent(),/141件/);
    await page.locator(".landmark-regions").getByRole("button",{name:"中部地方",exact:true}).click();
    assert.match(await page.locator(".landmark-result-count").textContent(),/27件/);
    await page.locator(".landmark-regions").getByRole("button",{name:"関東地方",exact:true}).click();
@@ -30,7 +30,7 @@ try{
    assert.match(await page.locator(".landmark-detail").textContent(),/木骨煉瓦造/);
    await page.getByRole("button",{name:"← ホーム",exact:true}).click();
    await page.locator('[data-view="geography-test"]').click();
-   assert.match(await page.locator(".geo-test-start").textContent(),/候補 513 問/);
+   assert.match(await page.locator(".geo-test-start").textContent(),/候補 561 問/);
    await page.evaluate(async()=>{await navigator.serviceWorker.ready;});
    await page.waitForFunction(()=>!!navigator.serviceWorker.controller,{timeout:15000});
    await context.setOffline(true);
@@ -41,7 +41,7 @@ try{
    await offline.waitForSelector(".puzzle-piece:not([disabled])");
    assert.equal(await offline.locator(".puzzle-piece").count(),5);
    assert.deepEqual(errors,[]);
-   results.push({url,resolved:page.url(),bundle,landmarks:93,questions:513,offlineDailyPieces:5,status:"pass"});
+   results.push({url,resolved:page.url(),bundle,landmarks:141,questions:561,offlineDailyPieces:5,status:"pass"});
   }catch(e){results.push({url,status:"fail",error:String(e),errors});}
   finally{await context.close();}
  }

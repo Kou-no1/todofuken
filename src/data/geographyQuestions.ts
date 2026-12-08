@@ -94,7 +94,7 @@ const featureQuestions:GeoQuestion[]=mapFeatures.map(r=>({
 }));
 const landmarkQuestions:GeoQuestion[]=extraLandmarks.map(r=>{
  const p=prefectureById.get(r.prefectureId)!;
- return {id:"geo-"+r.id,category:"place",prefectureIds:[r.prefectureId],prompt:r.name+"がある都道府県は？",reading:r.reading,answer:names(p),distractors:distinct(nearbyPrefectures(r.prefectureId).map(names),p.name).slice(0,6),explanation:p.name+"・"+r.area+"。"+r.summary+" "+r.observe,source:r.sourceTitle};
+ return {id:"geo-"+r.id,category:"place",prefectureIds:[r.prefectureId],prompt:r.id==="landmark-tokushima-naruto"?"鳴門の渦潮を観察できる鳴門市がある都道府県は？":r.name+"がある都道府県は？",reading:r.reading,answer:names(p),distractors:distinct(nearbyPrefectures(r.prefectureId).map(names),p.name).slice(0,6),explanation:p.name+"・"+r.area+"。"+r.summary+" "+r.observe,source:r.sourceTitle};
 });
 export const geographyQuestions:readonly GeoQuestion[]=[...baseQuestions,...agriQuestions,...cultureQuestions,...themeQuestions,...specialtyQuestions,...industryProductQuestions,...industryDataQuestions,...featureQuestions,...landmarkQuestions];
 export const geographyQuestionById=new Map(geographyQuestions.map(q=>[q.id,q]));

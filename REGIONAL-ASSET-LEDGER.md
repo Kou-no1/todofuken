@@ -187,3 +187,57 @@ GPT Imagesでオリジナル画像を1点生成。農林水産省「うちの郷
 原画シート1536×1024pxから4題材を切り出し、原画・320pxサムネイル・実寸詳細WebP・ハッシュ・出典を別素材パックに保管。実寸約762×505pxで大型印刷用原画とはしない。landmark-hokkaido-otaru / landmark-hokkaido-furano / landmark-aomori-hirosaki / landmark-aomori-oirase。最終監修前。岩手・宮城の生成出力は題材不一致で除外。残り10件の新規名所画像は未制作。
 
 Batch 02の4題材・8WebPを候補版へ登録。ハッシュ・実寸・出典はjourneyMedia.jsonで管理。原画は別ZIP。累計14題材（名所8、食4、特産品2）。
+
+
+## Phase 4F：西日本名所の追加素材（未制作）
+既存の8点の名所画像と食・産品の6点を保持。今回のGPT Images出力は指定題材と一致しなかったため採用しない。下記の48点はすべて未制作・資料に基づく形態監修待ち。絵のない題材は解説のみ表示する。個別原画の実ピクセル・生成日・SHA・監修・権利を登録時に記録し、原画を公開リポジトリに入れない。
+| assetId | 県ID | 題材 | 状態 |
+|---|---|---|---|
+| landmark-mie-magose | mie | 熊野古道・馬越峠 | 未制作 |
+| landmark-mie-toba | mie | 鳥羽水族館 | 未制作 |
+| landmark-shiga-hikone | shiga | 彦根城 | 未制作 |
+| landmark-shiga-omihachiman | shiga | 近江八幡の水郷 | 未制作 |
+| landmark-kyoto-kinkaku | kyoto | 金閣寺（鹿苑寺） | 未制作 |
+| landmark-kyoto-fushimi | kyoto | 伏見稲荷大社 | 未制作 |
+| landmark-osaka-castle | osaka | 大阪城 | 未制作 |
+| landmark-osaka-dotonbori | osaka | 道頓堀 | 未制作 |
+| landmark-hyogo-kobeport | hyogo | 神戸港 | 未制作 |
+| landmark-hyogo-arima | hyogo | 有馬温泉 | 未制作 |
+| landmark-nara-todaiji | nara | 東大寺 | 未制作 |
+| landmark-nara-horyuji | nara | 法隆寺 | 未制作 |
+| landmark-wakayama-koyasan | wakayama | 高野山 | 未制作 |
+| landmark-wakayama-shirarahama | wakayama | 白良浜 | 未制作 |
+| landmark-tottori-daisen | tottori | 大山（鳥取） | 未制作 |
+| landmark-tottori-mitoku | tottori | 三徳山 | 未制作 |
+| landmark-shimane-matsue | shimane | 松江城 | 未制作 |
+| landmark-shimane-iwami | shimane | 石見銀山 | 未制作 |
+| landmark-okayama-kurashiki | okayama | 倉敷美観地区 | 未制作 |
+| landmark-okayama-bitchu | okayama | 備中松山城 | 未制作 |
+| landmark-hiroshima-itsukushima | hiroshima | 厳島神社 | 未制作 |
+| landmark-hiroshima-onomichi | hiroshima | 尾道の町並み | 未制作 |
+| landmark-yamaguchi-kintaikyo | yamaguchi | 錦帯橋 | 未制作 |
+| landmark-yamaguchi-hagi | yamaguchi | 萩の城下町 | 未制作 |
+| landmark-tokushima-naruto | tokushima | 鳴門の渦潮（徳島側） | 未制作 |
+| landmark-tokushima-kazura | tokushima | 祖谷のかずら橋 | 未制作 |
+| landmark-kagawa-kotohira | kagawa | 金刀比羅宮 | 未制作 |
+| landmark-kagawa-naoshima | kagawa | 直島 | 未制作 |
+| landmark-ehime-matsuyama | ehime | 松山城（愛媛） | 未制作 |
+| landmark-ehime-uchiko | ehime | 内子の八日市・護国の町並み | 未制作 |
+| landmark-kochi-shimanto | kochi | 四万十川 | 未制作 |
+| landmark-kochi-katsurahama | kochi | 桂浜 | 未制作 |
+| landmark-fukuoka-dazaifu | fukuoka | 太宰府 | 未制作 |
+| landmark-fukuoka-yanagawa | fukuoka | 柳川の掘割 | 未制作 |
+| landmark-saga-yoshinogari | saga | 吉野ヶ里歴史公園 | 未制作 |
+| landmark-saga-karatsu | saga | 唐津くんち | 未制作 |
+| landmark-nagasaki-dejima | nagasaki | 出島 | 未制作 |
+| landmark-nagasaki-glover | nagasaki | グラバー園 | 未制作 |
+| landmark-kumamoto-aso | kumamoto | 阿蘇のカルデラ | 未制作 |
+| landmark-kumamoto-amakusa | kumamoto | 天草の島々 | 未制作 |
+| landmark-oita-usuki | oita | 臼杵石仏 | 未制作 |
+| landmark-oita-yufuin | oita | 由布院温泉 | 未制作 |
+| landmark-miyazaki-aoshima | miyazaki | 青島 | 未制作 |
+| landmark-miyazaki-udo | miyazaki | 鵜戸神宮 | 未制作 |
+| landmark-kagoshima-sakurajima | kagoshima | 桜島 | 未制作 |
+| landmark-kagoshima-tanegashima | kagoshima | 種子島宇宙センター | 未制作 |
+| landmark-okinawa-churaumi | okinawa | 美ら海水族館 | 未制作 |
+| landmark-okinawa-yanbaru | okinawa | やんばる | 未制作 |

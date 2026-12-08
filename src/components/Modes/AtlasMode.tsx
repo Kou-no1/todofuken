@@ -33,7 +33,7 @@ const views = [
   { id: "feature-map", name: "地形・工業地域マップ", desc: "山・川・平野・工業地域" },
   { id: "song", name: "歌でおぼえる", desc: "音源と47県の地図" },
   { id: "learning", name: "学習のきろく", desc: "分野・地方ごとにふりかえる" },
-  { id: "landmarks", name: "名所・文化をめぐる", desc: "61題材の図鑑と探究" }
+  { id: "landmarks", name: "名所・文化をめぐる", desc: "47県・141題材の図鑑と探究" }
 ] as const;
 
 function Ruby({ text, reading }: { text: string; reading: string }) {
