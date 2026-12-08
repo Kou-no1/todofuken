@@ -3,9 +3,9 @@ import {geoCategories,geographyQuestions,geographyQuestionById} from "../data/ge
 import {regions} from "../data/regions";
 import {emptyGeoProgress,makeGeoTest,scopeGeoQuestions,recordGeoAnswer,parseGeoProgress,saveGeoProgress,geoCategoryStats,summarizeGeoRun,GEO_TEST_KEY} from "../utils/geographyTest";
 describe("geography question bank",()=>{
- it("builds 434 distinct questions with unique options",()=>{
-  expect(geographyQuestions).toHaveLength(434);
-  expect(geographyQuestionById.size).toBe(434);
+ it("builds 467 distinct questions with unique options",()=>{
+  expect(geographyQuestions).toHaveLength(467);
+  expect(geographyQuestionById.size).toBe(467);
   for(const q of geographyQuestions){
    expect(q.prefectureIds.length).toBeGreaterThan(0);
    expect(q.distractors.length).toBeGreaterThanOrEqual(2);
@@ -39,7 +39,7 @@ describe("geography question bank",()=>{
    expect(makeGeoTest(scope,50,()=>.3)).toHaveLength(scope.length);
   }
   expect(makeGeoTest([],50)).toHaveLength(0);
-  expect(makeGeoTest(scopeGeoQuestions("theme","all",emptyGeoProgress()),50)).toHaveLength(5);
+  expect(makeGeoTest(scopeGeoQuestions("theme","all",emptyGeoProgress()),50)).toHaveLength(38);
  });
 });
 describe("geography progress and review",()=>{

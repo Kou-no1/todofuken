@@ -2,6 +2,7 @@ import {prefectures,prefectureById} from "./prefectures";
 import {journeyRecords} from "./journeyCatalog";
 import {regionalStudy,formatAgriculture,AGRICULTURE_SOURCE} from "./regionalStudy";
 import {atlasTopics} from "./atlasTopics";
+import {mapFeatures,mapFeatureKinds,mapFeatureSource} from "./landIndustryMap";
 import {productionStudy,industryExamples,specialtySource,INDUSTRY_SOURCE,formatIndustry} from "./productionStudy";
 
 export const geoCategories=[
@@ -19,7 +20,7 @@ export type GeoCategory=typeof geoCategories[number]["id"];
 export type GeoOption={text:string;reading?:string};
 export type GeoQuestion={
  id:string;category:GeoCategory;prefectureIds:readonly string[];prompt:string;reading?:string;
- answer:GeoOption;distractors:readonly GeoOption[];explanation:string;shapeId?:string;source?:string;
+ answer:GeoOption;distractors:readonly GeoOption[];explanation:string;shapeId?:string;mapFeatureId?:string;source?:string;
 };
 const names=(p:typeof prefectures[number]):GeoOption=>({text:p.name,reading:p.kana});
 const capitals=(p:typeof prefectures[number]):GeoOption=>({text:p.capital,reading:p.capitalKana});
@@ -84,5 +85,11 @@ const industryDataQuestions:GeoQuestion[]=productionStudy.map(r=>{
  const prompt="2023年の製造品出荷額等を比べよう。"+group.map(o=>prefectureById.get(o.id)!.name+"："+formatIndustry(o.shipments,"shipments")).join("、")+"。この3県で最も大きいのは？";
  return {id:"industry-data-"+r.id,category:"industry",prefectureIds:group.map(o=>o.id),prompt,answer:names(prefectureById.get(highest.id)!),distractors:group.filter(o=>o.id!==highest.id).map(o=>names(prefectureById.get(o.id)!)),explanation:"この3県の中では"+prefectureById.get(highest.id)!.name+"が"+formatIndustry(highest.shipments,"shipments")+"で最大です。製造品出荷額等は利益ではありません。",source:INDUSTRY_SOURCE.title};
 });
-export const geographyQuestions:readonly GeoQuestion[]=[...baseQuestions,...agriQuestions,...cultureQuestions,...themeQuestions,...specialtyQuestions,...industryProductQuestions,...industryDataQuestions];
+const featureQuestions:GeoQuestion[]=mapFeatures.map(r=>({
+ id:"map-feature-"+r.id,category:"theme",prefectureIds:[r.anchorPrefectureId],
+ prompt:"地図の印が示す"+mapFeatureKinds.find(k=>k.id===r.kind)!.label+"の名前は？",mapFeatureId:r.id,
+ answer:{text:r.name,reading:r.reading},distractors:mapFeatures.filter(o=>o.kind===r.kind&&o.id!==r.id).map(o=>({text:o.name,reading:o.reading})),
+ explanation:r.name+"。"+r.location+"を示しています。"+r.summary+" 印は題材の正確な範囲ではありません。",source:mapFeatureSource(r).title
+}));
+export const geographyQuestions:readonly GeoQuestion[]=[...baseQuestions,...agriQuestions,...cultureQuestions,...themeQuestions,...specialtyQuestions,...industryProductQuestions,...industryDataQuestions,...featureQuestions];
 export const geographyQuestionById=new Map(geographyQuestions.map(q=>[q.id,q]));
