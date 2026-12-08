@@ -40,3 +40,5 @@
 .atlas-monochrome .capital-location-shape.is-answer {fill:#aaa;stroke:#222;stroke-width:3;}
 @media(max-width:740px){.capital-study-layout{grid-template-columns:1fr;}.capital-map-modes{grid-template-columns:1fr;gap:7px;}.capital-map-modes button{min-height:58px;}.capital-location-map{height:clamp(230px,42vh,400px);}}
 @media(max-width:350px){.capital-map-choices button{padding:6px 4px;}.capital-map-choices strong{font-size:1.1rem;}.capital-study-list{grid-template-columns:repeat(2,minmax(0,1fr));}}
+
+.capital-map-marker:hover .capital-marker-halo {stroke:#284f66;stroke-width:2;}

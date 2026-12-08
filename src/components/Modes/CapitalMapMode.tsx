@@ -8,24 +8,25 @@ import "../../styles/capital-map.css";
 const LETTERS=["A","B","C"];
 type Mode="study"|CapitalMapKind;
 function Ruby({name,kana}:{name:string;kana:string}){return <ruby>{name}<rt>{kana}</rt></ruby>;}
-function CapitalMap({ids,kind,answer,targetId,study=false}:{ids:readonly string[];kind:CapitalMapKind;answer:number|null;targetId:string;study?:boolean}){
+function CapitalMap({ids,kind,answer,targetId,study=false,onChoose}:{ids:readonly string[];kind:CapitalMapKind;answer:number|null;targetId:string;study?:boolean;onChoose?:(i:number)=>void}){
  const box=capitalQuestionBox(ids);
  const r=Math.max(box.width,box.height)*.027;
  const target=capitalMapById.get(targetId)!;
  const showAnswer=study||answer!==null;
  const selection=new Set(ids);
+ const canChoose=!study&&answer===null&&!!onChoose;
  return <div className="capital-map-wrap">
   <svg className="capital-location-map" viewBox={`${box.x} ${box.y} ${box.width} ${box.height}`} role="img" aria-label={showAnswer?target.prefecture.capital+"の位置":"3つの位置候補を示す地図"}>
-   {prefectures.map(p=><path key={p.id} d={p.path} className={`capital-location-shape${kind==="label"&&selection.has(p.id)?" is-candidate":""}${showAnswer&&targetId===p.id?" is-answer":""}`} vectorEffect="non-scaling-stroke"/>)}
+   {prefectures.map(p=><path key={p.id} d={p.path} className={`capital-location-shape${kind==="label"&&selection.has(p.id)?" is-candidate":""}${showAnswer&&targetId===p.id?" is-answer":""}`} vectorEffect="non-scaling-stroke" onClick={canChoose&&kind==="label"&&selection.has(p.id)?()=>onChoose?.(ids.indexOf(p.id)):undefined} style={{cursor:canChoose&&kind==="label"&&selection.has(p.id)?"pointer":undefined}}/>)}
    {ids.map((id,i)=>{const p=capitalMapById.get(id)!;const isCorrect=showAnswer&&id===targetId;const wrong=answer===i&&!isCorrect;
-    return <g key={id} className={`capital-map-marker${isCorrect?" correct":""}${wrong?" wrong":""}`} data-capital-id={id}>
+    return <g key={id} className={`capital-map-marker${isCorrect?" correct":""}${wrong?" wrong":""}`} data-capital-id={id} onClick={canChoose?()=>onChoose?.(i):undefined} style={{cursor:canChoose?"pointer":undefined}}>
       <circle cx={p.point.x} cy={p.point.y} r={r*1.5} className="capital-marker-halo" vectorEffect="non-scaling-stroke"/>
       <circle cx={p.point.x} cy={p.point.y} r={r} className="capital-marker-core" vectorEffect="non-scaling-stroke"/>
       <text x={p.point.x} y={p.point.y} dominantBaseline="central" textAnchor="middle" fontSize={r*1.15}>{study?"●":LETTERS[i]}</text>
     </g>;
    })}
   </svg>
-  <p className="atlas-caption">点は庁舎付近の位置。学習用に簡略化した地図なので、海岸線・県境付近に表示のずれが出ることがあります。</p>
+  <p className="atlas-caption">点は庁舎付近の位置。学習用に簡略化した地図なので、海岸線・県境付近に表示のずれが出ることがあります。{canChoose&&" 地図の点を押すか、下のA・B・Cボタンで答えよう。"}</p>
  </div>;
 }
 export function CapitalMapMode({initialRegion="all"}:{initialRegion?:string}){
@@ -88,7 +89,7 @@ export function CapitalMapMode({initialRegion="all"}:{initialRegion?:string}){
   </div>:finished?<div className="capital-map-result" aria-live="polite"><h3>地図トレーニング 完了！</h3><p className="atlas-score">{score} / {questions.length} 問正解</p><button type="button" className="atlas-primary" onClick={reset}>もう一度選ぶ</button></div>:question&&target?<div className="capital-map-question" data-target={target.id} data-answer={question.answerIndex}>
    <div className="capital-map-question-top"><span>QUESTION {index+1} / {questions.length}</span><button type="button" onClick={reset}>もどる</button></div>
    <h3><Ruby name={target.prefecture.capital} kana={target.prefecture.capitalKana}/>は{mode==="label"?"どの県の場所？":"どの点の場所？"}</h3>
-   <CapitalMap ids={question.choiceIds} targetId={target.id} kind={mode} answer={answer}/>
+   <CapitalMap ids={question.choiceIds} targetId={target.id} kind={mode} answer={answer} onChoose={choose}/>
    <div className="capital-map-choices">{question.choiceIds.map((id,i)=><button type="button" key={id} disabled={answer!==null} className={answer!==null&&id===target.id?"correct":answer===i?"wrong":""} onClick={()=>choose(i)}><strong>{LETTERS[i]}</strong>{answer!==null?<span>{capitalMapById.get(id)?.prefecture.name}{id===target.id?" ✓":answer===i?" ×":""}</span>:<span>{mode==="label"?"この県":"この点"}</span>}</button>)}</div>
    {answer!==null&&<div className="atlas-feedback" role="status"><strong>{answer===question.answerIndex?"正解！":"ここで覚えよう"}</strong><p>{target.prefecture.name} — {target.prefecture.capital}</p></div>}
    {answer!==null&&<button type="button" className="atlas-primary" onClick={next}>{index===questions.length-1?"結果を見る":"次の問題"} →</button>}

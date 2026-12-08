@@ -106,7 +106,8 @@ try {
       const q=page.locator(".capital-map-question");
       const answer=Number(await q.getAttribute("data-answer"));
       const target=await q.getAttribute("data-target");
-      await page.locator(".capital-map-choices button").nth(answer).click();
+      if(kind==="pin")await page.locator(".capital-map-marker").nth(answer).locator(".capital-marker-core").click();
+      else await page.locator(".capital-map-choices button").nth(answer).click();
       assert.match(await page.locator(".atlas-feedback").textContent(),/正解/);
       assert.equal(await page.locator(".capital-map-marker.correct").count(),1);
       assert.ok(await page.evaluate(({kind,target})=>JSON.parse(localStorage.getItem("pref-puzzle:capital-map:v1"))[kind].includes(target),{kind,target}));
