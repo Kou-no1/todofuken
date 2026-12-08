@@ -10,7 +10,7 @@ permissions:
 jobs:
   prepare:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:
@@ -20,6 +20,11 @@ jobs:
         with:
           node-version: '22'
           cache: npm
+      - name: Update audited development dependencies and lockfile
+        run: |
+          npm install --package-lock-only --ignore-scripts --save-dev --save-exact vite@8.4.2 vitest@4.1.12
+          npm audit fix --package-lock-only --ignore-scripts --audit-level=high
+          git diff --stat -- package.json package-lock.json
       - run: npm ci
       - name: Production dependency and asset gates
         run: |
@@ -27,7 +32,32 @@ jobs:
           npm audit --audit-level=high
           npm run verify:art -- --require-approved
       - run: npm test
+      - run: npm run build
       - run: npm run build:pages
+      - name: Install isolated browser test tools
+        run: |
+          npm install --prefix "$RUNNER_TEMP/atlas-browser" --no-save --package-lock=false playwright
+          "$RUNNER_TEMP/atlas-browser/node_modules/.bin/playwright" install --with-deps chromium
+          echo "BROWSER_NODE_MODULES=$RUNNER_TEMP/atlas-browser/node_modules" >> "$GITHUB_ENV"
+      - name: Browser regression checks
+        run: |
+          npm run dev -- --port 5174 > /tmp/todofuken-vite.log 2>&1 &
+          for i in {1..30}; do if curl -fsS http://127.0.0.1:5174/ >/dev/null; then break; fi; sleep 1; done
+          curl -fsS http://127.0.0.1:5174/ >/dev/null
+          node scripts/audit-home.mjs
+          node scripts/audit-illustrated-atlas.mjs
+          node scripts/audit-landmarks.mjs
+          node scripts/audit-learning-backup.mjs
+          node scripts/audit-atlas.mjs
+          node scripts/audit-geography-test.mjs
+          node scripts/audit-production.mjs
+          node scripts/audit-feature-map.mjs
+          node scripts/audit-song.mjs
+          node scripts/audit-ui.mjs
+          node scripts/audit-learning.mjs
+          node scripts/audit-handwriting.mjs
+          node scripts/audit-browser.mjs
+          node scripts/audit-pwa.mjs
       - name: Check publication artifacts and stage only generated build
         shell: bash
         run: |
@@ -38,10 +68,16 @@ jobs:
           test -f docs/manifest.webmanifest
           test "$(find docs/atlas-art -name '*.webp' | wc -l)" -eq 28
           test "$(find docs -type f \( -name '*.pdf' -o -name '*.zip' -o -name 'original.png' \) | wc -l)" -eq 0
-          git add -A docs sw.js
+          git add -A docs sw.js package.json package-lock.json
           git diff --cached --stat
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m "build: stage verified flagship Pages assets"
+          git commit -m "build: stage tested Pages assets and patched development dependencies"
           git push origin HEAD:refs/heads/rebuild/flagship-atlas-20261207
           echo "STAGED_RELEASE_SHA=$(git rev-parse HEAD)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: release-qa
+          path: artifacts/qa/
+          if-no-files-found: ignore
