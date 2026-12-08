@@ -241,3 +241,27 @@ Batch 02の4題材・8WebPを候補版へ登録。ハッシュ・実寸・出典
 | landmark-kagoshima-tanegashima | kagoshima | 種子島宇宙センター | 未制作 |
 | landmark-okinawa-churaumi | okinawa | 美ら海水族館 | 未制作 |
 | landmark-okinawa-yanbaru | okinawa | やんばる | 未制作 |
+
+## Phase 4H 関東の食・産品追加21題材
+- specialty-extra-ibaraki-renkon：れんこん — 画像未制作
+- specialty-extra-ibaraki-melon：メロン（茨城） — 画像未制作
+- specialty-extra-tochigi-strawberry：いちご（栃木） — 画像未制作
+- specialty-extra-tochigi-kanpyo：かんぴょう — 画像未制作
+- specialty-extra-gunma-konjac：こんにゃく — 画像未制作
+- specialty-extra-gunma-cabbage：嬬恋のキャベツ — 画像未制作
+- specialty-extra-saitama-kawagoeimo：川越いも — 画像未制作
+- specialty-extra-saitama-sayamacha：狭山茶 — 画像未制作
+- specialty-extra-chiba-pear：千葉の梨 — 画像未制作
+- specialty-extra-chiba-edamame：えだまめ — 画像未制作
+- specialty-extra-tokyo-nerima：練馬大根 — 画像未制作
+- specialty-extra-tokyo-goseki：ごせき晩生小松菜 — 画像未制作
+- specialty-extra-kanagawa-shonangold：湘南ゴールド — 画像未制作
+- specialty-extra-kanagawa-ashigaracha：足柄茶 — 画像未制作
+- food-extra-ibaraki-soboronatto：そぼろ納豆 — 画像未制作
+- food-extra-tochigi-mimiudon：耳うどん — 画像未制作
+- food-extra-gunma-yakimanju：焼きまんじゅう — 原画制作・WebP2点候補登録、公開・専門監修前
+- food-extra-saitama-suttate：冷や汁／すったて — 画像未制作
+- food-extra-chiba-namerou：なめろう — 画像未制作
+- food-extra-tokyo-monja：もんじゃ焼き — 画像未制作
+- food-extra-kanagawa-kenchin：けんちん汁 — 画像未制作
+焼きまんじゅう原画1254×1254px、SHA=32e38d66dcb35178f2a3678de00189d1fcb288c24b0aac04fa200a0ac210f97a。原画ZIPは別保管。キャベツの生成結果は不一致で不採用。

@@ -576,5 +576,35 @@
       "sha256": "f0480d5d5b94e5586cab96e0366d99bad57e23d4246b2d6e8f39da654403838a"
     },
     "approvalScope": "free-educational-reference-only"
+  },
+  {
+    "id": "food-extra-gunma-yakimanju",
+    "name": "焼きまんじゅう",
+    "status": "candidate",
+    "origin": "generated",
+    "generatedAt": "2026-12-09",
+    "checkedAt": "2026-12-09",
+    "sourceUrl": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/32_26_gunma.html",
+    "sourceTitle": "農林水産省 うちの郷土料理 焼きまんじゅう",
+    "alt": "竹串に刺した4個のふっくらしたまんじゅうに味噌だれを塗って焼いた料理の水彩風参考画",
+    "reviewNote": "公的資料の串・まんじゅう・たれの特徴に照らした参考画。実物の形状、製法、たれの色の専門監修前。",
+    "rightsNote": "GPT Images独自生成。第三者の写真を転載していない。公開・商用利用の最終確認前。",
+    "originalWidth": 1254,
+    "originalHeight": 1254,
+    "originalSha256": "32e38d66dcb35178f2a3678de00189d1fcb288c24b0aac04fa200a0ac210f97a",
+    "thumb": {
+      "path": "atlas-art/food-extra-gunma-yakimanju-thumb-5474633bd830.webp",
+      "width": 320,
+      "height": 320,
+      "bytes": 14112,
+      "sha256": "5474633bd830ffd53a6c9367c8f4af9c62b7d759f199d1f92eac9e726df266a4"
+    },
+    "detail": {
+      "path": "atlas-art/food-extra-gunma-yakimanju-detail-89e9824bc1ab.webp",
+      "width": 960,
+      "height": 960,
+      "bytes": 116084,
+      "sha256": "89e9824bc1ab4270cbd358b39ce090ea4d86b33fa0a6aee92115a12760fcce81"
+    }
   }
 ]
