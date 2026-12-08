@@ -5,7 +5,7 @@ export const ROUTE_CURRICULUM={
  elementary:{title:"文部科学省 小学校学習指導要領（平成29年告示）解説 社会編",url:"https://www.mext.go.jp/content/20230308-mxt_kyoiku02-100002607_003.pdf",checkedAt:"2026-12-09"},
  junior:{title:"文部科学省 中学校学習指導要領（平成29年告示）解説 社会編",url:"https://www.mext.go.jp/content/20240919-mxt_kyoiku01-100002608.pdf",checkedAt:"2026-12-09"}
 } as const;
-export type AtlasLaunchOptions={geoCategory?:GeoCategory|"all";geoCount?:10|30|50;industryTab?:"specialty"|"industry";featureKind?:MapFeatureKind;capitalMode?:"study"|CapitalMapKind};
+export type AtlasLaunchOptions={geoCategory?:GeoCategory|"all";geoCount?:10|30|50;industryTab?:"specialty"|"industry"|"food";foodPrefectureId?:string;featureKind?:MapFeatureKind;capitalMode?:"study"|CapitalMapKind};
 export type RouteAtlasView="atlas"|"capital-map"|"compare"|"production"|"feature-map"|"landmarks"|"food"|"gallery"|"geography-test"|"learning"|"song";
 export type RouteTarget={kind:"atlas";view:RouteAtlasView;options?:AtlasLaunchOptions}|{kind:"region-learn"|"daily"|"handwriting"};
 export const gradeBands=[

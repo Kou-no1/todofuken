@@ -24,6 +24,7 @@ try {
     assert.match(await page.locator(".atlas-detail").textContent(),/東京都/);
     assert.match(await page.locator(".regional-agriculture").textContent(),/226億円/);
     assert.match(await page.locator(".regional-culture").textContent(),/深川めし/);
+    assert.match(await page.locator(".regional-culture").textContent(),/もんじゃ焼き/);
     assert.match(await page.locator(".regional-craft").textContent(),/江戸切子/);
     assert.match(await page.locator(".regional-place").textContent(),/浅草/);
     assert.match(await page.locator(".production-pref-card").textContent(),/東京しゃも/);

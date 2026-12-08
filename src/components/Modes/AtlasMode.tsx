@@ -30,7 +30,7 @@ const views = [
   { id: "gallery", name: "発見カード図鑑", desc: "141種類を自由にしらべる" },
   { id: "capital-map", name: "県庁所在地の地図", desc: "市区名・位置ピン" },
   { id: "geography-test", name: "総合地理テスト", desc: "10・30・50問と苦手の復習" },
-  { id: "production", name: "産業・特産品", desc: "47県の産品・工業統計" },
+  { id: "production", name: "産業・特産品", desc: "特産品・郷土料理・工業統計" },
   { id: "feature-map", name: "地形・工業地域マップ", desc: "山・川・平野・工業地域" },
   { id: "song", name: "歌でおぼえる", desc: "音源と47県の地図" },
   { id: "learning", name: "学習のきろく", desc: "分野・地方ごとにふりかえる" },
@@ -105,6 +105,7 @@ export function AtlasMode({ onHome, initialView = "atlas",initialOptions }: { on
     setView(next);
     headingRef.current?.focus();
   };
+  const openRegionalFood=(tab:"specialty"|"food",prefectureId?:string)=>{setLaunchOptions({industryTab:tab,foodPrefectureId:prefectureId});setView("production");headingRef.current?.focus();};
   const openLandmarks=(prefectureId?:string,landmarkId?:string)=>{setLaunchOptions(undefined);setLandmarkScope({prefectureId,landmarkId});setView("landmarks");headingRef.current?.focus();};
   const selectCategory = (next: AtlasCategory) => {
     setCategory(next);
@@ -186,7 +187,7 @@ export function AtlasMode({ onHome, initialView = "atlas",initialOptions }: { on
             <h3><Ruby text={active.name} reading={active.kana}/></h3>
             <p>県庁所在地：<strong><Ruby text={active.capital} reading={active.capitalKana}/></strong></p>
             {activeTopics.length > 0 && <div className="atlas-related">{activeTopics.map(t => <button key={t.id} type="button" onClick={() => {setCategory(t.category);setTopicId(t.id);switchView("themes");}}><Ruby text={t.title} reading={t.reading}/> をしらべる →</button>)}</div>}
-            <PrefectureFeatures id={active.id} onCompare={()=>switchView("compare")} onTravel={kind=>{setJourneyCourse(kind);switchView("food");}} onProduction={()=>switchView("production")} onLandmarks={openLandmarks}/>
+            <PrefectureFeatures id={active.id} onCompare={()=>switchView("compare")} onTravel={kind=>{setJourneyCourse(kind);switchView("food");}} onProduction={()=>openRegionalFood("specialty",active.id)} onFoodAtlas={()=>openRegionalFood("food",active.id)} onLandmarks={openLandmarks}/>
             <span className="atlas-caption">✓ 図鑑で見た県</span>
           </div> : <p className="atlas-detail">地図や県名を押して、形と県庁所在地を見てみよう。</p>}
           <div className="atlas-pref-list" aria-label="県名一覧">{listed.map(p => <button key={p.id} type="button" aria-pressed={selected === p.id} onClick={() => pick(p.id)}><Ruby text={p.name} reading={p.kana}/>{progress.visited.includes(p.id) && <span aria-label="見た">✓</span>}</button>)}</div>
@@ -217,10 +218,10 @@ export function AtlasMode({ onHome, initialView = "atlas",initialOptions }: { on
       </section>}
       {view === "compare" && <AgricultureCompare initialId={selected}/>}
       {view === "food" && <FoodJourney initialCourse={journeyCourse} solved={progress.solved} onSolve={id=>{persist(addAtlasProgress(progressRef.current,"solved",id));}} onExplore={id=>{setRegion("all");pick(id);switchView("atlas");}}/>}
-      {view === "gallery" && <JourneyGallery onLandmarks={()=>openLandmarks()} solved={progress.solved} onExplore={id=>{setRegion("all");pick(id);switchView("atlas");}} onTravel={kind=>{setJourneyCourse(kind);switchView("food");}}/>}
+      {view === "gallery" && <JourneyGallery onFoodAtlas={()=>openRegionalFood("food")} onLandmarks={()=>openLandmarks()} solved={progress.solved} onExplore={id=>{setRegion("all");pick(id);switchView("atlas");}} onTravel={kind=>{setJourneyCourse(kind);switchView("food");}}/>}
       {view === "capital-map" && <CapitalMapMode initialMode={launchOptions?.capitalMode}/>}
       {view === "geography-test" && <GeographyTest initialCategory={launchOptions?.geoCategory} initialCount={launchOptions?.geoCount}/>}
-      {view === "production" && <ProductionStudy initialTab={launchOptions?.industryTab} initialId={selected} onExplore={id=>{setRegion("all");pick(id);switchView("atlas");}}/>}
+      {view === "production" && <ProductionStudy initialTab={launchOptions?.industryTab} initialPrefectureId={launchOptions?.foodPrefectureId} initialId={selected} onExplore={id=>{setRegion("all");pick(id);switchView("atlas");}}/>}
       {view === "feature-map" && <FeatureMapStudy initialKind={launchOptions?.featureKind}/>}
       {view === "song" && <SongPractice/>}
       {view === "learning" && <LearningDashboard onNavigate={switchView} onHome={onHome}/>}
