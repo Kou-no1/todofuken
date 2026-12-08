@@ -122,3 +122,5 @@
 @media(max-width:600px){.home-destination{min-height:184px;padding:10px}.home-destination strong{font-size:1rem}.destination-visual{height:75px}.destination-passport-preview .destination-stamp{width:22px;height:22px}.destination-quiz-preview{font-size:.64rem;gap:2px;padding:6px}.flagship-intro{font-size:.82rem}}
 @media(max-width:350px){.home-destination{padding:8px}.home-destination strong{font-size:1rem}}
 @media(prefers-reduced-motion:reduce){.home-destination:active{transform:none}}
+
+.flagship-home .secondary-landmark-preview{flex-basis:62px;width:62px;height:48px;overflow:hidden;background:#edf3ed}.flagship-home .secondary-landmark-preview .journey-art{margin:0;width:100%;height:100%}.flagship-home .secondary-landmark-preview img{width:100%;height:100%;object-fit:cover;border:0;border-radius:8px}

@@ -7,6 +7,7 @@ import "../../styles/atlas.css";
 import { AgricultureCompare, FoodJourney, PrefectureFeatures, RegionalSources } from "./RegionalStudy";
 import { journeyCounts, type JourneyCourse } from "../../utils/journeyMission";
 import { JourneyGallery } from "./JourneyGallery";
+import { LandmarkExplorer, LandmarkSources } from "./LandmarkExplorer";
 import { ArtworkReview } from "./ArtworkReview";
 import { CapitalMapMode } from "./CapitalMapMode";
 import { GeographyTest } from "./GeographyTest";
@@ -17,7 +18,7 @@ import { LearningPackGuide } from "./LearningPackGuide";
 import "../../styles/learning-pack-guide.css";
 import { LearningDashboard, LearningBackupPanel } from "./LearningDashboard";
 
-export type AtlasView = "atlas" | "themes" | "quiz" | "guide" | "compare" | "food" | "gallery" | "capital-map" | "geography-test" | "production" | "feature-map" | "song" | "learning";
+export type AtlasView = "atlas" | "themes" | "quiz" | "guide" | "compare" | "food" | "gallery" | "capital-map" | "geography-test" | "production" | "feature-map" | "song" | "learning" | "landmarks";
 type View = AtlasView;
 const views = [
   { id: "atlas", name: "47都道府県ずかん", desc: "名前・形・県庁所在地" },
@@ -31,7 +32,8 @@ const views = [
   { id: "production", name: "産業・特産品", desc: "47県の産品・工業統計" },
   { id: "feature-map", name: "地形・工業地域マップ", desc: "山・川・平野・工業地域" },
   { id: "song", name: "歌でおぼえる", desc: "音源と47県の地図" },
-  { id: "learning", name: "学習のきろく", desc: "分野・地方ごとにふりかえる" }
+  { id: "learning", name: "学習のきろく", desc: "分野・地方ごとにふりかえる" },
+  { id: "landmarks", name: "名所・文化をめぐる", desc: "61題材の図鑑と探究" }
 ] as const;
 
 function Ruby({ text, reading }: { text: string; reading: string }) {
@@ -58,6 +60,7 @@ export function AtlasMode({ onHome, initialView = "atlas" }: { onHome: () => voi
   const [view, setView] = useState<View>(initialView);
   const [region, setRegion] = useState("all");
   const [selected, setSelected] = useState<string>();
+  const [landmarkScope,setLandmarkScope]=useState<{prefectureId?:string;landmarkId?:string}>({});
   const [journeyCourse,setJourneyCourse]=useState<JourneyCourse>(initialView==="food"?"mixed":"food");
   const [category, setCategory] = useState<AtlasCategory>("land");
   const [topicId, setTopicId] = useState(atlasTopics[0].id);
@@ -95,9 +98,11 @@ export function AtlasMode({ onHome, initialView = "atlas" }: { onHome: () => voi
     persist(addAtlasProgress(progressRef.current, "visited", id));
   };
   const switchView = (next: View) => {
+    if(next==="landmarks")setLandmarkScope({});
     setView(next);
     headingRef.current?.focus();
   };
+  const openLandmarks=(prefectureId?:string,landmarkId?:string)=>{setLandmarkScope({prefectureId,landmarkId});setView("landmarks");headingRef.current?.focus();};
   const selectCategory = (next: AtlasCategory) => {
     setCategory(next);
     setTopicId(atlasTopics.find(t => t.category === next)!.id);
@@ -178,7 +183,7 @@ export function AtlasMode({ onHome, initialView = "atlas" }: { onHome: () => voi
             <h3><Ruby text={active.name} reading={active.kana}/></h3>
             <p>県庁所在地：<strong><Ruby text={active.capital} reading={active.capitalKana}/></strong></p>
             {activeTopics.length > 0 && <div className="atlas-related">{activeTopics.map(t => <button key={t.id} type="button" onClick={() => {setCategory(t.category);setTopicId(t.id);switchView("themes");}}><Ruby text={t.title} reading={t.reading}/> をしらべる →</button>)}</div>}
-            <PrefectureFeatures id={active.id} onCompare={()=>switchView("compare")} onTravel={kind=>{setJourneyCourse(kind);switchView("food");}} onProduction={()=>switchView("production")}/>
+            <PrefectureFeatures id={active.id} onCompare={()=>switchView("compare")} onTravel={kind=>{setJourneyCourse(kind);switchView("food");}} onProduction={()=>switchView("production")} onLandmarks={openLandmarks}/>
             <span className="atlas-caption">✓ 図鑑で見た県</span>
           </div> : <p className="atlas-detail">地図や県名を押して、形と県庁所在地を見てみよう。</p>}
           <div className="atlas-pref-list" aria-label="県名一覧">{listed.map(p => <button key={p.id} type="button" aria-pressed={selected === p.id} onClick={() => pick(p.id)}><Ruby text={p.name} reading={p.kana}/>{progress.visited.includes(p.id) && <span aria-label="見た">✓</span>}</button>)}</div>
@@ -209,13 +214,14 @@ export function AtlasMode({ onHome, initialView = "atlas" }: { onHome: () => voi
       </section>}
       {view === "compare" && <AgricultureCompare initialId={selected}/>}
       {view === "food" && <FoodJourney initialCourse={journeyCourse} solved={progress.solved} onSolve={id=>{persist(addAtlasProgress(progressRef.current,"solved",id));}} onExplore={id=>{setRegion("all");pick(id);switchView("atlas");}}/>}
-      {view === "gallery" && <JourneyGallery solved={progress.solved} onExplore={id=>{setRegion("all");pick(id);switchView("atlas");}} onTravel={kind=>{setJourneyCourse(kind);switchView("food");}}/>}
+      {view === "gallery" && <JourneyGallery onLandmarks={()=>openLandmarks()} solved={progress.solved} onExplore={id=>{setRegion("all");pick(id);switchView("atlas");}} onTravel={kind=>{setJourneyCourse(kind);switchView("food");}}/>}
       {view === "capital-map" && <CapitalMapMode/>}
       {view === "geography-test" && <GeographyTest/>}
       {view === "production" && <ProductionStudy initialId={selected} onExplore={id=>{setRegion("all");pick(id);switchView("atlas");}}/>}
       {view === "feature-map" && <FeatureMapStudy/>}
       {view === "song" && <SongPractice/>}
       {view === "learning" && <LearningDashboard onNavigate={switchView} onHome={onHome}/>}
+      {view === "landmarks" && <LandmarkExplorer key={(landmarkScope.prefectureId??"all")+":"+(landmarkScope.landmarkId??"")} initialPrefectureId={landmarkScope.prefectureId} initialLandmarkId={landmarkScope.landmarkId} onExplore={id=>{setRegion("all");pick(id);switchView("atlas");}}/>}
       {view === "guide" && <section className="atlas-panel atlas-guide">
         <h2>保護者・先生へ</h2><p>都道府県の形・位置・県名・県庁所在地を結びつけた後、地域の特色を学ぶための教材です。既存パズルや練習はすべて従来どおり利用できます。</p>
         <h3>家庭や授業での使い方</h3><ol><li>まず地方別「覚えるモード」で形と場所を確かめる。</li><li>日本地図ずかんで県名・県庁所在地を見て、テーマ地図の特色を比べる。</li><li>紙に考えを書き、パズルや地理ミッションで振り返る。速さだけで評価しない。</li></ol>
@@ -229,6 +235,7 @@ export function AtlasMode({ onHome, initialView = "atlas" }: { onHome: () => voi
         <button type="button" className="atlas-primary" onClick={() => window.print()}>無料見本を印刷</button>
         <h3>出典・地図について</h3><p>都道府県境界は既存アプリの学習用簡略データを再利用しています。テーマ地図は公的資料から選んだ代表例で、全国の統計や分布図ではありません。</p><ul>{atlasTopics.map(t => <li key={t.id}><a href={t.source.url} target="_blank" rel="noreferrer">{t.source.title}</a>（{t.source.checkedAt}確認）</li>)}</ul>
         <RegionalSources/>
+        <LandmarkSources/>
         <ArtworkReview/>
       </section>}
       <footer className="atlas-footer"><span>まなびたね · 地球探検シリーズ</span>{view !== "guide" && <button type="button" onClick={() => switchView("guide")}>保護者・先生へ</button>}</footer>

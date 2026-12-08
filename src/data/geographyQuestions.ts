@@ -1,5 +1,6 @@
 import {prefectures,prefectureById} from "./prefectures";
 import {journeyRecords} from "./journeyCatalog";
+import {extraLandmarks} from "./landmarkCatalog";
 import {regionalStudy,formatAgriculture,AGRICULTURE_SOURCE} from "./regionalStudy";
 import {atlasTopics} from "./atlasTopics";
 import {mapFeatures,mapFeatureKinds,mapFeatureSource,featureDistractors} from "./landIndustryMap";
@@ -91,5 +92,9 @@ const featureQuestions:GeoQuestion[]=mapFeatures.map(r=>({
  answer:{text:r.name,reading:r.reading},distractors:featureDistractors(r).map(o=>({text:o.name,reading:o.reading})),
  explanation:r.name+"。"+r.location+"を示しています。"+r.summary+" 印は題材の正確な範囲ではありません。",source:mapFeatureSource(r).title
 }));
-export const geographyQuestions:readonly GeoQuestion[]=[...baseQuestions,...agriQuestions,...cultureQuestions,...themeQuestions,...specialtyQuestions,...industryProductQuestions,...industryDataQuestions,...featureQuestions];
+const landmarkQuestions:GeoQuestion[]=extraLandmarks.map(r=>{
+ const p=prefectureById.get(r.prefectureId)!;
+ return {id:"geo-"+r.id,category:"place",prefectureIds:[r.prefectureId],prompt:r.name+"がある都道府県は？",reading:r.reading,answer:names(p),distractors:distinct(nearbyPrefectures(r.prefectureId).map(names),p.name).slice(0,6),explanation:p.name+"・"+r.area+"。"+r.summary+" "+r.observe,source:r.sourceTitle};
+});
+export const geographyQuestions:readonly GeoQuestion[]=[...baseQuestions,...agriQuestions,...cultureQuestions,...themeQuestions,...specialtyQuestions,...industryProductQuestions,...industryDataQuestions,...featureQuestions,...landmarkQuestions];
 export const geographyQuestionById=new Map(geographyQuestions.map(q=>[q.id,q]));

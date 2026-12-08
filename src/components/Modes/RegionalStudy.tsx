@@ -7,6 +7,7 @@ import { createJourneyMission, scopedJourney, journeyCounts, type JourneyCourse,
 import { JAPAN_BBOX } from "../../data/prefectures";
 import { JourneyArt } from "./JourneyArt";
 import { PrefectureProduction } from "./ProductionStudy";
+import { PrefectureLandmarks } from "./LandmarkExplorer";
 
 function Reading({text,reading}:{text:string;reading:string}) {
   return <ruby>{text}<rt>{reading}</rt></ruby>;
@@ -25,7 +26,7 @@ function AgricultureBars({record,scale=record.total}:{record:RegionalStudy;scale
     </div>)}
   </div>;
 }
-export function PrefectureFeatures({id,onCompare,onTravel,onProduction}:{id:string;onCompare:()=>void;onTravel:(kind:JourneyKind)=>void;onProduction?:()=>void}) {
+export function PrefectureFeatures({id,onCompare,onTravel,onProduction,onLandmarks}:{id:string;onCompare:()=>void;onTravel:(kind:JourneyKind)=>void;onProduction?:()=>void;onLandmarks:(prefectureId:string,landmarkId?:string)=>void}) {
   const record=regionalStudyById.get(id);
   if(!record) return null;
   return <div className="regional-pref-features">
@@ -45,11 +46,8 @@ export function PrefectureFeatures({id,onCompare,onTravel,onProduction}:{id:stri
       <p className="atlas-caption">{journeyRecord("food",id)?.summary}</p>
       <button type="button" onClick={()=>onTravel("food")}>47県の食の旅へ →</button>
     </section>
-    {(["craft","place"] as const).map(kind=>{const entry=journeyRecord(kind,id)!;return <section key={kind} className={"regional-feature regional-"+kind}>
-      <p className="atlas-kicker">{kind==="craft"?"03 / TRADITIONAL CRAFT":"04 / LANDMARK & CULTURE"}</p>
-      <h4>{kind==="craft"?"伝統的工芸品の例":"名所・文化の例"}</h4><JourneyArt id={entry.id}/><p className="regional-food-title"><Reading text={entry.name} reading={entry.reading}/></p>
-      <span className="regional-category">{entry.category}</span><p>{entry.summary}</p><button type="button" onClick={()=>onTravel(kind)}>{kind==="craft"?"ものづくりの旅":"名所・文化の旅"}へ →</button>
-    </section>;})}
+    {journeyRecord("craft",id)&&<section className="regional-feature regional-craft"><p className="atlas-kicker">03 / TRADITIONAL CRAFT</p><h4>伝統的工芸品の例</h4><JourneyArt id={"craft-"+id}/><p className="regional-food-title"><Reading text={journeyRecord("craft",id)!.name} reading={journeyRecord("craft",id)!.reading}/></p><span className="regional-category">{journeyRecord("craft",id)!.category}</span><p>{journeyRecord("craft",id)!.summary}</p><button type="button" onClick={()=>onTravel("craft")}>ものづくりの旅へ →</button></section>}
+    <PrefectureLandmarks id={id} onExplore={onLandmarks} onTravel={()=>onTravel("place")}/>
     <PrefectureProduction id={id} onOpen={onProduction}/>
   </div>;
 }
