@@ -32,8 +32,8 @@ export function makeFeatureQuiz(kind:MapFeatureKind,solved:readonly string[],mis
  const pool=mapFeatures.filter(r=>r.kind===kind);
  return shuffleItems(pool.filter(r=>!missing||!solved.includes(r.id)),rng).map(target=>({target,choices:shuffleItems([target,...shuffleItems(featureDistractors(target),rng).slice(0,2)],rng)}));
 }
-export function FeatureMapStudy(){
- const [kind,setKind]=useState<MapFeatureKind>("mountain");
+export function FeatureMapStudy({initialKind="mountain"}:{initialKind?:MapFeatureKind}={}){
+ const [kind,setKind]=useState<MapFeatureKind>(initialKind);
  const [mode,setMode]=useState<"study"|"quiz">("study");
  const [selected,setSelected]=useState(mapFeatures[0].id);
  const [solved,setSolved]=useState(load);

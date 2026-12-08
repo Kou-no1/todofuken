@@ -17,6 +17,7 @@ import { SongPractice } from "./SongPractice";
 import { LearningPackGuide } from "./LearningPackGuide";
 import "../../styles/learning-pack-guide.css";
 import { LearningDashboard, LearningBackupPanel } from "./LearningDashboard";
+import type {AtlasLaunchOptions} from "../../data/learningRoutes";
 
 export type AtlasView = "atlas" | "themes" | "quiz" | "guide" | "compare" | "food" | "gallery" | "capital-map" | "geography-test" | "production" | "feature-map" | "song" | "learning" | "landmarks";
 type View = AtlasView;
@@ -56,8 +57,9 @@ function AtlasMap({ region, selected, highlighted, onPick }: {
   </svg>;
 }
 
-export function AtlasMode({ onHome, initialView = "atlas" }: { onHome: () => void; initialView?: View }) {
+export function AtlasMode({ onHome, initialView = "atlas",initialOptions }: { onHome: () => void; initialView?: View;initialOptions?:AtlasLaunchOptions }) {
   const [view, setView] = useState<View>(initialView);
+  const [launchOptions,setLaunchOptions]=useState(initialOptions);
   const [region, setRegion] = useState("all");
   const [selected, setSelected] = useState<string>();
   const [landmarkScope,setLandmarkScope]=useState<{prefectureId?:string;landmarkId?:string}>({});
@@ -98,11 +100,12 @@ export function AtlasMode({ onHome, initialView = "atlas" }: { onHome: () => voi
     persist(addAtlasProgress(progressRef.current, "visited", id));
   };
   const switchView = (next: View) => {
+    if(next!==view)setLaunchOptions(undefined);
     if(next==="landmarks")setLandmarkScope({});
     setView(next);
     headingRef.current?.focus();
   };
-  const openLandmarks=(prefectureId?:string,landmarkId?:string)=>{setLandmarkScope({prefectureId,landmarkId});setView("landmarks");headingRef.current?.focus();};
+  const openLandmarks=(prefectureId?:string,landmarkId?:string)=>{setLaunchOptions(undefined);setLandmarkScope({prefectureId,landmarkId});setView("landmarks");headingRef.current?.focus();};
   const selectCategory = (next: AtlasCategory) => {
     setCategory(next);
     setTopicId(atlasTopics.find(t => t.category === next)!.id);
@@ -215,10 +218,10 @@ export function AtlasMode({ onHome, initialView = "atlas" }: { onHome: () => voi
       {view === "compare" && <AgricultureCompare initialId={selected}/>}
       {view === "food" && <FoodJourney initialCourse={journeyCourse} solved={progress.solved} onSolve={id=>{persist(addAtlasProgress(progressRef.current,"solved",id));}} onExplore={id=>{setRegion("all");pick(id);switchView("atlas");}}/>}
       {view === "gallery" && <JourneyGallery onLandmarks={()=>openLandmarks()} solved={progress.solved} onExplore={id=>{setRegion("all");pick(id);switchView("atlas");}} onTravel={kind=>{setJourneyCourse(kind);switchView("food");}}/>}
-      {view === "capital-map" && <CapitalMapMode/>}
-      {view === "geography-test" && <GeographyTest/>}
-      {view === "production" && <ProductionStudy initialId={selected} onExplore={id=>{setRegion("all");pick(id);switchView("atlas");}}/>}
-      {view === "feature-map" && <FeatureMapStudy/>}
+      {view === "capital-map" && <CapitalMapMode initialMode={launchOptions?.capitalMode}/>}
+      {view === "geography-test" && <GeographyTest initialCategory={launchOptions?.geoCategory} initialCount={launchOptions?.geoCount}/>}
+      {view === "production" && <ProductionStudy initialTab={launchOptions?.industryTab} initialId={selected} onExplore={id=>{setRegion("all");pick(id);switchView("atlas");}}/>}
+      {view === "feature-map" && <FeatureMapStudy initialKind={launchOptions?.featureKind}/>}
       {view === "song" && <SongPractice/>}
       {view === "learning" && <LearningDashboard onNavigate={switchView} onHome={onHome}/>}
       {view === "landmarks" && <LandmarkExplorer key={(landmarkScope.prefectureId??"all")+":"+(landmarkScope.landmarkId??"")} initialPrefectureId={landmarkScope.prefectureId} initialLandmarkId={landmarkScope.landmarkId} onExplore={id=>{setRegion("all");pick(id);switchView("atlas");}}/>}

@@ -10,6 +10,8 @@ try {
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
   await page.goto("http://127.0.0.1:5174/");
+  assert.equal(await page.locator(".onboarding-card").count(),0);
+  await page.locator(".flagship-help").click();
   await page.waitForSelector(".onboarding-card");
   for (let i = 0; i < 12; i++) {
     await page.keyboard.press("Tab");
@@ -19,7 +21,7 @@ try {
   assert.equal(await page.locator(".onboarding-card").count(), 0);
   await page.reload();
   assert.equal(await page.locator(".onboarding-card").count(), 0);
-  results.push({ onboardingFocusTrap: true, onceOnly: true });
+  results.push({ onboardingFocusTrap: true, optionalHelp: true });
 
   for (const card of ["全国47ピース", "全国カラーモード", "全国を練習", "地方ごとにちょうせん", "少しずつ練習"]) {
     await startPuzzle(page, card, ["地方ごとにちょうせん", "少しずつ練習"].includes(card) ? "関東地方" : undefined);

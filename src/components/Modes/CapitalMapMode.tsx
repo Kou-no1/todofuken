@@ -29,9 +29,9 @@ function CapitalMap({ids,kind,answer,targetId,study=false,onChoose}:{ids:readonl
   <p className="atlas-caption">点は庁舎付近の位置。学習用に簡略化した地図なので、海岸線・県境付近に表示のずれが出ることがあります。{canChoose&&" 地図の点を押すか、下のA・B・Cボタンで答えよう。"}</p>
  </div>;
 }
-export function CapitalMapMode({initialRegion="all"}:{initialRegion?:string}){
+export function CapitalMapMode({initialRegion="all",initialMode="study"}:{initialRegion?:string;initialMode?:Mode}){
  const [region,setRegion]=useState(initialRegion);
- const [mode,setMode]=useState<Mode>("study");
+ const [mode,setMode]=useState<Mode>(initialMode);
  const [selected,setSelected]=useState("gunma");
  const [record,setRecord]=useState(loadCapitalMapRecord);
  const recordRef=useRef(record);

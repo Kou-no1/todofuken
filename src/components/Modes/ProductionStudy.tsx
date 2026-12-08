@@ -22,8 +22,8 @@ export function PrefectureProduction({id,onOpen}:{id:string;onOpen?:()=>void}){
  </section>;
 }
 const kinds=["すべて","野菜","果実","豆・穀物","畜産","水産","茶","加工食品","その他"];
-export function ProductionStudy({initialId,onExplore}:{initialId?:string;onExplore:(id:string)=>void}){
- const [tab,setTab]=useState<"specialty"|"industry">("specialty");
+export function ProductionStudy({initialId,onExplore,initialTab="specialty"}:{initialId?:string;onExplore:(id:string)=>void;initialTab?:"specialty"|"industry"}){
+ const [tab,setTab]=useState<"specialty"|"industry">(initialTab);
  const [region,setRegion]=useState("all");
  const [query,setQuery]=useState("");
  const [kind,setKind]=useState("すべて");

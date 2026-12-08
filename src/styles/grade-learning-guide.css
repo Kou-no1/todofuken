@@ -1,0 +1,53 @@
+.grade-guide{border:1px solid #b5ccd6;background:#fff;border-radius:18px;padding:clamp(12px,2vw,20px);color:#18364b;min-width:0;max-width:100%}
+.grade-guide-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 10px}
+.grade-guide-heading h2{margin:0;font-size:clamp(1.3rem,3vw,1.8rem);line-height:1.35}
+.grade-guide-heading p{margin:4px 0;font-size:.9rem;line-height:1.4}
+.grade-guide-heading .grade-eyebrow{font-size:.67rem;letter-spacing:.09em;color:#346a7b;font-weight:800}
+.grade-guide button{border:1px solid #8eacbb;background:#f5f9fa;color:#18364b;border-radius:12px;min-height:48px;min-width:0;max-width:100%;padding:10px;cursor:pointer;overflow-wrap:anywhere}
+.grade-guide button:focus-visible{outline:3px solid #a64810;outline-offset:3px}
+.grade-guide button:disabled{opacity:.65;cursor:wait}
+.grade-guide .grade-free{font-size:.82rem;font-weight:800;line-height:1.45;padding:7px 11px;flex-shrink:0;text-align:left;background:#fff}
+.grade-band-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.grade-band-grid button{display:flex;align-items:center;gap:8px;text-align:left;min-height:70px;position:relative}
+.grade-band-grid button>span:nth-child(2){display:grid;gap:3px;min-width:0}
+.grade-band-grid strong{font-size:1.06rem;line-height:1.3}
+.grade-band-grid small{font-size:.8rem;font-weight:600;line-height:1.35;color:#405b6b}
+.grade-marker{display:grid;place-items:center;flex:0 0 32px;height:32px;border-radius:9px;background:#e0eef3;color:#225872;font-size:1.15rem;font-weight:900}
+.grade-band-grid button[aria-pressed=true]{background:#e2f1ec;border:2px solid #24684f}
+.grade-selected{position:absolute;right:5px;top:3px;color:#24684f;font-size:.78rem;font-weight:900}
+.grade-selected-panel{margin-top:12px;border-top:1px solid #cfdee5;padding-top:12px}
+.grade-selected-header{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.grade-selected-header strong{font-size:1.12rem}
+.grade-selected-header>span{color:#405b6b;font-size:.84rem;flex:1;min-width:100px}
+.grade-selected-header button{font-size:.76rem;background:#fff}
+.grade-recommendation{background:#eaf3f6;padding:10px;border-radius:12px}
+.grade-recommendation>p{margin:0 0 8px;font-size:1.04rem;font-weight:800;color:#24556c;display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+.grade-recommendation>p small{font-weight:500;font-size:.75rem}
+.grade-guide .grade-primary-route{width:100%;display:grid;grid-template-columns:112px minmax(0,1fr);align-items:center;gap:12px;text-align:left;background:#14547e;color:#fff;border:1px solid #14547e;padding:12px}
+.grade-primary-route>span:nth-child(2),.grade-units button>span:nth-child(2){min-width:0;display:grid;gap:5px}
+.grade-primary-route strong{font-size:clamp(1rem,2.5vw,1.25rem);line-height:1.5}
+.grade-primary-route small{font-size:.85rem;line-height:1.5}
+.grade-primary-route b{font-size:.95rem;color:#fff1ca}
+.grade-route-progress{font-size:.75rem;line-height:1.4}
+.grade-unit-visual{width:100%;min-width:0;height:82px;border-radius:10px;background:#f2f5ef;display:flex;align-items:center;justify-content:center;color:#23556c;position:relative;overflow:hidden}
+.grade-unit-visual svg{width:100%;height:100%;padding:5px}
+.grade-unit-visual.art .journey-art{width:100%;height:100%;margin:0}
+.grade-unit-visual.art img{width:100%;height:100%;object-fit:contain;background:#fff;border:0;border-radius:8px}
+.grade-visual-tag{position:absolute;right:4px;bottom:4px;background:#fff;border:1px solid #7398aa;border-radius:5px;padding:2px 4px;font-size:.68rem;font-weight:900}
+.grade-bars{display:flex;gap:5px;height:52px;align-items:flex-end}
+.grade-bars i{width:14px;background:#3784a0;border-radius:3px 3px 0 0;height:40%}
+.grade-bars i:nth-child(2){height:100%}.grade-bars i:nth-child(3){height:65%}
+.grade-writing{font-size:2.2rem;font-weight:800;color:#32677e;line-height:1;border:1px dashed #7297a9;padding:7px}
+.grade-quiz-mini{display:grid;gap:4px;font-size:.85rem}.grade-quiz-mini b{font-size:1.25rem;color:#23556c;text-align:center}.grade-quiz-mini i{font-style:normal;border:1px solid #8eacbb;background:#fff;padding:1px 8px;border-radius:4px}
+.grade-guide .grade-next,.grade-guide .grade-units-toggle{width:100%;text-align:left;margin-top:8px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+.grade-next>span{font-size:.75rem;color:#405b6b}.grade-next strong{font-size:.9rem}
+.grade-guide .grade-units-toggle{font-weight:800;background:#fff}
+.grade-units{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.grade-units button{display:grid;grid-template-columns:85px minmax(0,1fr) auto;align-items:center;gap:8px;text-align:left;background:#fff}
+.grade-units button strong{font-size:1rem;line-height:1.5}.grade-units button small{font-size:.78rem;line-height:1.45;color:#405b6b}.grade-units button>span:nth-child(2)>span:not(.grade-route-progress){font-size:.8rem}
+.grade-units button .grade-route-progress{color:#24556c}
+.grade-route-note,.grade-sources,.grade-route-warning{font-size:.78rem;line-height:1.6;color:#405b6b;margin:8px 0 0;overflow-wrap:anywhere}
+.grade-sources summary{cursor:pointer;min-height:48px;display:list-item;padding:12px 0 6px;font-weight:700}.grade-sources a{color:#14547e}
+@media(max-width:850px){.grade-band-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.grade-units{grid-template-columns:1fr}}
+@media(max-width:600px){.grade-guide{padding:12px}.grade-guide-heading{gap:6px}.grade-guide-heading .grade-free{font-size:.75rem}.grade-band-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.grade-band-grid button{min-height:64px;gap:4px;padding:7px 6px}.grade-band-grid strong{font-size:.92rem}.grade-band-grid small{font-size:.7rem}.grade-marker{display:none}.grade-guide .grade-primary-route{grid-template-columns:78px minmax(0,1fr);padding:9px;gap:8px}.grade-unit-visual{height:70px}.grade-primary-route small{font-size:.8rem}}
+@media(max-width:350px){.grade-band-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grade-guide-heading h2{font-size:1.23rem}.grade-guide .grade-free{font-size:.72rem}.grade-units button{grid-template-columns:60px minmax(0,1fr) auto}}

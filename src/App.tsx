@@ -9,12 +9,14 @@ import { AtlasMode, type AtlasView } from "./components/Modes/AtlasMode";
 import type { PuzzleChallenge, PuzzlePlayMode } from "./types/puzzle";
 import type { CapitalQuizVariant } from "./utils/capitalQuiz";
 import { createDailyChallenge, createReviewChallenge } from "./utils/learningProgress";
+import type {AtlasLaunchOptions} from "./data/learningRoutes";
 
 type Screen = "home" | "region-puzzle-select" | "region-quiz-select" | "prefecture-puzzle" | "capital-quiz" | "handwriting" | "atlas" | "atlas-guide";
 
 export function App() {
   const [screen, setScreen] = useState<Screen>("home");
   const [atlasView,setAtlasView] = useState<AtlasView>("atlas");
+  const [atlasOptions,setAtlasOptions]=useState<AtlasLaunchOptions|undefined>();
   const [selectedRegionId, setSelectedRegionId] = useState<string | undefined>(undefined);
   const [puzzlePlayMode, setPuzzlePlayMode] = useState<PuzzlePlayMode>("time-attack");
   const [capitalQuizVariant, setCapitalQuizVariant] = useState<CapitalQuizVariant>("standard");
@@ -56,6 +58,7 @@ export function App() {
   };
 
   const goHome = () => {
+    setAtlasOptions(undefined);
     setPuzzleChallenge(undefined);
     setSelectedRegionId(undefined);
     setScreen("home");
@@ -82,7 +85,7 @@ export function App() {
           onDaily={() => startChallenge(createDailyChallenge())}
           onReview={() => startChallenge(createReviewChallenge())}
           onHandwriting={() => setScreen("handwriting")}
-          onAtlas={(view="atlas") => {setAtlasView(view);setScreen("atlas");}}
+          onAtlas={(view="atlas",options) => {setAtlasView(view);setAtlasOptions(options);setScreen("atlas");}}
           onAdultGuide={() => setScreen("atlas-guide")}
         />
       ) : null}
@@ -156,7 +159,7 @@ export function App() {
 
       {screen === "handwriting" ? <HandwritingMode onHome={goHome} /> : null}
       {screen === "atlas" || screen === "atlas-guide" ? (
-        <AtlasMode key={screen} initialView={screen === "atlas-guide" ? "guide" : atlasView} onHome={goHome} />
+        <AtlasMode key={screen} initialView={screen === "atlas-guide" ? "guide" : atlasView} initialOptions={screen === "atlas-guide"?undefined:atlasOptions} onHome={goHome} />
       ) : null}
     </AppShell>
   );

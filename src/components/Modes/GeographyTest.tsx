@@ -15,10 +15,10 @@ function Shape({id}:{id:string}){
  const margin=Math.max(b.width,b.height)*.13;
  return <figure className="geo-test-shape"><svg viewBox={`${b.x-margin} ${b.y-margin} ${b.width+margin*2} ${b.height+margin*2}`} role="img" aria-label="都道府県の形（学習用簡略地図）"><path d={p.path} vectorEffect="non-scaling-stroke"/></svg><figcaption>主な地域の形を示す学習用地図</figcaption></figure>;
 }
-export function GeographyTest(){
- const [category,setCategory]=useState<GeoScope>("all");
+export function GeographyTest({initialCategory="all",initialCount=10}:{initialCategory?:GeoScope;initialCount?:GeoCount}={}){
+ const [category,setCategory]=useState<GeoScope>(initialCategory);
  const [region,setRegion]=useState("all");
- const [count,setCount]=useState<GeoCount>(10);
+ const [count,setCount]=useState<GeoCount>(initialCount);
  const [progress,setProgress]=useState(loadGeoProgress);
  const progressRef=useRef(progress);
  const [warning,setWarning]=useState("");
