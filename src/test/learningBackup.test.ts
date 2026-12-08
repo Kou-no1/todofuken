@@ -25,7 +25,8 @@ describe("complete learning backup",()=>{
   expect(s.getItem(capital)).toBe("{");
  });
  it("rejects unknown keys, dates, wrong IDs, mismatched best records and invalid types before writing",()=>{
-  for(const records of [{["other-app:secret"]:"{}"},{[atlas]:av(["bad"],[])},{[best]:JSON.stringify({mode:"prefecture-national-color",bestTimeSeconds:30,bestMistakes:0,achievedAt:date})},{[geo]:JSON.stringify({schemaVersion:1,items:{"shape-gunma":{attempts:1,correct:2,lastCorrect:true}}})}]){
+  const invalidRecords:Record<string,string>[]=[{["other-app:secret"]:"{}"},{[atlas]:av(["bad"],[])},{[best]:JSON.stringify({mode:"prefecture-national-color",bestTimeSeconds:30,bestMistakes:0,achievedAt:date})},{[geo]:JSON.stringify({schemaVersion:1,items:{"shape-gunma":{attempts:1,correct:2,lastCorrect:true}}})}];
+  for(const records of invalidRecords){
    expect(parseLearningBackup(JSON.stringify(pack(records)))).toBeNull();
   }
   expect(isLearningKey("pref-puzzle:best:prefecture-daily:2026-02-30")).toBe(false);
