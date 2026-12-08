@@ -265,3 +265,26 @@ Batch 02の4題材・8WebPを候補版へ登録。ハッシュ・実寸・出典
 - food-extra-tokyo-monja：もんじゃ焼き — 画像未制作
 - food-extra-kanagawa-kenchin：けんちん汁 — 画像未制作
 焼きまんじゅう原画1254×1254px、SHA=32e38d66dcb35178f2a3678de00189d1fcb288c24b0aac04fa200a0ac210f97a。原画ZIPは別保管。キャベツの生成結果は不一致で不採用。
+
+## Phase 4I 北海道・東北の追加素材（未制作）
+- specialty-extra-hokkaido-potato：じゃがいも（北海道）（未制作・個別監修前）
+- specialty-extra-hokkaido-sweetcorn：スイートコーン（北海道）（未制作・個別監修前）
+- specialty-extra-aomori-apple：りんご（青森）（未制作・個別監修前）
+- specialty-extra-aomori-garlic：にんにく（青森）（未制作・個別監修前）
+- specialty-extra-iwate-spinach：ほうれんそう（岩手）（未制作・個別監修前）
+- specialty-extra-iwate-taro：さといも（岩手）（未制作・個別監修前）
+- specialty-extra-miyagi-seri：せり（宮城）（未制作・個別監修前）
+- specialty-extra-miyagi-strawberry：いちご（宮城）（未制作・個別監修前）
+- specialty-extra-akita-rice：米（秋田）（未制作・個別監修前）
+- specialty-extra-akita-edamame：えだまめ（秋田）（未制作・個別監修前）
+- specialty-extra-yamagata-pear：ラ・フランス（山形）（未制作・個別監修前）
+- specialty-extra-yamagata-dadacha：だだちゃ豆（未制作・個別監修前）
+- specialty-extra-fukushima-peach：もも（福島）（未制作・個別監修前）
+- specialty-extra-fukushima-cucumber：きゅうり（福島）（未制作・個別監修前）
+- food-extra-hokkaido-imomochi：いももち（未制作・個別監修前）
+- food-extra-aomori-senbei：せんべい汁（未制作・個別監修前）
+- food-extra-iwate-hittsumi：ひっつみ（未制作・個別監修前）
+- food-extra-miyagi-harako：はらこ飯（未制作・個別監修前）
+- food-extra-akita-shottsuru：しょっつる鍋（未制作・個別監修前）
+- food-extra-yamagata-tamakonnyaku：玉こんにゃく（未制作・個別監修前）
+- food-extra-fukushima-ikaninjin：いかにんじん（未制作・個別監修前）

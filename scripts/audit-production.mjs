@@ -8,7 +8,7 @@ try{for(const [width,height] of [[320,640],[390,844],[768,1024],[1440,900]]){
  const page=await context.newPage();const errors=[];page.on("pageerror",e=>errors.push(e.message));
  await page.goto(process.env.APP_URL??"http://127.0.0.1:5174/");await dismissOnboarding(page);
  await page.locator('[data-view="production"]').click();await page.locator(".production-study").waitFor();
- assert.equal(await page.locator(".production-product-card").count(),61);
+ assert.equal(await page.locator(".production-product-card").count(),75);
  await page.locator(".production-gi-filter input").check();assert.equal(await page.locator(".production-product-card").count(),44);
  await page.locator(".production-gi-filter input").uncheck();
  await page.locator("#specialty-search").fill("ふかや");assert.equal(await page.locator(".production-product-card").count(),1);
@@ -16,7 +16,7 @@ try{for(const [width,height] of [[320,640],[390,844],[768,1024],[1440,900]]){
  await page.locator(".gallery-query button").click();
  await page.screenshot({path:`${out}/specialty-${width}.png`});
  await page.locator(".production-tabs button").nth(2).click();
- assert.equal(await page.locator(".local-food-card").count(),54);
+ assert.equal(await page.locator(".local-food-card").count(),61);
  await page.locator(".regional-food-illustrated").click();
  assert.equal(await page.locator(".local-food-card").count(),5);
  await page.locator(".regional-food-illustrated").click();

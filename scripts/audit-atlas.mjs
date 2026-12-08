@@ -86,7 +86,7 @@ try {
     await page.locator(".atlas-nav button").nth(5).click();
     assert.match(await page.locator(".gallery-results").textContent(),/141 件/);
     assert.equal(await page.locator(".gallery-card").count(),24);
-    await page.getByRole("button",{name:/もっと見る/}).click();
+    await page.locator(".journey-gallery .gallery-more").click();
     assert.equal(await page.locator(".gallery-card").count(),48);
     await page.getByRole("searchbox",{name:"県名・題材・よみでさがす"}).fill("ぐんま");
     assert.equal(await page.locator(".gallery-card").count(),3);
