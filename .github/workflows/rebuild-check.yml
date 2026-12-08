@@ -34,6 +34,7 @@ jobs:
           curl -fsS http://127.0.0.1:5174/ >/dev/null
           node scripts/audit-home.mjs
           node scripts/audit-illustrated-atlas.mjs
+          node scripts/audit-landmarks.mjs
           node scripts/audit-learning-backup.mjs
           node scripts/audit-atlas.mjs
           node scripts/audit-geography-test.mjs

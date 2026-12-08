@@ -234,5 +234,177 @@
       "bytes": 167650,
       "sha256": "d846f777c7032c695981b950f283bbabe8aa17d697fded0f13fe74ae7e87cd35"
     }
+  },
+  {
+    "appId": "todofuken",
+    "id": "landmark-gunma-kusatsu",
+    "name": "草津温泉・湯畑",
+    "prefecture": "群馬県",
+    "location": "草津町",
+    "status": "candidate",
+    "origin": "generated",
+    "generatedAt": "2026-12-08",
+    "checkedAt": "2026-12-08",
+    "sourceUrl": "https://kunishitei.bunka.go.jp/heritage/detail/401/00004000",
+    "sourceTitle": "文化庁 国指定文化財等データベース 湯畑",
+    "description": "温泉の湯が木の樋を流れ、岩場から流れ落ちる。火山の熱を生かした温泉文化を学ぼう。",
+    "alt": "湯けむりが立つ木の湯樋と湯滝を中心に描いた風景イラスト",
+    "reviewNote": "公式資料の主要な特徴を目視で照合。建物の部材数・正確な景観や地形は未監修。生成イラストであり実写ではない。",
+    "rightsNote": "GPT Imagesによる独自生成。第三者の写真の転載なし。公開・商用印刷・再配布の最終確認前。",
+    "originalWidth": 760,
+    "originalHeight": 503,
+    "originalSha256": "8aaf37dd2394f497b1fa339ef0515218dd6fe72c11939c67539e83c05b0d2d5c",
+    "originalPath": "landmark-gunma-kusatsu/original.png",
+    "sourceSheet": "source-sheet.png",
+    "cropBox": [
+      0,
+      0,
+      760,
+      503
+    ],
+    "version": "v0.1",
+    "thumb": {
+      "path": "atlas-art/landmark-gunma-kusatsu-thumb-d57fe44b4c7c.webp",
+      "width": 320,
+      "height": 212,
+      "bytes": 21098,
+      "sha256": "d57fe44b4c7ce12dbdfdd030407dfe2704628d4937be16099f52ead893b295c7"
+    },
+    "detail": {
+      "path": "atlas-art/landmark-gunma-kusatsu-detail-f88af773b050.webp",
+      "width": 760,
+      "height": 503,
+      "bytes": 106384,
+      "sha256": "f88af773b050272664fe65e7f47bf28751f5107aa2619df568f9d718238c7ca9"
+    }
+  },
+  {
+    "appId": "todofuken",
+    "id": "landmark-gunma-tomioka",
+    "name": "富岡製糸場",
+    "prefecture": "群馬県",
+    "location": "富岡市",
+    "status": "candidate",
+    "origin": "generated",
+    "generatedAt": "2026-12-08",
+    "checkedAt": "2026-12-08",
+    "sourceUrl": "https://www.tomioka-silk.jp/_tomioka-silk-mill/about/building.html",
+    "sourceTitle": "富岡市 富岡製糸場 建物の紹介",
+    "description": "明治時代に生糸をつくった工場。東置繭所の木骨煉瓦造と日本瓦に、日本と西洋の技術の組み合わせが見られる。",
+    "alt": "木骨煉瓦造の二階建ての繭倉庫と瓦屋根の風景イラスト",
+    "reviewNote": "公式資料の主要な特徴を目視で照合。建物の部材数・正確な景観や地形は未監修。生成イラストであり実写ではない。",
+    "rightsNote": "GPT Imagesによる独自生成。第三者の写真の転載なし。公開・商用印刷・再配布の最終確認前。",
+    "originalWidth": 760,
+    "originalHeight": 503,
+    "originalSha256": "20c900c800d6dc2f99f53be8fd2237f6e68ff6b899e71ed2f85d6719ce3cb872",
+    "originalPath": "landmark-gunma-tomioka/original.png",
+    "sourceSheet": "source-sheet.png",
+    "cropBox": [
+      776,
+      0,
+      1536,
+      503
+    ],
+    "version": "v0.1",
+    "thumb": {
+      "path": "atlas-art/landmark-gunma-tomioka-thumb-896bcd9651a6.webp",
+      "width": 320,
+      "height": 212,
+      "bytes": 20344,
+      "sha256": "896bcd9651a64b6d5ca9457310b060ae0fff1c3292e9b2034026476891c4e099"
+    },
+    "detail": {
+      "path": "atlas-art/landmark-gunma-tomioka-detail-c4f49d8a8e64.webp",
+      "width": 760,
+      "height": 503,
+      "bytes": 114404,
+      "sha256": "c4f49d8a8e643521759ff378fdf3faa739bd01c5c012a08eb62e803121e106fd"
+    }
+  },
+  {
+    "appId": "todofuken",
+    "id": "landmark-saitama-tokinokane",
+    "name": "川越・時の鐘",
+    "prefecture": "埼玉県",
+    "location": "川越市",
+    "status": "candidate",
+    "origin": "generated",
+    "generatedAt": "2026-12-08",
+    "checkedAt": "2026-12-08",
+    "sourceUrl": "https://www.city.kawagoe.saitama.jp/kanko/k-spots/1011557/1011562.html",
+    "sourceTitle": "川越市 時の鐘",
+    "description": "川越の人々に時刻を知らせてきた鐘楼。現在の建物は1893年の大火の翌年に再建された。町のくらしと防火の工夫に注目しよう。",
+    "alt": "蔵造りの町並みと木造の鐘楼の風景イラスト",
+    "reviewNote": "公式資料の主要な特徴を目視で照合。建物の部材数・正確な景観や地形は未監修。生成イラストであり実写ではない。",
+    "rightsNote": "GPT Imagesによる独自生成。第三者の写真の転載なし。公開・商用印刷・再配布の最終確認前。",
+    "originalWidth": 760,
+    "originalHeight": 505,
+    "originalSha256": "25ca6c23f90eb4603fbe923938785d0d90d38d3d3eafb92dc15ab2b3429256b2",
+    "originalPath": "landmark-saitama-tokinokane/original.png",
+    "sourceSheet": "source-sheet.png",
+    "cropBox": [
+      0,
+      519,
+      760,
+      1024
+    ],
+    "version": "v0.1",
+    "thumb": {
+      "path": "atlas-art/landmark-saitama-tokinokane-thumb-a13093498955.webp",
+      "width": 320,
+      "height": 213,
+      "bytes": 17678,
+      "sha256": "a130934989556780ff8680d24b271e201b2e15141531fc8eabe6c423f142e3c3"
+    },
+    "detail": {
+      "path": "atlas-art/landmark-saitama-tokinokane-detail-c69f88c9a8bb.webp",
+      "width": 760,
+      "height": 505,
+      "bytes": 94452,
+      "sha256": "c69f88c9a8bb34cde865ab2254dfdfdf9951f81f903ba56cf3d6827ed125c1c6"
+    }
+  },
+  {
+    "appId": "todofuken",
+    "id": "landmark-saitama-nagatoro",
+    "name": "長瀞・岩畳",
+    "prefecture": "埼玉県",
+    "location": "長瀞町",
+    "status": "candidate",
+    "origin": "generated",
+    "generatedAt": "2026-12-08",
+    "checkedAt": "2026-12-08",
+    "sourceUrl": "https://www.nagatoro.gr.jp/spot/spotmeisho-2/",
+    "sourceTitle": "長瀞町観光協会 岩畳",
+    "description": "荒川のそばに結晶片岩が広がる。岩の層や川沿いの形を観察し、地形の成り立ちを考えよう。",
+    "alt": "荒川の青緑の水と平らな層状の岩、対岸の岩壁を描いた風景イラスト",
+    "reviewNote": "公式資料の主要な特徴を目視で照合。建物の部材数・正確な景観や地形は未監修。生成イラストであり実写ではない。",
+    "rightsNote": "GPT Imagesによる独自生成。第三者の写真の転載なし。公開・商用印刷・再配布の最終確認前。",
+    "originalWidth": 760,
+    "originalHeight": 505,
+    "originalSha256": "5bb2e96a49292008a2afb10d40e557fb3a7c02bb76fb441b3b6971443309aa3d",
+    "originalPath": "landmark-saitama-nagatoro/original.png",
+    "sourceSheet": "source-sheet.png",
+    "cropBox": [
+      776,
+      519,
+      1536,
+      1024
+    ],
+    "version": "v0.1",
+    "thumb": {
+      "path": "atlas-art/landmark-saitama-nagatoro-thumb-dbc62cbf5cd5.webp",
+      "width": 320,
+      "height": 213,
+      "bytes": 24646,
+      "sha256": "dbc62cbf5cd510a78931e5b726a1511112798025b8b31f0431c379e53e49fc08"
+    },
+    "detail": {
+      "path": "atlas-art/landmark-saitama-nagatoro-detail-fb5358e7718c.webp",
+      "width": 760,
+      "height": 505,
+      "bytes": 128220,
+      "sha256": "fb5358e7718c593b9d80fd6473abfe428b171ef003770e28a3ca4ec87f0cf5d1"
+    }
   }
 ]

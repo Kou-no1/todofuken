@@ -5,11 +5,12 @@ const entries=JSON.parse(await fs.readFile("src/data/journeyMedia.json","utf8"))
 const prefSource=await fs.readFile("src/data/prefectures.ts","utf8");
 const prefIds=new Set([...prefSource.matchAll(/"id": "([^"]+)"/g)].map(m=>m[1]));
 if(prefIds.size!==47||!Array.isArray(entries))throw Error("Invalid catalogue");
+const extraIds=new Set(JSON.parse(await fs.readFile("src/data/landmarkEntries.json","utf8")).map(r=>r.id));
 const files=new Set();const ids=new Set();
 const requireApproved=process.argv.includes("--require-approved");
 for(const e of entries){
   const m=/^(food|craft|place|specialty)-(.+)$/.exec(e.id);
-  if(!m||!prefIds.has(m[2])||ids.has(e.id)||(requireApproved?e.status!=="approved":!["candidate","approved"].includes(e.status))||e.id==="place-hiroshima"||e.origin!=="generated"||!e.alt||!e.reviewNote||!e.rightsNote||!/^https:\/\//.test(e.sourceUrl)||!/^\d{4}-\d{2}-\d{2}$/.test(e.generatedAt)||!/^\d{4}-\d{2}-\d{2}$/.test(e.checkedAt)||!/^[0-9a-f]{64}$/.test(e.originalSha256)||!Number.isInteger(e.originalWidth)||!Number.isInteger(e.originalHeight)||e.originalWidth<1||e.originalHeight<1)throw Error("Invalid metadata "+e.id);
+  if(!(m&&prefIds.has(m[2])||extraIds.has(e.id))||ids.has(e.id)||(requireApproved?e.status!=="approved":!["candidate","approved"].includes(e.status))||e.id==="place-hiroshima"||e.origin!=="generated"||!e.alt||!e.reviewNote||!e.rightsNote||!/^https:\/\//.test(e.sourceUrl)||!/^\d{4}-\d{2}-\d{2}$/.test(e.generatedAt)||!/^\d{4}-\d{2}-\d{2}$/.test(e.checkedAt)||!/^[0-9a-f]{64}$/.test(e.originalSha256)||!Number.isInteger(e.originalWidth)||!Number.isInteger(e.originalHeight)||e.originalWidth<1||e.originalHeight<1)throw Error("Invalid metadata "+e.id);
   ids.add(e.id);
   for(const k of ["thumb","detail"]){
     const v=e[k];if(!v||!new RegExp("^atlas-art/"+e.id+"-"+k+"-[0-9a-f]{12}\\.webp$").test(v.path)||files.has(v.path)||!Number.isInteger(v.width)||!Number.isInteger(v.height)||v.width<1||v.height<1||v.width>e.originalWidth||v.height>e.originalHeight||v.bytes<1||v.bytes>450000)throw Error("Invalid variant "+e.id+" "+k);
