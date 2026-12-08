@@ -14,6 +14,11 @@ try{for(const [width,height] of [[320,640],[390,844],[768,1024],[1440,900]]){
  assert.equal(await page.locator(".landmark-grid .landmark-card").count(),3);
  await page.locator('[data-landmark-id="landmark-aomori-oirase"]').click();
  assert.match(await page.locator(".landmark-detail").textContent(),/森林の環境/);
+ await page.locator(".landmark-detail img").scrollIntoViewIfNeeded();
+ await page.waitForFunction(()=>document.querySelector(".landmark-detail img")?.naturalWidth===762);
+ await page.locator(".landmark-detail .journey-art-expand").click();
+ await page.locator(".art-viewer[open]").waitFor();await page.keyboard.press("Escape");
+ await page.screenshot({path:`${out}/landmark-oirase-${width}.png`});
  await page.locator(".landmark-regions").getByRole("button",{name:"関東地方",exact:true}).click();
  assert.match(await page.locator(".landmark-result-count").textContent(),/21件/);
  await page.locator(".landmark-pref-filter button").filter({hasText:"群馬県"}).click();

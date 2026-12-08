@@ -20,11 +20,11 @@ describe("discovery gallery",()=>{
   it("registers only approved, local, valid artwork and keeps text fallback",()=>{
     expect(validateJourneyMedia(journeyMedia)).toEqual([]);
     expect(journeyMedia.every(m=>isKnownMediaId(m.id))).toBe(true);
-    expect(journeyMedia).toHaveLength(10);
-    expect(journeyMedia.filter(m=>m.id.startsWith("landmark-"))).toHaveLength(4);
+    expect(journeyMedia).toHaveLength(14);
+    expect(journeyMedia.filter(m=>m.id.startsWith("landmark-"))).toHaveLength(8);
     expect(journeyMedia.filter(m=>m.id.startsWith("food-"))).toHaveLength(4);
     expect(journeyMedia.filter(m=>m.id.startsWith("specialty-"))).toHaveLength(2);
-    expect(validateJourneyMedia(journeyMedia,true)).toHaveLength(10);
+    expect(validateJourneyMedia(journeyMedia,true)).toHaveLength(14);
     expect(mediaFor("specialty-hokkaido")?.originalWidth).toBe(627);
     expect(mediaFor("invalid")).toBeUndefined();
     const hash="a".repeat(64);
