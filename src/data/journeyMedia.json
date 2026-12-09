@@ -606,5 +606,35 @@
       "bytes": 116084,
       "sha256": "89e9824bc1ab4270cbd358b39ce090ea4d86b33fa0a6aee92115a12760fcce81"
     }
+  },
+  {
+    "id": "specialty-extra-aomori-apple",
+    "status": "candidate",
+    "origin": "generated",
+    "generatedAt": "2026-12-09",
+    "checkedAt": "2026-12-09",
+    "sourceUrl": "https://www.aomori-ringo.or.jp/variety/",
+    "sourceTitle": "青森県りんご対策協議会 りんごの品種",
+    "alt": "赤色と黄色のりんご、葉、果肉と種が見える縦半分のりんごを描いた水彩参考画",
+    "description": "りんごは品種によって果皮の色や形、食感や収穫時期が異なる。絵から色と断面の特徴を観察しよう。",
+    "reviewNote": "資料の赤色・黄色系のりんごの特徴に照らして目視確認した一般的なりんごの参考画。特定品種の同定や産地証明ではない。専門監修・公開承認前。",
+    "rightsNote": "GPT Imagesによる独自生成。第三者の写真の転載なし。販売・商用印刷・正式公開の承認前。",
+    "originalWidth": 1254,
+    "originalHeight": 1254,
+    "originalSha256": "75b0545754fa953d5c7788079c010898e5fb18876eb096d5bc4245f3990cc665",
+    "thumb": {
+      "path": "atlas-art/specialty-extra-aomori-apple-thumb-a8fff8cd0a4a.webp",
+      "width": 320,
+      "height": 320,
+      "bytes": 11902,
+      "sha256": "a8fff8cd0a4afe3f3e07d64de1eb7ce8edf424b82b318125377781577f40e3d2"
+    },
+    "detail": {
+      "path": "atlas-art/specialty-extra-aomori-apple-detail-d10d39413b34.webp",
+      "width": 960,
+      "height": 960,
+      "bytes": 93254,
+      "sha256": "d10d39413b34deed5203ac6b3c1e6c63a2dc73ad16cd72926deccc9ad70416b6"
+    }
   }
 ]

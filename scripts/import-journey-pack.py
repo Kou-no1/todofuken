@@ -24,20 +24,27 @@ def main():
     p.add_argument("pack",type=pathlib.Path)
     p.add_argument("--archive",type=pathlib.Path,help="Private path outside the repository")
     p.add_argument("--approve-id",action="append",default=[],help="Repeat only for independently reviewed assets")
+    p.add_argument("--candidate-id",action="append",default=[],help="Register a new preview candidate without approving public release; refuses existing IDs")
     p.add_argument("--review-note",default="")
     p.add_argument("--rights-note",default="")
     p.add_argument("--checked-at",default="")
     a=p.parse_args()
     approved=set(a.approve_id)
-    if approved:
-        require(a.archive and a.review_note.strip() and a.rights_note.strip() and a.checked_at,"Approval requires private archive, review note, rights note and date")
+    candidates=set(a.candidate_id)
+    require(not (approved & candidates),"An ID cannot be both candidate and approved")
+    selected=approved|candidates
+    if selected:
+        require(a.archive,"Registration requires a private archive outside the repository")
         archive=a.archive.resolve()
         require(archive!=ROOT and ROOT not in archive.parents,"Archive must be outside the repository")
+    if approved:
+        require(a.review_note.strip() and a.rights_note.strip() and a.checked_at,"Approval requires review note, rights note and date")
         approval_date=checked_date(a.checked_at)
     pref_ids=set(re.findall(r'"id": "([^"]+)"',(ROOT/"src/data/prefectures.ts").read_text(encoding="utf-8")))
     require(len(pref_ids)==47,"Expected 47 stable prefecture IDs")
-    extra_ids={r["id"] for r in json.loads((ROOT/"src/data/landmarkEntries.json").read_text(encoding="utf-8"))}
+    extra_ids={r["id"] for filename in ("landmarkEntries.json","regionalFoodEntries.json") for r in json.loads((ROOT/"src/data"/filename).read_text(encoding="utf-8"))}
     old=json.loads(MANIFEST.read_text(encoding="utf-8"))
+    require(not (candidates & {m["id"] for m in old}),"Candidate registration cannot replace an existing media ID")
     records=[];private_payloads=[];public_payloads=[];seen=set()
     with zipfile.ZipFile(a.pack) as z:
         infos=z.infolist(); names=[i.filename for i in infos]
@@ -69,22 +76,27 @@ def main():
                 require(0<len(raw)<=450000 and len(raw)==v["bytes"] and sha(raw)==v["sha256"] and name.endswith(v["sha256"][:12]+".webp"),"Variant checksum mismatch "+name)
                 verified_image(raw,"WEBP",(v["width"],v["height"]))
                 payloads.append((name,raw))
-                if id in approved: public_payloads.append((ROOT/"public"/v["path"],raw))
-            if id in approved:
-                require(approval_date>=checked_date(m["generatedAt"]),"Approval before generation")
-                m={**m,"status":"approved","checkedAt":a.checked_at,"reviewNote":a.review_note,"rightsNote":a.rights_note}
+                if id in selected: public_payloads.append((ROOT/"public"/v["path"],raw))
+            if id in selected:
+                if id in approved:
+                    require(approval_date>=checked_date(m["generatedAt"]),"Approval before generation")
+                    m={**m,"status":"approved","checkedAt":a.checked_at,"reviewNote":a.review_note,"rightsNote":a.rights_note,"approvalScope":"free-educational-reference-only"}
+                else:
+                    require(m.get("reviewNote","").strip() and m.get("rightsNote","").strip(),"Candidate requires documented source/visual/rights review")
+                    m={**m,"status":"candidate"}
+                    m.pop("approvalScope",None)
                 payloads.append(("metadata.json",(json.dumps(m,ensure_ascii=False,indent=2)+"\n").encode()))
                 private_payloads.extend((archive/id/m["originalSha256"]/name,raw) for name,raw in payloads)
                 records.append(m)
-    require(approved<=seen,"Approved IDs not in pack: "+str(approved-seen))
+    require(selected<=seen,"Selected IDs not in pack: "+str(selected-seen))
     print("Validated "+str(len(seen))+" draft(s): "+", ".join(sorted(seen)))
-    if not approved:
+    if not selected:
         print("Dry run; no files modified.")
         return
     # Check all destinations before writing; originals and variants are immutable.
     for dest,raw in private_payloads+public_payloads:
         require(not dest.exists() or sha(dest.read_bytes())==sha(raw) or dest.name=="metadata.json","Asset conflict "+str(dest))
-    new=[m for m in old if m["id"] not in approved]+records
+    new=[m for m in old if m["id"] not in selected]+records
     new_paths={v[k]["path"] for v in new for k in ("thumb","detail")}
     require(len(new_paths)==2*len(new),"Duplicate public path")
     for dest,raw in private_payloads+public_payloads:
@@ -98,5 +110,5 @@ def main():
             for k in ("thumb","detail"):
                 path=m[k]["path"]
                 if path not in new_paths and re.fullmatch(r"atlas-art/"+re.escape(m["id"])+r"-(thumb|detail)-[0-9a-f]{12}\.webp",path): (ROOT/"public"/path).unlink(missing_ok=True)
-    print("Registered "+str(len(records))+" reviewed items locally; commit/deploy separately.")
+    print("Registered "+str(len(candidates))+" candidate(s) and "+str(len(approved))+" approved item(s) locally. No Git commit or deployment performed.")
 if __name__=="__main__": main()

@@ -395,3 +395,6 @@ Batch 02の4題材・8WebPを候補版へ登録。ハッシュ・実寸・出典
 - `food-extra-miyazaki-hiyajiru` — 冷や汁（宮崎）：資料 https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/area/miyazaki.html。GPT Images生成・原画監修・採用承認は未実施。
 - `food-extra-kagoshima-keihan` — 鶏飯：資料 https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/area_stories/kagoshima.html。GPT Images生成・原画監修・採用承認は未実施。
 - `food-extra-okinawa-sataandagi` — サーターアンダーギー：資料 https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/area/okinawa.html。GPT Images生成・原画監修・採用承認は未実施。
+
+## Phase 4M：青森りんご（2026-12-09）
+`specialty-extra-aomori-apple` はGPT Imagesの独立原画1254×1254、320/960px WebPを新規candidate登録。青森県りんご対策協議会 https://www.aomori-ringo.or.jp/variety/ を参照し、赤・黄色系の外観・果肉と種を示す一般的な参考画として目視確認。品種や産地の証明ではない。原画SHA-256 75b0545754fa953d5c7788079c010898e5fb18876eb096d5bc4245f3990cc665。原画・ZIPはリポジトリ外。はらこ飯の出力は指定外の紹介ポスターだったため不採用。登録累計16題材（承認14、候補2）・32WebP。`npm run report:art -- --json` で376題材の素材状況・未制作優先一覧を出力。平和記念式典は別途監修対象。

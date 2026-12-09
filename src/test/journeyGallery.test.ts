@@ -20,11 +20,13 @@ describe("discovery gallery",()=>{
   it("registers only approved, local, valid artwork and keeps text fallback",()=>{
     expect(validateJourneyMedia(journeyMedia)).toEqual([]);
     expect(journeyMedia.every(m=>isKnownMediaId(m.id))).toBe(true);
-    expect(journeyMedia).toHaveLength(15);
+    expect(journeyMedia).toHaveLength(16);
     expect(journeyMedia.filter(m=>m.id.startsWith("landmark-"))).toHaveLength(8);
     expect(journeyMedia.filter(m=>m.id.startsWith("food-"))).toHaveLength(5);
-    expect(journeyMedia.filter(m=>m.id.startsWith("specialty-"))).toHaveLength(2);
-    expect(validateJourneyMedia(journeyMedia,true)).toEqual(["food-extra-gunma-yakimanju: approval metadata"]);
+    expect(journeyMedia.filter(m=>m.id.startsWith("specialty-"))).toHaveLength(3);
+    expect(validateJourneyMedia(journeyMedia,true)).toEqual(["food-extra-gunma-yakimanju: approval metadata","specialty-extra-aomori-apple: approval metadata"]);
+    expect(mediaFor("specialty-extra-aomori-apple")?.status).toBe("candidate");
+    expect(mediaFor("specialty-extra-aomori-apple")?.originalWidth).toBe(1254);
     expect(journeyMedia.filter(m=>m.status==="approved").every(m=>m.approvalScope==="free-educational-reference-only")).toBe(true);
     expect(mediaFor("food-extra-gunma-yakimanju")?.status).toBe("candidate");
     expect(mediaFor("specialty-hokkaido")?.originalWidth).toBe(627);

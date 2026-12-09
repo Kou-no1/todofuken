@@ -15,6 +15,15 @@ try{for(const [width,height] of [[320,640],[390,844],[768,1024],[1440,900]]){
  assert.match(await page.locator(".production-product-card").textContent(),/深谷ねぎ/);
  await page.locator(".gallery-query button").click();
  await page.screenshot({path:`${out}/specialty-${width}.png`});
+ await page.locator(".regional-food-illustrated").click();
+ assert.equal(await page.locator(".specialty-product-card").count(),3);
+ await page.locator(".regional-food-illustrated").click();
+ await page.locator("#specialty-search").fill("りんご（青森）");
+ const apple=page.locator('[data-regional-card="specialty-extra-aomori-apple"]');
+ assert.equal(await apple.count(),1);
+ await apple.locator("img").scrollIntoViewIfNeeded();
+ await page.waitForFunction(()=>document.querySelector('[data-regional-card="specialty-extra-aomori-apple"] img')?.naturalWidth===320);
+ await page.locator("#specialty-search").fill("");
  await page.locator(".production-tabs button").nth(2).click();
  assert.equal(await page.locator(".local-food-card").count(),94);
  await page.locator(".production-regions").getByRole("button",{name:"中部地方",exact:true}).click();

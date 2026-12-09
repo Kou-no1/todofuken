@@ -222,3 +222,6 @@ npm run generate:prefectures
 
 ## Phase 4L: 全47都道府県の基礎図鑑
 候補版の名所141、特産品141、郷土料理94（各県3＋3＋2＝376題材）、地理問題702。中国・四国／九州・沖縄に51題材追加。画像未制作分の台帳あり。公開版と既存保存データは変更しない。
+
+## Phase 4M：画像制作候補と素材管理
+青森のりんごの生成イラスト1点を追加（candidate、原画は別保管）。`npm run report:art` で名所・特産品・料理376題材の画像掲載数と不足を集計、`-- --json` で制作優先一覧を出力。`python scripts/import-journey-pack.py PACK.zip` は検証のみ。新規素材を候補として登録するときは `--candidate-id ID --archive PRIVATE_DIR` を指定。既存IDへの候補上書きは禁止。正式公開や販売承認は別途。旧学習記録・公開版は維持。
