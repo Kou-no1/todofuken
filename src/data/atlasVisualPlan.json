@@ -144,120 +144,144 @@
     "prefectureId": "ibaraki",
     "kind": "prefecture",
     "name": "茨城県",
-    "subject": "偕楽園",
-    "sourceUrl": "https://www.japan.travel/en/spot/1469/",
-    "brief": "茨城県の導入風景。偕楽園の実際の地域的特徴を一次資料で確認し、単一の自然な風景・観察場面として描く。離れた名所を一つの実景に合成しない。",
-    "aspect": "16:9"
+    "subject": "筑波山",
+    "sourceUrl": "https://www.ibarakiguide.jp/special/page001864.html",
+    "brief": "茨城県の導入風景。関東平野から男体山と女体山の二峰を望む。山の形、田園と山の関係を資料で照合。 地図・座標・文字はアプリ側で表示。原画は実際の写真の模写ではない独自イラスト。",
+    "aspect": "16:9",
+    "productionBatch": "kanto-01",
+    "sourceStatus": "existing-catalog-reference"
   },
   {
     "id": "capital-ibaraki",
     "prefectureId": "ibaraki",
     "kind": "capital",
     "name": "水戸市",
-    "subject": "水戸市",
-    "sourceUrl": "https://maps.gsi.go.jp/",
-    "brief": "茨城県の県庁所在地「水戸市」の都市景観または地域を特徴づける公共空間。実際の景観・自治体の公式資料を個別確認し、庁舎の外形を推測で描かない。座標や境界はアプリの正確な地図で別表示。",
-    "aspect": "4:3"
+    "subject": "偕楽園・好文亭",
+    "sourceUrl": "https://www.city.mito.lg.jp/page/6075.html",
+    "brief": "水戸市の県庁所在地の観察画。庭園内の好文亭と手入れされた植栽を一つの視点から描く。建築の階層・屋根・庭園の特徴を参照資料で照合。 地図・座標・文字はアプリ側で表示。原画は実際の写真の模写ではない独自イラスト。",
+    "aspect": "4:3",
+    "productionBatch": "kanto-01",
+    "sourceStatus": "official-scene-confirmed"
   },
   {
     "id": "prefecture-tochigi",
     "prefectureId": "tochigi",
     "kind": "prefecture",
     "name": "栃木県",
-    "subject": "日光東照宮",
-    "sourceUrl": "https://www.japan.travel/en/destinations/kanto/",
-    "brief": "栃木県の導入風景。日光東照宮の実際の地域的特徴を一次資料で確認し、単一の自然な風景・観察場面として描く。離れた名所を一つの実景に合成しない。",
-    "aspect": "16:9"
+    "subject": "華厳滝",
+    "sourceUrl": "https://www.nikko-kankou.org/spot/5",
+    "brief": "栃木県の導入風景。岩壁を落ちる滝と周囲の森林。実際の滝の姿を照合し、架空の多段滝や他の名所を加えない。 地図・座標・文字はアプリ側で表示。原画は実際の写真の模写ではない独自イラスト。",
+    "aspect": "16:9",
+    "productionBatch": "kanto-01",
+    "sourceStatus": "existing-catalog-reference"
   },
   {
     "id": "capital-tochigi",
     "prefectureId": "tochigi",
     "kind": "capital",
     "name": "宇都宮市",
-    "subject": "宇都宮市",
-    "sourceUrl": "https://maps.gsi.go.jp/",
-    "brief": "栃木県の県庁所在地「宇都宮市」の都市景観または地域を特徴づける公共空間。実際の景観・自治体の公式資料を個別確認し、庁舎の外形を推測で描かない。座標や境界はアプリの正確な地図で別表示。",
-    "aspect": "4:3"
+    "subject": "八幡山公園・宇都宮タワー",
+    "sourceUrl": "https://www.city.utsunomiya.lg.jp/citypromotion/kanko/meisho/1012681.html",
+    "brief": "宇都宮市の県庁所在地の観察画。緑の丘陵の公園と宇都宮タワーを実際の眺望に沿って描く。別の都市の塔と混同しない。 地図・座標・文字はアプリ側で表示。原画は実際の写真の模写ではない独自イラスト。",
+    "aspect": "4:3",
+    "productionBatch": "kanto-01",
+    "sourceStatus": "official-scene-confirmed"
   },
   {
     "id": "prefecture-gunma",
     "prefectureId": "gunma",
     "kind": "prefecture",
     "name": "群馬県",
-    "subject": "桐生八木節まつり",
-    "sourceUrl": "https://www.japan.travel/en/destinations/kanto/",
-    "brief": "群馬県の導入風景。桐生八木節まつりの実際の地域的特徴を一次資料で確認し、単一の自然な風景・観察場面として描く。離れた名所を一つの実景に合成しない。",
-    "aspect": "16:9"
+    "subject": "草津温泉・湯畑",
+    "sourceUrl": "https://kunishitei.bunka.go.jp/heritage/detail/401/00004000",
+    "brief": "群馬県の導入風景。木の湯樋、湯けむり、岩場と温泉街の関係を観察できる横長風景。既存詳細画の転載・拡大ではなく別構図の導入画。 地図・座標・文字はアプリ側で表示。原画は実際の写真の模写ではない独自イラスト。",
+    "aspect": "16:9",
+    "productionBatch": "kanto-01",
+    "sourceStatus": "existing-catalog-reference"
   },
   {
     "id": "capital-gunma",
     "prefectureId": "gunma",
     "kind": "capital",
     "name": "前橋市",
-    "subject": "前橋市",
-    "sourceUrl": "https://maps.gsi.go.jp/",
-    "brief": "群馬県の県庁所在地「前橋市」の都市景観または地域を特徴づける公共空間。実際の景観・自治体の公式資料を個別確認し、庁舎の外形を推測で描かない。座標や境界はアプリの正確な地図で別表示。",
-    "aspect": "4:3"
+    "subject": "前橋公園と利根川",
+    "sourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/kensetsu/koenkanrijimusho/shisetsu/2/35241.html",
+    "brief": "前橋市の県庁所在地の観察画。前橋公園の高台から利根川と遠くの山並みを眺める一場面。市街の別地点や県庁舎を無理に合成しない。 地図・座標・文字はアプリ側で表示。原画は実際の写真の模写ではない独自イラスト。",
+    "aspect": "4:3",
+    "productionBatch": "kanto-01",
+    "sourceStatus": "official-scene-confirmed"
   },
   {
     "id": "prefecture-saitama",
     "prefectureId": "saitama",
     "kind": "prefecture",
     "name": "埼玉県",
-    "subject": "秩父夜祭",
-    "sourceUrl": "https://www.japan.travel/en/destinations/kanto/",
-    "brief": "埼玉県の導入風景。秩父夜祭の実際の地域的特徴を一次資料で確認し、単一の自然な風景・観察場面として描く。離れた名所を一つの実景に合成しない。",
-    "aspect": "16:9"
+    "subject": "長瀞・岩畳",
+    "sourceUrl": "https://www.nagatoro.gr.jp/spot/spotmeisho-2/",
+    "brief": "埼玉県の導入風景。荒川と結晶片岩の岩畳、川岸の山並みを自然な一視点で描く。既存詳細画と異なる横長構図。 地図・座標・文字はアプリ側で表示。原画は実際の写真の模写ではない独自イラスト。",
+    "aspect": "16:9",
+    "productionBatch": "kanto-01",
+    "sourceStatus": "existing-catalog-reference"
   },
   {
     "id": "capital-saitama",
     "prefectureId": "saitama",
     "kind": "capital",
     "name": "さいたま市",
-    "subject": "さいたま市",
-    "sourceUrl": "https://maps.gsi.go.jp/",
-    "brief": "埼玉県の県庁所在地「さいたま市」の都市景観または地域を特徴づける公共空間。実際の景観・自治体の公式資料を個別確認し、庁舎の外形を推測で描かない。座標や境界はアプリの正確な地図で別表示。",
-    "aspect": "4:3"
+    "subject": "大宮公園",
+    "sourceUrl": "https://chocotabi-saitama.jp/spot/136642/",
+    "brief": "さいたま市の県庁所在地の観察画。桜とアカマツが特徴の大宮公園の散策風景。実際の園路・植生を照合し、他の神社や都市の建物を混ぜない。 地図・座標・文字はアプリ側で表示。原画は実際の写真の模写ではない独自イラスト。",
+    "aspect": "4:3",
+    "productionBatch": "kanto-01",
+    "sourceStatus": "official-scene-confirmed"
   },
   {
     "id": "prefecture-chiba",
     "prefectureId": "chiba",
     "kind": "prefecture",
     "name": "千葉県",
-    "subject": "成田山新勝寺",
-    "sourceUrl": "https://www.japan.travel/en/spot/1549/",
-    "brief": "千葉県の導入風景。成田山新勝寺の実際の地域的特徴を一次資料で確認し、単一の自然な風景・観察場面として描く。離れた名所を一つの実景に合成しない。",
-    "aspect": "16:9"
+    "subject": "犬吠埼灯台",
+    "sourceUrl": "https://www.mlit.go.jp/sogoseisaku/region/infratourism/infralist/chiba/index03.html",
+    "brief": "千葉県の導入風景。太平洋に面する岬と白い灯台、海岸の地形。灯台の外形と海岸を参照資料に合わせる。 地図・座標・文字はアプリ側で表示。原画は実際の写真の模写ではない独自イラスト。",
+    "aspect": "16:9",
+    "productionBatch": "kanto-01",
+    "sourceStatus": "existing-catalog-reference"
   },
   {
     "id": "capital-chiba",
     "prefectureId": "chiba",
     "kind": "capital",
     "name": "千葉市",
-    "subject": "千葉市",
-    "sourceUrl": "https://maps.gsi.go.jp/",
-    "brief": "千葉県の県庁所在地「千葉市」の都市景観または地域を特徴づける公共空間。実際の景観・自治体の公式資料を個別確認し、庁舎の外形を推測で描かない。座標や境界はアプリの正確な地図で別表示。",
-    "aspect": "4:3"
+    "subject": "千葉ポートタワーと港の公園",
+    "sourceUrl": "https://www.city.chiba.jp/faq/keizainosei/keizai/kanko/1129.html",
+    "brief": "千葉市の県庁所在地の観察画。千葉ポートタワーの鏡面外壁と海辺の広場を描く。施設資料で塔の独特の外形と現地からの見え方を照合。 地図・座標・文字はアプリ側で表示。原画は実際の写真の模写ではない独自イラスト。",
+    "aspect": "4:3",
+    "productionBatch": "kanto-01",
+    "sourceStatus": "official-scene-confirmed"
   },
   {
     "id": "prefecture-tokyo",
     "prefectureId": "tokyo",
     "kind": "prefecture",
     "name": "東京都",
-    "subject": "浅草",
-    "sourceUrl": "https://www.japan.travel/en/destinations/kanto/",
-    "brief": "東京都の導入風景。浅草の実際の地域的特徴を一次資料で確認し、単一の自然な風景・観察場面として描く。離れた名所を一つの実景に合成しない。",
-    "aspect": "16:9"
+    "subject": "高尾山の森林",
+    "sourceUrl": "https://www.kankyo.metro.tokyo.lg.jp/nature/natural_park/takaosankaisetsu",
+    "brief": "東京都の導入風景。東京都西部の森林と山道を見せる。都心のビル群は描き足さず、新宿の都市景観と対比できる自然画。 地図・座標・文字はアプリ側で表示。原画は実際の写真の模写ではない独自イラスト。",
+    "aspect": "16:9",
+    "productionBatch": "kanto-01",
+    "sourceStatus": "existing-catalog-reference"
   },
   {
     "id": "capital-tokyo",
     "prefectureId": "tokyo",
     "kind": "capital",
     "name": "新宿区",
-    "subject": "新宿区",
-    "sourceUrl": "https://maps.gsi.go.jp/",
-    "brief": "東京都の県庁所在地「新宿区」の都市景観または地域を特徴づける公共空間。実際の景観・自治体の公式資料を個別確認し、庁舎の外形を推測で描かない。座標や境界はアプリの正確な地図で別表示。",
-    "aspect": "4:3"
+    "subject": "新宿中央公園と都庁周辺",
+    "sourceUrl": "https://www.gotokyo.org/jp/spot/613/index.html",
+    "brief": "新宿区の県庁所在地の観察画。新宿中央公園の緑と東京都庁など西新宿の高層ビルを現地の単一視点に沿って描く。離れた東京タワーや浅草を合成しない。 地図・座標・文字はアプリ側で表示。原画は実際の写真の模写ではない独自イラスト。",
+    "aspect": "4:3",
+    "productionBatch": "kanto-01",
+    "sourceStatus": "official-scene-confirmed"
   },
   {
     "id": "prefecture-kanagawa",
@@ -266,18 +290,22 @@
     "name": "神奈川県",
     "subject": "鎌倉",
     "sourceUrl": "https://www.japan.travel/en/destinations/kanto/",
-    "brief": "神奈川県の導入風景。鎌倉の実際の地域的特徴を一次資料で確認し、単一の自然な風景・観察場面として描く。離れた名所を一つの実景に合成しない。",
-    "aspect": "16:9"
+    "brief": "神奈川県の導入風景。鎌倉の自然と歴史を感じる単一の寺社周辺風景。個別の史跡・建造物を特定して公式資料と照合するまで生成しない。 地図・座標・文字はアプリ側で表示。原画は実際の写真の模写ではない独自イラスト。",
+    "aspect": "16:9",
+    "productionBatch": "kanto-01",
+    "sourceStatus": "existing-catalog-reference"
   },
   {
     "id": "capital-kanagawa",
     "prefectureId": "kanagawa",
     "kind": "capital",
     "name": "横浜市",
-    "subject": "横浜市",
-    "sourceUrl": "https://maps.gsi.go.jp/",
-    "brief": "神奈川県の県庁所在地「横浜市」の都市景観または地域を特徴づける公共空間。実際の景観・自治体の公式資料を個別確認し、庁舎の外形を推測で描かない。座標や境界はアプリの正確な地図で別表示。",
-    "aspect": "4:3"
+    "subject": "横浜・みなとみらい21",
+    "sourceUrl": "https://www.welcome.city.yokohama.jp/spot/area/area03.php",
+    "brief": "横浜市の県庁所在地の観察画。横浜港に面したみなとみらいの街並みを、実際に成立する水辺からの単一視点で描く。近代的な高層建物と海辺を明瞭に。 地図・座標・文字はアプリ側で表示。原画は実際の写真の模写ではない独自イラスト。",
+    "aspect": "4:3",
+    "productionBatch": "kanto-01",
+    "sourceStatus": "official-scene-confirmed"
   },
   {
     "id": "prefecture-niigata",
@@ -664,9 +692,9 @@
     "prefectureId": "hiroshima",
     "kind": "prefecture",
     "name": "広島県",
-    "subject": "広島平和記念式典",
-    "sourceUrl": "https://www.japan.travel/en/destinations/chugoku/",
-    "brief": "広島県の導入風景。広島平和記念式典の実際の地域的特徴を一次資料で確認し、単一の自然な風景・観察場面として描く。離れた名所を一つの実景に合成しない。",
+    "subject": "尾道の町並み",
+    "sourceUrl": "https://www.japan.travel/en/destinations/chugoku/hiroshima/",
+    "brief": "広島県の導入風景。尾道の坂道と瀬戸内海の港町を、実際に成立する単一視点で観察する風景画。平和記念式典・被災の表現を装飾的なカバーに転用しない。",
     "aspect": "16:9"
   },
   {
