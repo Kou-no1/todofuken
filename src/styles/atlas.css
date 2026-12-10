@@ -250,3 +250,6 @@
 .atlas-print-observation>div{border:1px solid #8799a8;padding:8px;}
 @media(max-width:500px){.atlas-print-map{grid-template-columns:1fr}.atlas-print-map .atlas-map{height:200px}}
 @media print{.atlas-print-map{grid-template-columns:1fr .75fr;border-color:#444}.atlas-print-map .atlas-map{height:55mm;max-height:55mm}.atlas-print-map .atlas-shape{fill:#fff!important;stroke:#111!important;stroke-width:.8!important}.atlas-print-observation>div{border-color:#444;break-inside:avoid}.atlas-print-sample{padding:6mm!important}.atlas-print-sample p{margin:5px 0}.atlas-print-sample .atlas-write-line{height:9mm}.atlas-print-sample .atlas-write-tall{height:20mm}}
+
+.atlas-pref-preview-label{font-size:.72rem;font-weight:500;line-height:1.4;color:#435d70;text-align:center;overflow-wrap:anywhere;}
+.atlas-pref-visual .journey-art-thumb img{object-fit:contain;background:#f6f8fa;}
