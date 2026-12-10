@@ -10,6 +10,9 @@ const pref=rows(await read("src/data/prefectures.ts"),"export const prefectures"
 const reg=rows(await read("src/data/regionalStudy.ts"),"export const regionalStudy","\n];");
 const prod=rows(await read("src/data/productionStudy.ts"),"export const productionStudy","\n];");
 const place=rows(await read("src/data/journeyCatalog.ts"),"const placeRows","\n] as const;");
+const craft=rows(await read("src/data/journeyCatalog.ts"),"const craftRows","\n] as const;");
+const visualPlan=JSON.parse(await read("src/data/atlasVisualPlan.json"));
+const all=process.argv.includes("--all")||process.argv.includes("--prompts")||process.argv.includes("--require-complete");
 const extraFood=JSON.parse(await read("src/data/regionalFoodEntries.json"));
 const extraPlace=JSON.parse(await read("src/data/landmarkEntries.json"));
 const media=JSON.parse(await read("src/data/journeyMedia.json"));
@@ -19,11 +22,32 @@ for(const p of pref){
  const base=[{id:"place-"+p.id,kind:"place",name:place.find(r=>r.id===p.id).name},{id:"specialty-"+p.id,kind:"specialty",name:prod.find(r=>r.id===p.id).name},{id:"food-"+p.id,kind:"food",name:reg.find(r=>r.id===p.id).food}];
  for(const r of [...base,...extraPlace.filter(r=>r.prefectureId===p.id),...extraFood.filter(r=>r.prefectureId===p.id)])records.push({...r,prefectureId:p.id,prefecture:p.name,region:p.regionId});
 }
-const report=records.map(r=>{const m=byMedia.get(r.id);return {id:r.id,prefecture:r.prefecture,region:r.region,kind:r.kind,name:r.name,status:m?.status??(r.id==="place-hiroshima"?"separate-review":"missing"),originalWidth:m?.originalWidth??null,originalHeight:m?.originalHeight??null,sourceUrl:r.sourceUrl??m?.sourceUrl??null};});
+if(all){
+ for(const p of pref){const c=craft.find(r=>r.id===p.id);if(!c)throw Error("Missing craft "+p.id);records.push({id:"craft-"+p.id,kind:"craft",name:c.name,category:c.category,prefectureId:p.id,prefecture:p.name,region:p.regionId,sourceUrl:"https://kougeihin.jp/craft/"});}
+ for(const r of visualPlan){const p=pref.find(p=>p.id===r.prefectureId);if(!p)throw Error("Unknown prefecture "+r.id);records.push({...r,prefecture:p.name,region:p.regionId});}
+}
+const report=records.map(r=>{const m=byMedia.get(r.id);return {id:r.id,prefecture:r.prefecture,region:r.region,kind:r.kind,name:r.name,status:m?.status??(r.id==="place-hiroshima"?"separate-review":"missing"),originalWidth:m?.originalWidth??null,originalHeight:m?.originalHeight??null,sourceUrl:r.sourceUrl??m?.sourceUrl??(r.kind==="food"?"https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/":r.kind==="specialty"?"https://www.maff.go.jp/j/shokusan/gi_act/register/":r.kind==="place"?"https://www.japan.travel/en/destinations/":null),brief:r.brief??null,aspect:r.aspect??"4:3",subject:r.subject??r.name};});
 if(new Set(report.map(r=>r.id)).size!==report.length)throw Error("Duplicate catalog ID");
 const count=list=>({total:list.length,registered:list.filter(r=>r.status==="candidate"||r.status==="approved").length,approved:list.filter(r=>r.status==="approved").length,candidate:list.filter(r=>r.status==="candidate").length,missing:list.filter(r=>r.status==="missing").length,separateReview:list.filter(r=>r.status==="separate-review").length});
-const summary=Object.fromEntries(["place","specialty","food"].map(k=>[k,count(report.filter(r=>r.kind===k))]));
+const summary=Object.fromEntries((all?["place","specialty","food","craft","prefecture","capital","feature","theme"]:["place","specialty","food"]).map(k=>[k,count(report.filter(r=>r.kind===k))]));
 const missing=report.filter(r=>r.status==="missing");
-const priority=missing.map(r=>({...r,priority:report.some(x=>x.prefecture===r.prefecture&&["approved","candidate"].includes(x.status))?2:1})).sort((a,b)=>a.priority-b.priority);
-if(process.argv.includes("--json"))console.log(JSON.stringify({total:count(report),summary,queue:priority,records:report},null,2));
+const priority=missing.map(r=>({...r,priority:report.some(x=>x.prefecture===r.prefecture&&["approved","candidate"].includes(x.status))?2:1})).sort((a,b)=>a.priority-b.priority||a.prefecture.localeCompare(b.prefecture,"ja")||a.id.localeCompare(b.id));
+if(all&&report.length!==555)throw Error("Expected 555 current visual targets, got "+report.length);
+const styles={
+ place:"名所の特徴が読み取れる、自然な光と奥行きのある風景・建造物・文化の観察画。祭りは公式資料で衣装・道具・場面を確認。",
+ specialty:"特産品の全体と特徴的な断面または質感が分かる図鑑の静物画。品種・産地を画像だけで同定できるとしない。",
+ food:"器と料理全体が収まり、食材や盛り付けが読み取れる料理図鑑の精密な静物画。地方差を確認し調理手順は描かない。",
+ craft:"工芸品を単体で大きく描く。実際の素材、技法、色柄、形を資料で確認。ブランドロゴや文字の再現は避ける。",
+ prefecture:"地域への入口となる臨場感のある風景画。地図や境界、複数の別地点を一つの実景に合成しない。",
+ capital:"県庁所在地の都市景観・公共空間の観察画。建物の形や街並みは個別公式資料で確認。",
+ feature:"地形と暮らし・産業の関係が分かる観察画。流路・範囲・標高など地図上の事実は描き込まない。",
+ theme:"地形・農業・工業の代表的な学習場面を一枚の自然な構図で描く。統計や採点情報は画像に含めない。"
+};
+if(process.argv.includes("--prompts")){
+ console.log(JSON.stringify(priority.map(r=>({id:r.id,name:r.name,prefecture:r.prefecture,aspect:r.aspect,sourceCandidate:r.sourceUrl,reviewRequired:true,prompt:"GPT Images用・独自の教育図鑑原画。題材："+r.subject+"（"+r.prefecture+"）。"+(r.brief??styles[r.kind])+"。写実的で精細な博物画・地理図鑑風、自然な色と光、観察対象が明瞭、余計な装飾なし。文字・ラベル・画面UI・地図・ロゴ・透かしなし。構図 "+r.aspect+"、題材を切らず一枚の原画にする。生成前に個別の公式資料で外観を照合すること。実写や正確な地図と誤認させない。"})),null,2));
+}else if(process.argv.includes("--require-complete")){
+ const pending=report.filter(r=>r.status!=="approved"&&r.status!=="separate-review");
+ console.table(summary);console.log("Pending",pending.length,"Separate review",report.filter(r=>r.status==="separate-review").length);
+ if(pending.length)process.exitCode=1;
+}else if(process.argv.includes("--json"))console.log(JSON.stringify({total:count(report),summary,queue:priority,records:report},null,2));
 else{console.table(summary);console.log("Overall",count(report));console.log("Priority 1: prefectures with no illustrations",new Set(priority.filter(r=>r.priority===1).map(r=>r.prefecture)).size);}
