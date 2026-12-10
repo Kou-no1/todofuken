@@ -1,4 +1,5 @@
 import {useRef,useState} from "react";
+import {JourneyArt} from "./JourneyArt";
 import {prefectures} from "../../data/prefectures";
 import {regions} from "../../data/regions";
 import {capitalMapById,capitalMapPoints,CAPITAL_MAP_SOURCE} from "../../data/capitalMapPoints";
@@ -80,7 +81,7 @@ export function CapitalMapMode({initialRegion="all",initialMode="study"}:{initia
   {message&&<p role="status" className="atlas-notice">{message}</p>}
   {mode==="study"&&active?<div className="capital-study-layout">
    <CapitalMap ids={[active.id]} targetId={active.id} kind="pin" answer={null} study/>
-   <div><div className="capital-study-answer" aria-live="polite"><span>{active.prefecture.name}の県庁所在地</span><strong><Ruby name={active.prefecture.capital} kana={active.prefecture.capitalKana}/></strong></div>
+   <div><div className="capital-study-answer" aria-live="polite"><span>{active.prefecture.name}の県庁所在地</span><strong><Ruby name={active.prefecture.capital} kana={active.prefecture.capitalKana}/></strong></div><JourneyArt id={"capital-"+active.id}/>
     <div className="capital-study-list">{selection.map(p=><button type="button" key={p.id} aria-pressed={active.id===p.id} onClick={()=>setSelected(p.id)}><Ruby name={p.prefecture.name} kana={p.prefecture.kana}/></button>)}</div></div>
   </div>:mode!=="study"&&(questions.length===0?<div className="capital-map-start">
    <h3>{mode==="label"?"県名ラベルに挑戦":"位置ピンに挑戦"}</h3><p>{mode==="label"?"市区名を見て、対応する県の場所をA・B・Cから選ぼう。":"市区名を見て、庁舎付近に置かれたA・B・Cの点から位置を選ぼう。"}</p>
@@ -91,7 +92,7 @@ export function CapitalMapMode({initialRegion="all",initialMode="study"}:{initia
    <h3><Ruby name={target.prefecture.capital} kana={target.prefecture.capitalKana}/>は{mode==="label"?"どの県の場所？":"どの点の場所？"}</h3>
    <CapitalMap ids={question.choiceIds} targetId={target.id} kind={mode} answer={answer} onChoose={choose}/>
    <div className="capital-map-choices">{question.choiceIds.map((id,i)=><button type="button" key={id} disabled={answer!==null} className={answer!==null&&id===target.id?"correct":answer===i?"wrong":""} onClick={()=>choose(i)}><strong>{LETTERS[i]}</strong>{answer!==null?<span>{capitalMapById.get(id)?.prefecture.name}{id===target.id?" ✓":answer===i?" ×":""}</span>:<span>{mode==="label"?"この県":"この点"}</span>}</button>)}</div>
-   {answer!==null&&<div className="atlas-feedback" role="status"><strong>{answer===question.answerIndex?"正解！":"ここで覚えよう"}</strong><p>{target.prefecture.name} — {target.prefecture.capital}</p></div>}
+   {answer!==null&&<div className="atlas-feedback" role="status"><strong>{answer===question.answerIndex?"正解！":"ここで覚えよう"}</strong><p>{target.prefecture.name} — {target.prefecture.capital}</p><JourneyArt id={"capital-"+target.id}/></div>}
    {answer!==null&&<button type="button" className="atlas-primary" onClick={next}>{index===questions.length-1?"結果を見る":"次の問題"} →</button>}
   </div>:null)}
   <details className="capital-map-source"><summary>資料と学習記録について</summary><p>県庁所在地の緯度経度は公開されている代表座標を参照し、既存地図の変換を元のGeoJSONで再現して配置しています。庁舎位置の厳密な測量や最新の現地案内ではありません。3択の選択肢IDで採点し、画面上の距離では採点しません。県名ラベルと位置ピンの正解済み県は端末内に別々に保存します。</p><p><a href={CAPITAL_MAP_SOURCE.coordinatesUrl} target="_blank" rel="noreferrer">座標参照表</a>・<a href={CAPITAL_MAP_SOURCE.gsiUrl} target="_blank" rel="noreferrer">国土地理院の位置確認方法</a>・<a href={CAPITAL_MAP_SOURCE.projectionRun} target="_blank" rel="noreferrer">地図変換検証</a>（2026年12月8日参照）</p></details>
