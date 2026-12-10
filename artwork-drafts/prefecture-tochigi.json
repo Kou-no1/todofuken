@@ -2,7 +2,7 @@
   "appId": "todofuken",
   "id": "prefecture-tochigi",
   "name": "華厳滝",
-  "status": "prepared-candidate",
+  "status": "registered-candidate",
   "origin": "generated",
   "generatedAt": "2026-12-11",
   "checkedAt": "2026-12-11",
@@ -33,6 +33,6 @@
     "sha256": "6087b4cbb398ba4c782d38e86c8e84d1b2048d2f26c48590bef951c12a2d79cf"
   },
   "packFile": "todofuken_kanto_cover_batch02.zip",
-  "packStatus": "prepared-local-not-imported",
-  "registered": false
+  "packStatus": "registered-candidate",
+  "registered": true
 }

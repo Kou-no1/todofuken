@@ -2,7 +2,7 @@
   "appId": "todofuken",
   "id": "capital-ibaraki",
   "name": "偕楽園・好文亭",
-  "status": "prepared-candidate",
+  "status": "registered-candidate",
   "origin": "generated",
   "generatedAt": "2026-12-11",
   "checkedAt": "2026-12-11",
@@ -33,6 +33,6 @@
     "sha256": "c8fa9944ffdf2721121ee660dbff51deaabd0abbee5b1f3ffb01475c886aa8c3"
   },
   "packFile": "todofuken_kanto_cover_batch03.zip",
-  "packStatus": "prepared-local-not-imported",
-  "registered": false
+  "packStatus": "registered-candidate",
+  "registered": true
 }
