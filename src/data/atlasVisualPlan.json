@@ -288,9 +288,9 @@
     "prefectureId": "kanagawa",
     "kind": "prefecture",
     "name": "神奈川県",
-    "subject": "鎌倉",
-    "sourceUrl": "https://www.japan.travel/en/destinations/kanto/",
-    "brief": "神奈川県の導入風景。鎌倉の自然と歴史を感じる単一の寺社周辺風景。個別の史跡・建造物を特定して公式資料と照合するまで生成しない。 地図・座標・文字はアプリ側で表示。原画は実際の写真の模写ではない独自イラスト。",
+    "subject": "箱根・芦ノ湖",
+    "sourceUrl": "https://www.hakone.or.jp/6317",
+    "brief": "神奈川県の導入風景。箱根の芦ノ湖と周囲の山々を湖畔から見た自然な横長構図。公式資料と実際に成立する眺望を照合し、富士山や鳥居を画面映えのために移動・合成しない。地図・座標・文字はアプリ側で表示。独自の精細風景画。",
     "aspect": "16:9",
     "productionBatch": "kanto-01",
     "sourceStatus": "existing-catalog-reference"
