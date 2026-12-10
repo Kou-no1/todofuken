@@ -239,3 +239,14 @@
 .atlas-pref-visual .journey-art-thumb{margin:0;}
 .atlas-pref-visual .journey-art-thumb img{height:72px;object-fit:cover;}
 .atlas-pref-list button:focus-visible{outline:3px solid #a64810;outline-offset:2px;}
+
+.regional-sector:has(>.journey-art){display:grid;grid-template-columns:64px minmax(0,1fr);column-gap:10px;align-items:center;}
+.regional-sector:has(>.journey-art)>.journey-art{grid-row:1/3;margin:0;}
+.regional-sector:has(>.journey-art)>.journey-art img{height:54px;object-fit:cover;}
+.regional-sector:has(>.journey-art)>div:not(.regional-bar){display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px;font-size:.83rem;}
+.atlas-print-map{display:grid;grid-template-columns:1fr minmax(0,.75fr);align-items:center;gap:12px;border:1px solid #a8c1d2;border-radius:8px;padding:8px;margin:8px 0;}
+.atlas-print-map .atlas-map{height:210px;width:100%;min-height:0;}
+.atlas-print-observation{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.atlas-print-observation>div{border:1px solid #8799a8;padding:8px;}
+@media(max-width:500px){.atlas-print-map{grid-template-columns:1fr}.atlas-print-map .atlas-map{height:200px}}
+@media print{.atlas-print-map{grid-template-columns:1fr .75fr;border-color:#444}.atlas-print-map .atlas-map{height:55mm;max-height:55mm}.atlas-print-map .atlas-shape{fill:#fff!important;stroke:#111!important;stroke-width:.8!important}.atlas-print-observation>div{border-color:#444;break-inside:avoid}.atlas-print-sample{padding:6mm!important}.atlas-print-sample p{margin:5px 0}.atlas-print-sample .atlas-write-line{height:9mm}.atlas-print-sample .atlas-write-tall{height:20mm}}
