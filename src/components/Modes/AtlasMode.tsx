@@ -7,6 +7,7 @@ import "../../styles/atlas.css";
 import { AgricultureCompare, FoodJourney, PrefectureFeatures, RegionalSources } from "./RegionalStudy";
 import { journeyCounts, type JourneyCourse } from "../../utils/journeyMission";
 import { JourneyGallery } from "./JourneyGallery";
+import { JourneyArt } from "./JourneyArt";
 import { LandmarkExplorer, LandmarkSources } from "./LandmarkExplorer";
 import { ArtworkReview } from "./ArtworkReview";
 import { CapitalMapMode } from "./CapitalMapMode";
@@ -185,12 +186,12 @@ export function AtlasMode({ onHome, initialView = "atlas",initialOptions }: { on
           {active ? <div className="atlas-detail" aria-live="polite"><div className="atlas-kicker">{regionById.get(active.regionId)?.name}</div>
             <svg className="atlas-silhouette" viewBox={`${active.bbox.x-4} ${active.bbox.y-4} ${active.bbox.width+8} ${active.bbox.height+8}`} aria-hidden="true"><path d={active.path} /></svg>
             <h3><Ruby text={active.name} reading={active.kana}/></h3>
-            <p>県庁所在地：<strong><Ruby text={active.capital} reading={active.capitalKana}/></strong></p>
+            <JourneyArt id={"prefecture-"+active.id}/><p>県庁所在地：<strong><Ruby text={active.capital} reading={active.capitalKana}/></strong></p><JourneyArt id={"capital-"+active.id}/>
             {activeTopics.length > 0 && <div className="atlas-related">{activeTopics.map(t => <button key={t.id} type="button" onClick={() => {setCategory(t.category);setTopicId(t.id);switchView("themes");}}><Ruby text={t.title} reading={t.reading}/> をしらべる →</button>)}</div>}
             <PrefectureFeatures id={active.id} onCompare={()=>switchView("compare")} onTravel={kind=>{setJourneyCourse(kind);switchView("food");}} onProduction={()=>openRegionalFood("specialty",active.id)} onFoodAtlas={()=>openRegionalFood("food",active.id)} onLandmarks={openLandmarks}/>
             <span className="atlas-caption">✓ 図鑑で見た県</span>
           </div> : <p className="atlas-detail">地図や県名を押して、形と県庁所在地を見てみよう。</p>}
-          <div className="atlas-pref-list" aria-label="県名一覧">{listed.map(p => <button key={p.id} type="button" aria-pressed={selected === p.id} onClick={() => pick(p.id)}><Ruby text={p.name} reading={p.kana}/>{progress.visited.includes(p.id) && <span aria-label="見た">✓</span>}</button>)}</div>
+          <div className="atlas-pref-list" aria-label="県名一覧">{listed.map(p => <button key={p.id} type="button" aria-pressed={selected === p.id} onClick={() => pick(p.id)}><span className="atlas-pref-visual" aria-hidden="true"><svg className="atlas-pref-mini-map" viewBox={`${p.bbox.x-4} ${p.bbox.y-4} ${p.bbox.width+8} ${p.bbox.height+8}`}><path d={p.path}/></svg><JourneyArt id={"prefecture-"+p.id} variant="thumb" caption={false}/></span><Ruby text={p.name} reading={p.kana}/>{progress.visited.includes(p.id) && <span aria-label="見た">✓</span>}</button>)}</div>
         </div>
       </section>}
       {view === "themes" && <section className="atlas-layout">
@@ -202,7 +203,7 @@ export function AtlasMode({ onHome, initialView = "atlas",initialOptions }: { on
         </div>
         <div className="atlas-panel"><h2>発見カード</h2><p>まずは {layerTopics.length} 件の例を見てみよう。</p>
           <div className="atlas-topic-list">{layerTopics.map(t => <button key={t.id} type="button" aria-pressed={topic.id === t.id} onClick={() => setTopicId(t.id)}><Ruby text={t.title} reading={t.reading}/><span>→</span></button>)}</div>
-          <article className="atlas-detail" aria-live="polite"><h3><Ruby text={topic.title} reading={topic.reading}/></h3><p>{topic.summary}</p><p className="atlas-caption">出典：{topic.source.title}（{topic.source.checkedAt}確認）</p></article>
+          <article className="atlas-detail" aria-live="polite"><h3><Ruby text={topic.title} reading={topic.reading}/></h3><JourneyArt id={"theme-"+topic.id}/><p>{topic.summary}</p><p className="atlas-caption">出典：{topic.source.title}（{topic.source.checkedAt}確認）</p></article>
           <button type="button" className="atlas-primary" onClick={() => switchView("quiz")}>ミッションでたしかめる →</button>
         </div>
       </section>}
@@ -212,7 +213,7 @@ export function AtlasMode({ onHome, initialView = "atlas",initialOptions }: { on
         <><p className="atlas-kicker">MISSION {quizIndex+1} / {atlasTopics.length}</p><progress value={quizIndex} max={atlasTopics.length} aria-label="ミッションの進み具合"/><h2>{question.question}</h2>
           <div className="atlas-answers">{question.choices.map((choice, i) => <button key={choice} type="button" disabled={answer !== null}
             className={answer !== null && i === question.answerIndex ? "correct" : answer === i ? "incorrect" : ""} onClick={() => selectAnswer(i)}>{choice}{answer !== null && i === question.answerIndex ? " ✓ 正解" : answer === i ? " ×" : ""}</button>)}</div>
-          {answer !== null && <div className="atlas-feedback" role="status"><strong>{answer === question.answerIndex ? "正解！" : "ここでおぼえよう"}</strong><p>{question.summary}</p></div>}
+          {answer !== null && <div className="atlas-feedback" role="status"><strong>{answer === question.answerIndex ? "正解！" : "ここでおぼえよう"}</strong><p>{question.summary}</p><JourneyArt id={"theme-"+question.id}/></div>}
           {answer !== null && <button type="button" className="atlas-primary" onClick={nextQuestion}>{quizIndex === atlasTopics.length-1 ? "結果を見る" : "つぎの問題"} →</button>}
         </>}
       </section>}
