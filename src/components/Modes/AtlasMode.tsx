@@ -8,6 +8,7 @@ import { AgricultureCompare, FoodJourney, PrefectureFeatures, RegionalSources } 
 import { journeyCounts, type JourneyCourse } from "../../utils/journeyMission";
 import { JourneyGallery } from "./JourneyGallery";
 import { JourneyArt } from "./JourneyArt";
+import { PrefectureWorksheet } from "./PrefectureWorksheet";
 import { prefecturePreview } from "../../data/prefecturePreview";
 import { LandmarkExplorer, LandmarkSources } from "./LandmarkExplorer";
 import { ArtworkReview } from "./ArtworkReview";
@@ -21,7 +22,7 @@ import "../../styles/learning-pack-guide.css";
 import { LearningDashboard, LearningBackupPanel } from "./LearningDashboard";
 import type {AtlasLaunchOptions} from "../../data/learningRoutes";
 
-export type AtlasView = "atlas" | "themes" | "quiz" | "guide" | "compare" | "food" | "gallery" | "capital-map" | "geography-test" | "production" | "feature-map" | "song" | "learning" | "landmarks";
+export type AtlasView = "atlas" | "themes" | "quiz" | "guide" | "compare" | "food" | "gallery" | "capital-map" | "geography-test" | "production" | "feature-map" | "song" | "learning" | "landmarks" | "worksheet";
 type View = AtlasView;
 const views = [
   { id: "atlas", name: "47都道府県ずかん", desc: "名前・形・県庁所在地" },
@@ -189,12 +190,15 @@ export function AtlasMode({ onHome, initialView = "atlas",initialOptions }: { on
             <h3><Ruby text={active.name} reading={active.kana}/></h3>
             <JourneyArt id={"prefecture-"+active.id}/><p>県庁所在地：<strong><Ruby text={active.capital} reading={active.capitalKana}/></strong></p><JourneyArt id={"capital-"+active.id}/>
             {activeTopics.length > 0 && <div className="atlas-related">{activeTopics.map(t => <button key={t.id} type="button" onClick={() => {setCategory(t.category);setTopicId(t.id);switchView("themes");}}><Ruby text={t.title} reading={t.reading}/> をしらべる →</button>)}</div>}
+            <div className="atlas-options"><button type="button" onClick={()=>switchView("worksheet")}>この県の探究ワークをつくる</button></div>
             <PrefectureFeatures id={active.id} onCompare={()=>switchView("compare")} onTravel={kind=>{setJourneyCourse(kind);switchView("food");}} onProduction={()=>openRegionalFood("specialty",active.id)} onFoodAtlas={()=>openRegionalFood("food",active.id)} onLandmarks={openLandmarks}/>
             <span className="atlas-caption">✓ 図鑑で見た県</span>
           </div> : <p className="atlas-detail">地図や県名を押して、形と県庁所在地を見てみよう。</p>}
           <div className="atlas-pref-list" aria-label="県名一覧">{listed.map(p => {const preview=prefecturePreview(p.id);return <button key={p.id} type="button" aria-pressed={selected === p.id} onClick={() => pick(p.id)}><span className="atlas-pref-visual" aria-hidden="true"><svg className="atlas-pref-mini-map" viewBox={`${p.bbox.x-4} ${p.bbox.y-4} ${p.bbox.width+8} ${p.bbox.height+8}`}><path d={p.path}/></svg>{preview&&<JourneyArt id={preview.id} variant="thumb" caption={false}/>}</span><Ruby text={p.name} reading={p.kana}/>{preview&&<small className="atlas-pref-preview-label">{preview.name}{preview.status==="candidate"?"（制作候補）":""}</small>}{progress.visited.includes(p.id) && <span aria-label="見た">✓</span>}</button>;})}</div>
         </div>
       </section>}
+      {view === "worksheet" && active && <PrefectureWorksheet key={active.id} id={active.id} onBack={()=>switchView("atlas")}/>}
+      {view === "worksheet" && !active && <section className="atlas-panel"><button type="button" onClick={()=>switchView("atlas")}>県を選ぶ</button></section>}
       {view === "themes" && <section className="atlas-layout">
         <div className="atlas-panel"><h2>日本の特色をさがそう</h2>
           <div className="atlas-options">{atlasCategories.map(c => <button key={c.id} type="button" aria-pressed={category === c.id} onClick={() => selectCategory(c.id)}><Ruby text={c.label} reading={c.reading}/></button>)}</div>
