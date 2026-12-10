@@ -179,6 +179,31 @@ try {
       if(cover.media.status==="candidate")assert.match(await detail.locator("..").textContent(),/制作候補/);
       assert.ok(await page.locator(".atlas-body").evaluate(el=>el.scrollWidth<=el.clientWidth+1));
       await page.screenshot({path:`${out}/atlas-cover-${width}.png`});
+      // Worksheet uses the exact selected prefecture and never reveals the answer in the student sheet.
+      await page.getByRole("button",{name:"この県の探究ワークをつくる",exact:true}).click();
+      const sheet=page.locator(".prefecture-worksheet-page");
+      await sheet.waitFor();
+      assert.equal(await sheet.getAttribute("data-worksheet-id"),cover.media.id.slice("prefecture-".length));
+      assert.equal(await sheet.getAttribute("data-worksheet-mode"),"student");
+      assert.equal(await sheet.locator(".worksheet-map-answer").count(),0);
+      assert.equal(await sheet.locator(".worksheet-blank").count(),1);
+      assert.equal(await sheet.locator(".worksheet-topic-grid > div").count(),4);
+      assert.ok(await page.locator(".atlas-body").evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+      for(const img of await sheet.locator("img").all())await img.evaluate(el=>el.decode());
+      await page.emulateMedia({media:"print"});
+      assert.equal(await page.locator(".worksheet-controls").isVisible(),false);
+      assert.equal(await page.locator(".atlas-nav").isVisible(),false);
+      assert.equal(await sheet.isVisible(),true);
+      if(width===1024)await page.pdf({path:out+"/prefecture-worksheet-student.pdf",format:"A4",printBackground:true,preferCSSPageSize:true});
+      await page.emulateMedia({media:"screen"});
+      await page.getByRole("button",{name:"先生用・解説",exact:true}).click();
+      assert.equal(await sheet.getAttribute("data-worksheet-mode"),"teacher");
+      assert.equal(await sheet.locator(".worksheet-map-answer").count(),1);
+      assert.equal(await sheet.locator(".worksheet-blank").count(),0);
+      for(const img of await sheet.locator("img").all())await img.evaluate(el=>el.decode());
+      if(width===1024)await page.pdf({path:out+"/prefecture-worksheet-teacher.pdf",format:"A4",printBackground:true,preferCSSPageSize:true});
+      await page.getByRole("button",{name:"← 県図鑑へ戻る",exact:true}).click();
+      assert.equal(await page.locator(".atlas-detail").count(),1);
     }
     assert.deepEqual(errors,[]);
     console.log(`Atlas audit passed at width ${width}`);
