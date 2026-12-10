@@ -19,7 +19,7 @@ export function PrefectureProduction({id,onOpen}:{id:string;onOpen?:()=>void}){
    <ProductionSource id={id}/>
    <RegionalFoodDetails prefectureId={id} kind="specialty"/>
    <p>製造品出荷額等（2023年）：<strong>{formatIndustry(r.shipments,"shipments")}</strong></p>
-   {example&&<div className="production-local-example"><strong>{example.name}</strong><p>{example.summary}</p></div>}
+   {example&&<div className="production-local-example"><strong>{example.name}</strong><JourneyArt id={"industry-product-"+example.id}/><p>{example.summary}</p></div>}
    {onOpen&&<button type="button" onClick={onOpen}>産業・特産品をしらべる →</button>}
  </section>;
 }
@@ -75,7 +75,7 @@ export function ProductionStudy({initialId,onExplore,initialTab="specialty",init
    <h3>{region==="all"?"全国":"選んだ地方"}の順位表</h3>
    <div className="production-ranking">{sorted.map(r=><button type="button" key={r.id} disabled={slot==="a"?r.id===compare:r.id===selected} onClick={()=>pick(r.id)}><span className="production-rank-number">{industryRank(r.id,metric)}位</span><strong>{prefectureById.get(r.id)?.name}</strong><span>{formatIndustry(r[metric],metric)}</span><i aria-hidden="true" style={{width:r[metric]/nationwideMax*100+"%"}}/></button>)}</div>
    <h3>身近な工業製品の例</h3><p className="atlas-caption">個別の公的・地域資料で確認できた6地域を紹介。全国順位を示すものではありません。</p>
-   <div className="production-grid">{industryExamples.filter(e=>region==="all"||prefectureById.get(e.id)?.regionId===region).map(e=><article key={e.id} className="production-product-card"><p className="atlas-kicker">{prefectureById.get(e.id)?.name}</p><h3>{e.name}</h3><p>{e.summary}</p><button type="button" onClick={()=>onExplore(e.id)}>都道府県カード →</button></article>)}</div>
+   <div className="production-grid">{industryExamples.filter(e=>region==="all"||prefectureById.get(e.id)?.regionId===region).map(e=><article key={e.id} className="production-product-card"><p className="atlas-kicker">{prefectureById.get(e.id)?.name}</p><h3>{e.name}</h3><JourneyArt id={"industry-product-"+e.id}/><p>{e.summary}</p><button type="button" onClick={()=>onExplore(e.id)}>都道府県カード →</button></article>)}</div>
   </>}
   <details className="capital-map-source"><summary>資料・基準年・利用上の注意</summary><p><a href={GI_SOURCE.url} target="_blank" rel="noreferrer">{GI_SOURCE.title}</a>。地域名と産品名を学ぶための例示。GIのマーク・商品画像・ロゴは使用していません。</p>{productionStudy.filter(r=>!r.gi).map(r=><p key={r.id}><a href={specialtySource(r.id).url} target="_blank" rel="noreferrer">{specialtySource(r.id).title}</a></p>)}<p><a href={INDUSTRY_SOURCE.url} target="_blank" rel="noreferrer">{INDUSTRY_SOURCE.title}</a>。製造品出荷額等は2023年、従業者・事業所数は2024年6月1日。個人経営等を除く公表推計値。<a href={INDUSTRY_SOURCE.corrections} target="_blank" rel="noreferrer">統計表・訂正情報</a>。資料参照日2026年12月8日。</p>{industryExamples.map(e=><p key={e.id}><a href={e.url} target="_blank" rel="noreferrer">{e.title}</a></p>)}<h4>追加した特産品・郷土料理の資料</h4><ul>{extraRegionalFoods.map(r=><li key={r.id}>{r.name}：<a href={r.sourceUrl} target="_blank" rel="noreferrer">{r.sourceTitle}</a>（{r.checkedAt}）</li>)}</ul></details>
  </section>;
