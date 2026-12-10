@@ -1318,5 +1318,135 @@
     "sourceUrl": "https://www.pref.aichi.jp/soshiki/kigyo-jisedai/jigyougaiyou.html",
     "brief": "愛知県には自動車や部品をつくる企業が集まっています。たくさんの会社が関わり合ってものづくりを支えています。 学習対象の特徴を一枚の自然な場面で見せる。数値・正確な分布や位置はデータ表示と分離。",
     "aspect": "16:9"
+  },
+  {
+    "id": "industry-product-gunma",
+    "prefectureId": "gunma",
+    "kind": "industry-product",
+    "name": "自動車・部品（太田）",
+    "subject": "自動車・部品（太田）",
+    "sourceUrl": "https://www.ota-iparks.jp/tour_info/tour.html",
+    "brief": "自動車の組み立てや部品加工を担う会社がある。完成品と部品をつくる会社のつながりを調べよう。 代表的な工業製品または製造工程を高精細に描く。特定企業のロゴ、実在工場内部の推測、製品の型番は入れない。",
+    "aspect": "4:3"
+  },
+  {
+    "id": "industry-product-aichi",
+    "prefectureId": "aichi",
+    "kind": "industry-product",
+    "name": "自動車（豊田）",
+    "subject": "自動車（豊田）",
+    "sourceUrl": "https://www.pref.aichi.jp/soshiki/kigyo-jisedai/jigyougaiyou.html",
+    "brief": "自動車メーカーとさまざまな部品メーカーが集まる。多くの企業の分業によって製造が支えられる。 代表的な工業製品または製造工程を高精細に描く。特定企業のロゴ、実在工場内部の推測、製品の型番は入れない。",
+    "aspect": "4:3"
+  },
+  {
+    "id": "industry-product-shizuoka",
+    "prefectureId": "shizuoka",
+    "kind": "industry-product",
+    "name": "楽器（浜松）",
+    "subject": "楽器（浜松）",
+    "sourceUrl": "https://www.city.hamamatsu.shizuoka.jp/sangyoshinko/bike-furusato/index.html",
+    "brief": "ピアノや管楽器、電子楽器などがつくられている。音を生み出す仕組みや楽器の材料を調べよう。 代表的な工業製品または製造工程を高精細に描く。特定企業のロゴ、実在工場内部の推測、製品の型番は入れない。",
+    "aspect": "4:3"
+  },
+  {
+    "id": "industry-product-fukui",
+    "prefectureId": "fukui",
+    "kind": "industry-product",
+    "name": "眼鏡枠（鯖江）",
+    "subject": "眼鏡枠（鯖江）",
+    "sourceUrl": "https://www.pref.fukui.lg.jp/doc/about/industry.html",
+    "brief": "眼鏡の枠をつくる産業がある。使いやすさや強さ、加工技術の工夫を調べよう。 代表的な工業製品または製造工程を高精細に描く。特定企業のロゴ、実在工場内部の推測、製品の型番は入れない。",
+    "aspect": "4:3"
+  },
+  {
+    "id": "industry-product-hiroshima",
+    "prefectureId": "hiroshima",
+    "kind": "industry-product",
+    "name": "自動車関連製品（広島）",
+    "subject": "自動車関連製品（広島）",
+    "sourceUrl": "https://www.city.hiroshima.lg.jp/business/sangyo/1021496/1039158/index.html",
+    "brief": "自動車関連産業は広島市の主要な産業の一つ。部品をつくる会社と組み立て工場の関係を調べよう。 代表的な工業製品または製造工程を高精細に描く。特定企業のロゴ、実在工場内部の推測、製品の型番は入れない。",
+    "aspect": "4:3"
+  },
+  {
+    "id": "industry-product-ehime",
+    "prefectureId": "ehime",
+    "kind": "industry-product",
+    "name": "タオル（今治）",
+    "subject": "タオル（今治）",
+    "sourceUrl": "https://www.city.imabari.ehime.jp/sangyou/jibasan/",
+    "brief": "今治にはタオル工業の歴史がある。糸を織り、吸水性などを工夫した製品に仕上げる仕事を調べよう。 代表的な工業製品または製造工程を高精細に描く。特定企業のロゴ、実在工場内部の推測、製品の型番は入れない。",
+    "aspect": "4:3"
+  },
+  {
+    "id": "agri-sector-livestock",
+    "prefectureId": null,
+    "kind": "agri-sector",
+    "name": "畜産",
+    "subject": "畜産",
+    "sourceUrl": "https://www.maff.go.jp/j/wpaper/w_maff/r7/r7_h/trend/part1/chap3/c3_1_00.html",
+    "brief": "牛や豚などの家畜の飼育を表す自然な農場の一例。全国共通の分類を説明するイメージであり、特定県の写真・品目の順位ではない。",
+    "aspect": "4:3"
+  },
+  {
+    "id": "agri-sector-vegetable",
+    "prefectureId": null,
+    "kind": "agri-sector",
+    "name": "野菜",
+    "subject": "野菜",
+    "sourceUrl": "https://www.maff.go.jp/j/wpaper/w_maff/r7/r7_h/trend/part1/chap3/c3_1_00.html",
+    "brief": "葉物や根菜などの野菜を育てる畑の一例。全国共通の分類を説明するイメージであり、特定県の写真・品目の順位ではない。",
+    "aspect": "4:3"
+  },
+  {
+    "id": "agri-sector-rice",
+    "prefectureId": null,
+    "kind": "agri-sector",
+    "name": "米",
+    "subject": "米",
+    "sourceUrl": "https://www.maff.go.jp/j/wpaper/w_maff/r7/r7_h/trend/part1/chap3/c3_1_00.html",
+    "brief": "水田で実った稲と穂、米の生産の一例。全国共通の分類を説明するイメージであり、特定県の写真・品目の順位ではない。",
+    "aspect": "4:3"
+  },
+  {
+    "id": "agri-sector-fruit",
+    "prefectureId": null,
+    "kind": "agri-sector",
+    "name": "果実",
+    "subject": "果実",
+    "sourceUrl": "https://www.maff.go.jp/j/wpaper/w_maff/r7/r7_h/trend/part1/chap3/c3_1_00.html",
+    "brief": "果樹園で育つ果実の一例。全国共通の分類を説明するイメージであり、特定県の写真・品目の順位ではない。",
+    "aspect": "4:3"
+  },
+  {
+    "id": "agri-sector-flower",
+    "prefectureId": null,
+    "kind": "agri-sector",
+    "name": "花き",
+    "subject": "花き",
+    "sourceUrl": "https://www.maff.go.jp/j/wpaper/w_maff/r7/r7_h/trend/part1/chap3/c3_1_00.html",
+    "brief": "観賞用の花を栽培する施設や畑の一例。全国共通の分類を説明するイメージであり、特定県の写真・品目の順位ではない。",
+    "aspect": "4:3"
+  },
+  {
+    "id": "agri-sector-potato",
+    "prefectureId": null,
+    "kind": "agri-sector",
+    "name": "いも類",
+    "subject": "いも類",
+    "sourceUrl": "https://www.maff.go.jp/j/wpaper/w_maff/r7/r7_h/trend/part1/chap3/c3_1_00.html",
+    "brief": "畑で育ついも類の収穫物の一例。全国共通の分類を説明するイメージであり、特定県の写真・品目の順位ではない。",
+    "aspect": "4:3"
+  },
+  {
+    "id": "agri-sector-industrial-crop",
+    "prefectureId": null,
+    "kind": "agri-sector",
+    "name": "工芸農作物",
+    "subject": "工芸農作物",
+    "sourceUrl": "https://www.maff.go.jp/j/wpaper/w_maff/r7/r7_h/trend/part1/chap3/c3_1_00.html",
+    "brief": "茶など加工原料に用いる作物の栽培の一例。農業統計の分類を資料で確認。全国共通の分類を説明するイメージであり、特定県の写真・品目の順位ではない。",
+    "aspect": "4:3"
   }
 ]
