@@ -156,6 +156,30 @@ try {
     assert.equal(await page.locator(".art-viewer[open]").count(),0);
     await page.getByRole("button",{name:"画像を消す"}).click();
     assert.equal(await page.locator(".art-review-result").count(),0);
+    // Exercise real registered cover artwork after the earlier progress assertions.
+    const cover=await page.evaluate(async()=>{
+      const {journeyMedia}=await import("/src/data/journeyMedia.ts");
+      const {prefectureById}=await import("/src/data/prefectures.ts");
+      const m=journeyMedia.find(row=>row.id.startsWith("prefecture-"));
+      return m?{name:prefectureById.get(m.id.slice("prefecture-".length))?.name,media:m}:null;
+    });
+    if(cover){
+      await page.getByRole("button",{name:"← ホーム",exact:true}).click();
+      await page.locator(".atlas-shortcut").click();
+      const card=page.locator(".atlas-pref-list button").filter({hasText:cover.name});
+      const thumb=card.locator('img[src$="'+cover.media.thumb.path+'"]');
+      await thumb.scrollIntoViewIfNeeded();
+      await thumb.evaluate(img=>img.decode());
+      assert.deepEqual(await thumb.evaluate(img=>[img.naturalWidth,img.naturalHeight]),[cover.media.thumb.width,cover.media.thumb.height]);
+      await card.click();
+      const detail=page.locator('.atlas-detail img[src$="'+cover.media.detail.path+'"]');
+      await detail.scrollIntoViewIfNeeded();
+      await detail.evaluate(img=>img.decode());
+      assert.deepEqual(await detail.evaluate(img=>[img.naturalWidth,img.naturalHeight]),[cover.media.detail.width,cover.media.detail.height]);
+      if(cover.media.status==="candidate")assert.match(await detail.locator("..").textContent(),/制作候補/);
+      assert.ok(await page.locator(".atlas-body").evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+      await page.screenshot({path:`${out}/atlas-cover-${width}.png`});
+    }
     assert.deepEqual(errors,[]);
     console.log(`Atlas audit passed at width ${width}`);
     await context.close();
