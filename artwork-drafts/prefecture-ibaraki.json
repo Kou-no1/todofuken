@@ -2,7 +2,7 @@
   "appId": "todofuken",
   "id": "prefecture-ibaraki",
   "name": "筑波山",
-  "status": "prepared-candidate",
+  "status": "registered-candidate",
   "origin": "generated",
   "generatedAt": "2026-12-10",
   "checkedAt": "2026-12-10",
@@ -14,7 +14,7 @@
   "originalHeight": 941,
   "originalSha256": "20f0c7556d4563a125d858bda6a329c5301fc5f7b33beb9090d9573e2395ec68",
   "packFile": "todofuken_kanto_cover_batch01.zip",
-  "packStatus": "prepared-local-not-imported",
+  "packStatus": "imported-to-candidate-branch",
   "thumb": {
     "path": "atlas-art/prefecture-ibaraki-thumb-1b032a46feef.webp",
     "width": 320,
@@ -29,6 +29,6 @@
     "bytes": 152802,
     "sha256": "b7ba731695837851063f40fad172d1c9e0748b74f9d808d9683e797bcb5bfd7b"
   },
-  "registered": false,
+  "registered": true,
   "productionBatch": "kanto-01"
 }
