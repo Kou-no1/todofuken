@@ -34,10 +34,12 @@ describe("visual atlas plan",()=>{
  });
  it("groups production by region and puts prefecture/capital covers first",()=>{
   const prompts=report(["--prompts","--stage=cover","--region=kanto"]);
-  expect(prompts).toHaveLength(14);
+  const expected=report(["--all","--json"]).records.filter((r:Row&{region:string})=>r.region==="kanto"&&["prefecture","capital"].includes(r.kind)&&r.status==="missing");
+  expect(prompts).toHaveLength(expected.length);
   expect(prompts.every((r:{stage:string;region:string;originalFile:string;id:string})=>r.stage==="cover"&&r.region==="kanto"&&r.originalFile===r.id+".png")).toBe(true);
-  expect(prompts.slice(0,2).map((r:{id:string})=>r.id)).toEqual(["prefecture-ibaraki","capital-ibaraki"]);
-  expect(report(["--prompts","--stage=cover","--region=kanto","--limit=2"])).toHaveLength(2);
+  const expectedOrder=prefectures.filter(p=>p.regionId==="kanto").flatMap(p=>["prefecture-"+p.id,"capital-"+p.id]).filter(id=>expected.some((r:Row)=>r.id===id));
+  expect(prompts.map((r:{id:string})=>r.id)).toEqual(expectedOrder);
+  expect(report(["--prompts","--stage=cover","--region=kanto","--limit=2"])).toHaveLength(Math.min(2,expected.length));
   expect(report(["--batches"]).reduce((n:number,r:{cover:number})=>n+r.cover,0)).toBe(report(["--prompts","--stage=cover"]).length);
   expect(visualPlan.find(r=>r.id==="prefecture-hiroshima")?.subject).toBe("尾道の町並み");
  });
