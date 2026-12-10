@@ -1,3 +1,4 @@
+/// <reference types="node" />
 import {execFileSync,spawnSync} from "node:child_process";
 import {describe,it,expect} from "vitest";
 import visualPlan from "./atlasVisualPlan.json";
