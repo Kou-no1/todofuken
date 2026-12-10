@@ -1,0 +1,38 @@
+{
+  "appId": "todofuken",
+  "id": "capital-ibaraki",
+  "name": "偕楽園・好文亭",
+  "status": "prepared-candidate",
+  "origin": "generated",
+  "generatedAt": "2026-12-11",
+  "checkedAt": "2026-12-11",
+  "sourceUrl": "https://ibaraki-kairakuen.jp/kairakuen/",
+  "sourceTitle": "日本三名園 偕楽園本園・好文亭",
+  "description": "水戸市の代表的な歴史的庭園と梅の花を結びつける県庁所在地の独自参考画。",
+  "alt": "紅白の梅が咲く庭園と木造の好文亭、茅葺きの奥御殿を描いたイラスト",
+  "reviewNote": "公式資料で木造二層三階の本体・柿葺き屋根・平屋の茅葺き奥御殿を確認。生成画は梅の花と建築の特徴を示す参考画。正確な外観、建物の配置、庭園の視点・植物形態の専門監修は未実施。文字・UIなし。",
+  "rightsNote": "GPT Imagesによる独自生成の参考画。第三者写真の転載なし。正式公開・販売・印刷原本の承認は未実施。",
+  "originalWidth": 1448,
+  "originalHeight": 1086,
+  "originalSha256": "92354e36c87dceca619f6886b3a6a5c9f7e5d3b0e134be2476ebc82ff71be496",
+  "originalPath": "private-artwork/capital-ibaraki/original.png",
+  "version": "v0.1",
+  "productionBatch": "kanto-01",
+  "thumb": {
+    "path": "atlas-art/capital-ibaraki-thumb-f01c85f47b98.webp",
+    "width": 320,
+    "height": 240,
+    "bytes": 33650,
+    "sha256": "f01c85f47b98585c15eb66ab291915c71589ab5d967af12592e0ce5a3e8ea072"
+  },
+  "detail": {
+    "path": "atlas-art/capital-ibaraki-detail-c8fa9944ffdf.webp",
+    "width": 960,
+    "height": 720,
+    "bytes": 283286,
+    "sha256": "c8fa9944ffdf2721121ee660dbff51deaabd0abbee5b1f3ffb01475c886aa8c3"
+  },
+  "packFile": "todofuken_kanto_cover_batch03.zip",
+  "packStatus": "prepared-local-not-imported",
+  "registered": false
+}
