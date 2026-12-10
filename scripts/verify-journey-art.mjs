@@ -5,7 +5,7 @@ const entries=JSON.parse(await fs.readFile("src/data/journeyMedia.json","utf8"))
 const prefSource=await fs.readFile("src/data/prefectures.ts","utf8");
 const prefIds=new Set([...prefSource.matchAll(/"id": "([^"]+)"/g)].map(m=>m[1]));
 if(prefIds.size!==47||!Array.isArray(entries))throw Error("Invalid catalogue");
-const extraIds=new Set([...JSON.parse(await fs.readFile("src/data/landmarkEntries.json","utf8")),...JSON.parse(await fs.readFile("src/data/regionalFoodEntries.json","utf8"))].map(r=>r.id));
+const extraIds=new Set([...JSON.parse(await fs.readFile("src/data/atlasVisualPlan.json","utf8")),...JSON.parse(await fs.readFile("src/data/landmarkEntries.json","utf8")),...JSON.parse(await fs.readFile("src/data/regionalFoodEntries.json","utf8"))].map(r=>r.id));
 const files=new Set();const ids=new Set();
 const requireApproved=process.argv.includes("--require-approved");
 for(const e of entries){
