@@ -7,6 +7,9 @@ import "../../styles/atlas.css";
 import { AgricultureCompare, FoodJourney, PrefectureFeatures, RegionalSources } from "./RegionalStudy";
 import { journeyCounts, type JourneyCourse } from "../../utils/journeyMission";
 import { JourneyGallery } from "./JourneyGallery";
+import { JourneyArt } from "./JourneyArt";
+import { PrefectureWorksheet } from "./PrefectureWorksheet";
+import { prefecturePreview } from "../../data/prefecturePreview";
 import { LandmarkExplorer, LandmarkSources } from "./LandmarkExplorer";
 import { ArtworkReview } from "./ArtworkReview";
 import { CapitalMapMode } from "./CapitalMapMode";
@@ -17,8 +20,9 @@ import { SongPractice } from "./SongPractice";
 import { LearningPackGuide } from "./LearningPackGuide";
 import "../../styles/learning-pack-guide.css";
 import { LearningDashboard, LearningBackupPanel } from "./LearningDashboard";
+import type {AtlasLaunchOptions} from "../../data/learningRoutes";
 
-export type AtlasView = "atlas" | "themes" | "quiz" | "guide" | "compare" | "food" | "gallery" | "capital-map" | "geography-test" | "production" | "feature-map" | "song" | "learning" | "landmarks";
+export type AtlasView = "atlas" | "themes" | "quiz" | "guide" | "compare" | "food" | "gallery" | "capital-map" | "geography-test" | "production" | "feature-map" | "song" | "learning" | "landmarks" | "worksheet";
 type View = AtlasView;
 const views = [
   { id: "atlas", name: "47都道府県ずかん", desc: "名前・形・県庁所在地" },
@@ -29,11 +33,11 @@ const views = [
   { id: "gallery", name: "発見カード図鑑", desc: "141種類を自由にしらべる" },
   { id: "capital-map", name: "県庁所在地の地図", desc: "市区名・位置ピン" },
   { id: "geography-test", name: "総合地理テスト", desc: "10・30・50問と苦手の復習" },
-  { id: "production", name: "産業・特産品", desc: "47県の産品・工業統計" },
+  { id: "production", name: "産業・特産品", desc: "特産品・郷土料理・工業統計" },
   { id: "feature-map", name: "地形・工業地域マップ", desc: "山・川・平野・工業地域" },
   { id: "song", name: "歌でおぼえる", desc: "音源と47県の地図" },
   { id: "learning", name: "学習のきろく", desc: "分野・地方ごとにふりかえる" },
-  { id: "landmarks", name: "名所・文化をめぐる", desc: "61題材の図鑑と探究" }
+  { id: "landmarks", name: "名所・文化をめぐる", desc: "47県・141題材の図鑑と探究" }
 ] as const;
 
 function Ruby({ text, reading }: { text: string; reading: string }) {
@@ -56,8 +60,9 @@ function AtlasMap({ region, selected, highlighted, onPick }: {
   </svg>;
 }
 
-export function AtlasMode({ onHome, initialView = "atlas" }: { onHome: () => void; initialView?: View }) {
+export function AtlasMode({ onHome, initialView = "atlas",initialOptions }: { onHome: () => void; initialView?: View;initialOptions?:AtlasLaunchOptions }) {
   const [view, setView] = useState<View>(initialView);
+  const [launchOptions,setLaunchOptions]=useState(initialOptions);
   const [region, setRegion] = useState("all");
   const [selected, setSelected] = useState<string>();
   const [landmarkScope,setLandmarkScope]=useState<{prefectureId?:string;landmarkId?:string}>({});
@@ -98,11 +103,13 @@ export function AtlasMode({ onHome, initialView = "atlas" }: { onHome: () => voi
     persist(addAtlasProgress(progressRef.current, "visited", id));
   };
   const switchView = (next: View) => {
+    if(next!==view)setLaunchOptions(undefined);
     if(next==="landmarks")setLandmarkScope({});
     setView(next);
     headingRef.current?.focus();
   };
-  const openLandmarks=(prefectureId?:string,landmarkId?:string)=>{setLandmarkScope({prefectureId,landmarkId});setView("landmarks");headingRef.current?.focus();};
+  const openRegionalFood=(tab:"specialty"|"food",prefectureId?:string)=>{setLaunchOptions({industryTab:tab,foodPrefectureId:prefectureId});setView("production");headingRef.current?.focus();};
+  const openLandmarks=(prefectureId?:string,landmarkId?:string)=>{setLaunchOptions(undefined);setLandmarkScope({prefectureId,landmarkId});setView("landmarks");headingRef.current?.focus();};
   const selectCategory = (next: AtlasCategory) => {
     setCategory(next);
     setTopicId(atlasTopics.find(t => t.category === next)!.id);
@@ -181,14 +188,17 @@ export function AtlasMode({ onHome, initialView = "atlas" }: { onHome: () => voi
           {active ? <div className="atlas-detail" aria-live="polite"><div className="atlas-kicker">{regionById.get(active.regionId)?.name}</div>
             <svg className="atlas-silhouette" viewBox={`${active.bbox.x-4} ${active.bbox.y-4} ${active.bbox.width+8} ${active.bbox.height+8}`} aria-hidden="true"><path d={active.path} /></svg>
             <h3><Ruby text={active.name} reading={active.kana}/></h3>
-            <p>県庁所在地：<strong><Ruby text={active.capital} reading={active.capitalKana}/></strong></p>
+            <JourneyArt id={"prefecture-"+active.id}/><p>県庁所在地：<strong><Ruby text={active.capital} reading={active.capitalKana}/></strong></p><JourneyArt id={"capital-"+active.id}/>
             {activeTopics.length > 0 && <div className="atlas-related">{activeTopics.map(t => <button key={t.id} type="button" onClick={() => {setCategory(t.category);setTopicId(t.id);switchView("themes");}}><Ruby text={t.title} reading={t.reading}/> をしらべる →</button>)}</div>}
-            <PrefectureFeatures id={active.id} onCompare={()=>switchView("compare")} onTravel={kind=>{setJourneyCourse(kind);switchView("food");}} onProduction={()=>switchView("production")} onLandmarks={openLandmarks}/>
+            <div className="atlas-options"><button type="button" onClick={()=>switchView("worksheet")}>この県の探究ワークをつくる</button></div>
+            <PrefectureFeatures id={active.id} onCompare={()=>switchView("compare")} onTravel={kind=>{setJourneyCourse(kind);switchView("food");}} onProduction={()=>openRegionalFood("specialty",active.id)} onFoodAtlas={()=>openRegionalFood("food",active.id)} onLandmarks={openLandmarks}/>
             <span className="atlas-caption">✓ 図鑑で見た県</span>
           </div> : <p className="atlas-detail">地図や県名を押して、形と県庁所在地を見てみよう。</p>}
-          <div className="atlas-pref-list" aria-label="県名一覧">{listed.map(p => <button key={p.id} type="button" aria-pressed={selected === p.id} onClick={() => pick(p.id)}><Ruby text={p.name} reading={p.kana}/>{progress.visited.includes(p.id) && <span aria-label="見た">✓</span>}</button>)}</div>
+          <div className="atlas-pref-list" aria-label="県名一覧">{listed.map(p => {const preview=prefecturePreview(p.id);return <button key={p.id} type="button" aria-pressed={selected === p.id} onClick={() => pick(p.id)}><span className="atlas-pref-visual" aria-hidden="true"><svg className="atlas-pref-mini-map" viewBox={`${p.bbox.x-4} ${p.bbox.y-4} ${p.bbox.width+8} ${p.bbox.height+8}`}><path d={p.path}/></svg>{preview&&<JourneyArt id={preview.id} variant="thumb" caption={false}/>}</span><Ruby text={p.name} reading={p.kana}/>{preview&&<small className="atlas-pref-preview-label">{preview.name}{preview.status==="candidate"?"（制作候補）":""}</small>}{progress.visited.includes(p.id) && <span aria-label="見た">✓</span>}</button>;})}</div>
         </div>
       </section>}
+      {view === "worksheet" && active && <PrefectureWorksheet key={active.id} id={active.id} onBack={()=>switchView("atlas")}/>}
+      {view === "worksheet" && !active && <section className="atlas-panel"><button type="button" onClick={()=>switchView("atlas")}>県を選ぶ</button></section>}
       {view === "themes" && <section className="atlas-layout">
         <div className="atlas-panel"><h2>日本の特色をさがそう</h2>
           <div className="atlas-options">{atlasCategories.map(c => <button key={c.id} type="button" aria-pressed={category === c.id} onClick={() => selectCategory(c.id)}><Ruby text={c.label} reading={c.reading}/></button>)}</div>
@@ -198,7 +208,7 @@ export function AtlasMode({ onHome, initialView = "atlas" }: { onHome: () => voi
         </div>
         <div className="atlas-panel"><h2>発見カード</h2><p>まずは {layerTopics.length} 件の例を見てみよう。</p>
           <div className="atlas-topic-list">{layerTopics.map(t => <button key={t.id} type="button" aria-pressed={topic.id === t.id} onClick={() => setTopicId(t.id)}><Ruby text={t.title} reading={t.reading}/><span>→</span></button>)}</div>
-          <article className="atlas-detail" aria-live="polite"><h3><Ruby text={topic.title} reading={topic.reading}/></h3><p>{topic.summary}</p><p className="atlas-caption">出典：{topic.source.title}（{topic.source.checkedAt}確認）</p></article>
+          <article className="atlas-detail" aria-live="polite"><h3><Ruby text={topic.title} reading={topic.reading}/></h3><JourneyArt id={"theme-"+topic.id}/><p>{topic.summary}</p><p className="atlas-caption">出典：{topic.source.title}（{topic.source.checkedAt}確認）</p></article>
           <button type="button" className="atlas-primary" onClick={() => switchView("quiz")}>ミッションでたしかめる →</button>
         </div>
       </section>}
@@ -208,17 +218,17 @@ export function AtlasMode({ onHome, initialView = "atlas" }: { onHome: () => voi
         <><p className="atlas-kicker">MISSION {quizIndex+1} / {atlasTopics.length}</p><progress value={quizIndex} max={atlasTopics.length} aria-label="ミッションの進み具合"/><h2>{question.question}</h2>
           <div className="atlas-answers">{question.choices.map((choice, i) => <button key={choice} type="button" disabled={answer !== null}
             className={answer !== null && i === question.answerIndex ? "correct" : answer === i ? "incorrect" : ""} onClick={() => selectAnswer(i)}>{choice}{answer !== null && i === question.answerIndex ? " ✓ 正解" : answer === i ? " ×" : ""}</button>)}</div>
-          {answer !== null && <div className="atlas-feedback" role="status"><strong>{answer === question.answerIndex ? "正解！" : "ここでおぼえよう"}</strong><p>{question.summary}</p></div>}
+          {answer !== null && <div className="atlas-feedback" role="status"><strong>{answer === question.answerIndex ? "正解！" : "ここでおぼえよう"}</strong><p>{question.summary}</p><JourneyArt id={"theme-"+question.id}/></div>}
           {answer !== null && <button type="button" className="atlas-primary" onClick={nextQuestion}>{quizIndex === atlasTopics.length-1 ? "結果を見る" : "つぎの問題"} →</button>}
         </>}
       </section>}
       {view === "compare" && <AgricultureCompare initialId={selected}/>}
       {view === "food" && <FoodJourney initialCourse={journeyCourse} solved={progress.solved} onSolve={id=>{persist(addAtlasProgress(progressRef.current,"solved",id));}} onExplore={id=>{setRegion("all");pick(id);switchView("atlas");}}/>}
-      {view === "gallery" && <JourneyGallery onLandmarks={()=>openLandmarks()} solved={progress.solved} onExplore={id=>{setRegion("all");pick(id);switchView("atlas");}} onTravel={kind=>{setJourneyCourse(kind);switchView("food");}}/>}
-      {view === "capital-map" && <CapitalMapMode/>}
-      {view === "geography-test" && <GeographyTest/>}
-      {view === "production" && <ProductionStudy initialId={selected} onExplore={id=>{setRegion("all");pick(id);switchView("atlas");}}/>}
-      {view === "feature-map" && <FeatureMapStudy/>}
+      {view === "gallery" && <JourneyGallery onFoodAtlas={()=>openRegionalFood("food")} onLandmarks={()=>openLandmarks()} solved={progress.solved} onExplore={id=>{setRegion("all");pick(id);switchView("atlas");}} onTravel={kind=>{setJourneyCourse(kind);switchView("food");}}/>}
+      {view === "capital-map" && <CapitalMapMode initialMode={launchOptions?.capitalMode}/>}
+      {view === "geography-test" && <GeographyTest initialCategory={launchOptions?.geoCategory} initialCount={launchOptions?.geoCount}/>}
+      {view === "production" && <ProductionStudy initialTab={launchOptions?.industryTab} initialPrefectureId={launchOptions?.foodPrefectureId} initialId={selected} onExplore={id=>{setRegion("all");pick(id);switchView("atlas");}}/>}
+      {view === "feature-map" && <FeatureMapStudy initialKind={launchOptions?.featureKind}/>}
       {view === "song" && <SongPractice/>}
       {view === "learning" && <LearningDashboard onNavigate={switchView} onHome={onHome}/>}
       {view === "landmarks" && <LandmarkExplorer key={(landmarkScope.prefectureId??"all")+":"+(landmarkScope.landmarkId??"")} initialPrefectureId={landmarkScope.prefectureId} initialLandmarkId={landmarkScope.landmarkId} onExplore={id=>{setRegion("all");pick(id);switchView("atlas");}}/>}
@@ -231,7 +241,7 @@ export function AtlasMode({ onHome, initialView = "atlas" }: { onHome: () => voi
         <LearningBackupPanel onRestored={()=>{const next=mergeAtlasProgress(progressRef.current,loadAtlasProgress());progressRef.current=next;setProgress(next);}}/>
         <LearningPackGuide onNavigate={switchView}/>
         <h3>紙とデジタルの連動・無料見本</h3><p>下の1枚を印刷して、テーマ地図と合わせて学べます。紙だけで取り組めるよう、先生・保護者が読み上げるヒントも記載しています。</p>
-        <div className="atlas-print-sample"><p className="atlas-kicker">まなびたね 学習パックシリーズ / 無料見本 v0.1</p><h2>日本の特色 発見シート</h2><p>地図帳や「日本地図ずかん」のテーマ地図を使おう。</p><p>1. 富士山がまたがる2つの県は？</p><div className="atlas-write-line"/><p>2. 琵琶湖がある県は？</p><div className="atlas-write-line"/><p>3. 津軽地方のりんごづくりを紹介した県は？</p><div className="atlas-write-line"/><p>4. 県境や地形とくらしの関係について、気づいたことを書こう。</p><div className="atlas-write-line atlas-write-tall"/><details><summary>保護者・先生用の答えとヒント</summary><p>1. 山梨県・静岡県　2. 滋賀県　3. 青森県。4は理由や気づきを自由に記述。ヒント：地図帳で山と湖、県境の位置を確認し、身近な産地表示も見てみましょう。</p></details></div>
+        <div className="atlas-print-sample"><p className="atlas-kicker">まなびたね 学習パックシリーズ / 無料見本 v0.1</p><h2>日本の特色 発見シート</h2><p>地図帳や「日本地図ずかん」のテーマ地図を使おう。</p><div className="atlas-print-map"><AtlasMap region="all"/><div><strong>地図に書きこもう</strong><p>富士山に△、琵琶湖に○、青森県に斜線を入れてみよう。</p><p className="atlas-caption">学習用簡略地図。一部の離島は省略しています。</p></div></div><p>1. 富士山がまたがる2つの県は？</p><div className="atlas-write-line"/><p>2. 琵琶湖がある県は？</p><div className="atlas-write-line"/><p>3. 津軽地方のりんごづくりを紹介した県は？</p><div className="atlas-write-line"/><p>4. 県境や地形とくらしの関係について、気づいたことを書こう。</p><div className="atlas-print-observation"><div><strong>見つけた地形・場所</strong><div className="atlas-write-tall"/></div><div><strong>くらし・産業とのつながり</strong><div className="atlas-write-tall"/></div></div><details><summary>保護者・先生用の答えとヒント</summary><p>1. 山梨県・静岡県　2. 滋賀県　3. 青森県。4は理由や気づきを自由に記述。ヒント：地図帳で山と湖、県境の位置を確認し、身近な産地表示も見てみましょう。</p></details></div>
         <button type="button" className="atlas-primary" onClick={() => window.print()}>無料見本を印刷</button>
         <h3>出典・地図について</h3><p>都道府県境界は既存アプリの学習用簡略データを再利用しています。テーマ地図は公的資料から選んだ代表例で、全国の統計や分布図ではありません。</p><ul>{atlasTopics.map(t => <li key={t.id}><a href={t.source.url} target="_blank" rel="noreferrer">{t.source.title}</a>（{t.source.checkedAt}確認）</li>)}</ul>
         <RegionalSources/>

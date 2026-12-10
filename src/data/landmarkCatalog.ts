@@ -1,9 +1,10 @@
 import raw from "./landmarkEntries.json";
 import {placeRecords,type JourneyRecord} from "./journeyCatalog";
-import {prefectureById} from "./prefectures";
+import {prefectures,prefectureById} from "./prefectures";
 export type LandmarkRecord=JourneyRecord & {area?:string;observe?:string};
 export const extraLandmarks=raw as LandmarkRecord[];
-export const landmarkRecords:readonly LandmarkRecord[]=[...placeRecords,...extraLandmarks];
+// Prefecture order groups its original stamp record and two extension records together.
+export const landmarkRecords:readonly LandmarkRecord[]=prefectures.flatMap(p=>[...placeRecords.filter(r=>r.prefectureId===p.id),...extraLandmarks.filter(r=>r.prefectureId===p.id)]);
 export const landmarkById=new Map(landmarkRecords.map(r=>[r.id,r]));
 export function landmarksForPrefecture(id:string){return landmarkRecords.filter(r=>r.prefectureId===id);}
 export type LandmarkFilter={region:string;prefectureId:string;category:string;query:string};

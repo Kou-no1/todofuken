@@ -17,15 +17,18 @@ describe("discovery gallery",()=>{
     expect(journeyById.get("food-gunma")?.sourceUrl).toContain("32_1_gunma.html");
     expect(new Set(["place-ibaraki","place-ishikawa","place-okayama"].map(id=>journeyById.get(id)?.sourceUrl)).size).toBe(3);
   });
-  it("registers only approved, local, valid artwork and keeps text fallback",()=>{
+  it("registers valid local artwork, distinguishes approval and keeps text fallback",()=>{
     expect(validateJourneyMedia(journeyMedia)).toEqual([]);
     expect(journeyMedia.every(m=>isKnownMediaId(m.id))).toBe(true);
-    expect(journeyMedia).toHaveLength(14);
-    expect(journeyMedia.filter(m=>m.id.startsWith("landmark-"))).toHaveLength(8);
-    expect(journeyMedia.filter(m=>m.id.startsWith("food-"))).toHaveLength(4);
-    expect(journeyMedia.filter(m=>m.id.startsWith("specialty-"))).toHaveLength(2);
-    expect(validateJourneyMedia(journeyMedia,true)).toEqual([]);
-    expect(journeyMedia.every(m=>m.approvalScope==="free-educational-reference-only")).toBe(true);
+    // The initial 16 IDs must remain available, but the catalogue grows as artwork is registered.
+    const baseline=["specialty-hokkaido","specialty-yamagata","food-hokkaido","food-chiba","food-gunma","food-tokyo","landmark-gunma-kusatsu","landmark-gunma-tomioka","landmark-saitama-tokinokane","landmark-saitama-nagatoro","landmark-hokkaido-otaru","landmark-hokkaido-furano","landmark-aomori-hirosaki","landmark-aomori-oirase","food-extra-gunma-yakimanju","specialty-extra-aomori-apple"];
+    expect(baseline.every(id=>Boolean(mediaFor(id)))).toBe(true);
+    expect(new Set(journeyMedia.map(m=>m.id)).size).toBe(journeyMedia.length);
+    expect(validateJourneyMedia(journeyMedia,true).sort()).toEqual(journeyMedia.filter(m=>m.status==="candidate").map(m=>m.id+": approval metadata").sort());
+    expect(["approved","candidate"]).toContain(mediaFor("specialty-extra-aomori-apple")?.status);
+    expect(mediaFor("specialty-extra-aomori-apple")?.originalWidth).toBe(1254);
+    expect(journeyMedia.filter(m=>m.status==="approved").every(m=>m.approvalScope==="free-educational-reference-only")).toBe(true);
+    expect(["approved","candidate"]).toContain(mediaFor("food-extra-gunma-yakimanju")?.status);
     expect(mediaFor("specialty-hokkaido")?.originalWidth).toBe(627);
     expect(mediaFor("invalid")).toBeUndefined();
     const hash="a".repeat(64);

@@ -7,7 +7,23 @@ try{for(const [width,height] of [[320,640],[390,844],[768,1024],[1440,900]]){
  page.on("pageerror",e=>errors.push(e.message));
  await page.goto(process.env.APP_URL??"http://127.0.0.1:5174/");await dismissOnboarding(page);
  await page.locator('[data-view="landmarks"]').click();await page.locator(".landmark-explorer").waitFor();
- assert.match(await page.locator(".landmark-result-count").textContent(),/93件/);
+ assert.match(await page.locator(".landmark-result-count").textContent(),/141件/);
+ assert.equal(await page.locator(".landmark-pref-filter").count(),0);
+ await page.locator(".landmark-pref-toggle").click();
+ assert.equal(await page.locator(".landmark-pref-filter button").count(),48);
+ await page.locator(".landmark-pref-toggle").click();
+ await page.locator(".landmark-illustrated-toggle").click();
+ assert.match(await page.locator(".landmark-result-count").textContent(),/8件/);
+ await page.locator(".landmark-illustrated-toggle").click();
+ for(const [region,count,pref,name,id] of [["近畿地方",21,"京都府","金閣寺","landmark-kyoto-kinkaku"],["中国・四国地方",27,"広島県","厳島神社","landmark-hiroshima-itsukushima"],["九州・沖縄地方",24,"沖縄県","美ら海水族館","landmark-okinawa-churaumi"]]){
+  await page.locator(".landmark-regions").getByRole("button",{name:region,exact:true}).click();
+  assert.match(await page.locator(".landmark-result-count").textContent(),new RegExp(count+"件"));
+  await page.locator(".landmark-pref-filter button").filter({hasText:pref}).click();
+  assert.equal(await page.locator(".landmark-grid .landmark-card").count(),3);
+  await page.locator(`[data-landmark-id="${id}"]`).click();
+  assert.match(await page.locator(".landmark-detail").textContent(),new RegExp(name));
+  assert.match(await page.locator(".landmark-detail").textContent(),/探究ミッション/);
+ }
  await page.locator(".landmark-regions").getByRole("button",{name:"中部地方",exact:true}).click();
  assert.match(await page.locator(".landmark-result-count").textContent(),/27件/);
  await page.locator(".landmark-pref-filter button").filter({hasText:"長野県"}).click();

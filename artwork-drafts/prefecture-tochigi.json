@@ -1,0 +1,38 @@
+{
+  "appId": "todofuken",
+  "id": "prefecture-tochigi",
+  "name": "華厳滝",
+  "status": "registered-candidate",
+  "origin": "generated",
+  "generatedAt": "2026-12-11",
+  "checkedAt": "2026-12-11",
+  "sourceUrl": "https://www.nikko-kankou.org/spot/5",
+  "sourceTitle": "日光市公式観光サイト 日光旅ナビ 華厳滝",
+  "description": "岩壁を一気に落ちる主瀑と周囲の紅葉の森林を結びつける栃木県の導入用参考画。",
+  "alt": "紅葉の森に囲まれた岩壁を白い滝が流れ落ちる華厳滝のイラスト",
+  "reviewNote": "日光市公式観光サイトの主瀑・岩壁・周囲の小滝の説明と生成画を目視照合。画面UI・文字なし。正確な岩壁の形・撮影地点・季節の植生・水量の再現は未監修。正式公開・販売前の個別監修が必要。",
+  "rightsNote": "GPT Imagesによる独自生成の参考画。第三者写真の転載・模写なし。無料アプリ候補素材。正式公開・販売・商用印刷の承認は未実施。",
+  "originalWidth": 1672,
+  "originalHeight": 941,
+  "originalSha256": "128afc640c34d1fe6e8bd4b5ed5162998385ffeb56f22e958a28bb96b56bdddd",
+  "originalPath": "private-artwork/prefecture-tochigi/original.png",
+  "version": "v0.1",
+  "productionBatch": "kanto-01",
+  "thumb": {
+    "path": "atlas-art/prefecture-tochigi-thumb-7aacc92de9c3.webp",
+    "width": 320,
+    "height": 180,
+    "bytes": 22598,
+    "sha256": "7aacc92de9c3dcf60a00618896678f9bd482241d461d008e22b90b180982d203"
+  },
+  "detail": {
+    "path": "atlas-art/prefecture-tochigi-detail-6087b4cbb398.webp",
+    "width": 960,
+    "height": 540,
+    "bytes": 223006,
+    "sha256": "6087b4cbb398ba4c782d38e86c8e84d1b2048d2f26c48590bef951c12a2d79cf"
+  },
+  "packFile": "todofuken_kanto_cover_batch02.zip",
+  "packStatus": "registered-candidate",
+  "registered": true
+}

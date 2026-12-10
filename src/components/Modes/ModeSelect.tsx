@@ -10,6 +10,8 @@ import { prefectures, JAPAN_BBOX } from "../../data/prefectures";
 import { getRegionColor } from "../../data/regionColors";
 import { JourneyArt } from "./JourneyArt";
 import type { AtlasView } from "./AtlasMode";
+import type {AtlasLaunchOptions,RouteTarget} from "../../data/learningRoutes";
+import {GradeLearningGuide} from "./GradeLearningGuide";
 import "../../styles/flagship-home.css";
 
 type ModeCardProps = {
@@ -36,7 +38,7 @@ type ModeSelectProps = {
   onDaily: () => void;
   onReview: () => void;
   onHandwriting: () => void;
-  onAtlas: (view?: AtlasView) => void;
+  onAtlas: (view?: AtlasView, options?:AtlasLaunchOptions) => void;
   onAdultGuide: () => void;
 };
 
@@ -188,6 +190,7 @@ export function ModeSelect({
   const isLaunchLockedRef = useRef(false);
   const onboardingStartRef = useRef<HTMLButtonElement | null>(null);
   const puzzleHeadingRef = useRef<HTMLHeadingElement | null>(null);
+  const exploreHeadingRef=useRef<HTMLHeadingElement|null>(null);
   const atlasProgress = loadAtlasProgress();
   const discovery = journeyCounts(atlasProgress.solved);
   const visited = new Set(atlasProgress.visited);
@@ -241,15 +244,7 @@ export function ModeSelect({
     };
   }, []);
 
-  useEffect(() => {
-    try {
-      if (window.localStorage.getItem(ONBOARDING_SEEN_KEY) !== "1") {
-        setShowOnboarding(true);
-      }
-    } catch {
-      setShowOnboarding(true);
-    }
-  }, []);
+  // The grade guide is visible immediately. Puzzle help remains available on demand.
 
   useEffect(() => {
     if (!showOnboarding) {
@@ -273,14 +268,22 @@ export function ModeSelect({
     setShowOnboarding(false);
   };
 
+  const launchRoute=(target:RouteTarget)=>{
+    if(target.kind==="atlas")startLaunch("grade-"+target.view,()=>onAtlas(target.view,target.options));
+    else if(target.kind==="region-learn")startLaunch("grade-region",onRegionLearn);
+    else if(target.kind==="daily")startLaunch("grade-daily",onDaily);
+    else if(target.kind==="handwriting")startLaunch("grade-writing",onHandwriting);
+  };
+  const freeLearning=()=>{exploreHeadingRef.current?.focus({preventScroll:true});exploreHeadingRef.current?.scrollIntoView({block:"start",behavior:"instant"});};
   return (
     <main className="home-screen flagship-home">
       {showOnboarding ? <OnboardingOverlay onClose={closeOnboarding} startButtonRef={onboardingStartRef} /> : null}
       <div className="flagship-content">
       <header className="flagship-topbar">
         <div className="flagship-brand"><span>まなびたね</span><small>地球探検シリーズ</small></div>
-        <button type="button" className="flagship-help" onClick={() => setShowOnboarding(true)}>遊び方をもう一回</button>
+        <button type="button" className="flagship-help" onClick={() => setShowOnboarding(true)}>遊び方を見る</button>
       </header>
+      <GradeLearningGuide onLaunch={launchRoute} onFree={freeLearning} disabled={launchingMode!==null}/>
       <section className="flagship-hero" aria-labelledby="home-title">
         <div className="flagship-hero-copy">
           <p className="flagship-eyebrow">JAPAN DISCOVERY ATLAS</p>
@@ -302,7 +305,7 @@ export function ModeSelect({
         </div>
       </section>
       <section className="flagship-section" aria-labelledby="flagship-explore-title">
-        <div className="flagship-section-title"><p>EXPLORE JAPAN</p><h2 id="flagship-explore-title">何を学ぶ？</h2><span>大きなカードを押すと、すぐに始められるよ。</span></div>
+        <div className="flagship-section-title"><p>EXPLORE JAPAN</p><h2 id="flagship-explore-title" ref={exploreHeadingRef} tabIndex={-1}>何を学ぶ？</h2><span>大きなカードを押すと、すぐに始められるよ。</span></div>
         <div className="flagship-destinations">
           <button type="button" className="home-destination destination-puzzle" data-view="puzzle" disabled={launchingMode!==null} onClick={jumpToPuzzle}>
             <span className="destination-visual" aria-hidden="true"><svg viewBox="0 0 160 96"><g transform="translate(0 -1)"><path d="M12 12h39v13c0 9 16 9 16 0V12h35v29H88c-9 0-9 16 0 16h14v28H67V73c0-9-16-9-16 0v12H12V57h12c9 0 9-16 0-16H12z" fill="currentColor" opacity=".92"/><path d="M117 12h31v29h-10c-9 0-9 16 0 16h10v28h-31V57h-10c-9 0-9-16 0-16h10z" fill="currentColor" opacity=".45"/></g></svg></span>
@@ -335,7 +338,7 @@ export function ModeSelect({
           <button type="button" data-view="quiz" disabled={launchingMode!==null} onClick={()=>startLaunch("quiz",()=>onAtlas("quiz"))}><span className="secondary-visual" aria-hidden="true">問</span><span><strong>地理ミッション</strong><small>学んだことを確かめる</small></span><span aria-hidden="true">→</span></button>
           <button type="button" data-view="capital-map" disabled={launchingMode!==null} onClick={()=>startLaunch("capital-map",()=>onAtlas("capital-map"))}><span className="secondary-visual" aria-hidden="true">都</span><span><strong>県庁所在地の地図</strong><small>市区名と位置を学ぶ</small></span><span aria-hidden="true">→</span></button>
           <button type="button" data-view="feature-map" disabled={launchingMode!==null} onClick={()=>startLaunch("feature-map",()=>onAtlas("feature-map"))}><span className="secondary-visual" aria-hidden="true">山</span><span><strong>地形・工業地域マップ</strong><small>山・川・平野・工業地域</small></span><span aria-hidden="true">→</span></button>
-          <button type="button" data-view="landmarks" disabled={launchingMode!==null} onClick={()=>startLaunch("landmarks",()=>onAtlas("landmarks"))}><span className="secondary-visual secondary-landmark-preview" aria-hidden="true"><JourneyArt id="landmark-saitama-nagatoro" variant="thumb" caption={false}/></span><span><strong>名所・文化をめぐる</strong><small>自然・歴史・産業をしらべる</small></span><span aria-hidden="true">→</span></button>
+          <button type="button" data-view="landmarks" disabled={launchingMode!==null} onClick={()=>startLaunch("landmarks",()=>onAtlas("landmarks"))}><span className="secondary-visual secondary-landmark-preview" aria-hidden="true"><JourneyArt id="landmark-saitama-nagatoro" variant="thumb" caption={false}/></span><span><strong>名所・文化をめぐる</strong><small>47県・141題材をしらべる</small></span><span aria-hidden="true">→</span></button>
           <button type="button" data-view="song" disabled={launchingMode!==null} onClick={()=>startLaunch("song",()=>onAtlas("song"))}><span className="secondary-visual" aria-hidden="true">歌</span><span><strong>歌でおぼえる</strong><small>音源と都道府県の地図</small></span><span aria-hidden="true">→</span></button>
           <button type="button" data-view="learning" disabled={launchingMode!==null} onClick={()=>startLaunch("learning",()=>onAtlas("learning"))}><span className="secondary-visual" aria-hidden="true">録</span><span><strong>学習のきろく</strong><small>地方・分野別の進み具合</small></span><span aria-hidden="true">→</span></button>
         </div>

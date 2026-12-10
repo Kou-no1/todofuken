@@ -21,7 +21,7 @@ p.add_argument("--approve",action="store_true",help="Only after visual accuracy 
 a=p.parse_args()
 pref=set(re.findall(r'"id": "([^"]+)"',(ROOT/"src/data/prefectures.ts").read_text(encoding="utf-8")))
 m=re.fullmatch(r"(food|craft|place|specialty)-([a-z-]+)",a.id)
-extra_ids={r["id"] for r in json.loads((ROOT/"src/data/landmarkEntries.json").read_text(encoding="utf-8"))}
+extra_ids={r["id"] for filename in ("landmarkEntries.json","regionalFoodEntries.json","atlasVisualPlan.json") for r in json.loads((ROOT/"src/data"/filename).read_text(encoding="utf-8"))}
 if not ((m and m.group(2) in pref) or a.id in extra_ids): p.error("Unknown stable content ID")
 if a.id=="place-hiroshima": p.error("This solemn peace-study record requires separate review; do not register game illustration.")
 archive=a.archive.resolve()

@@ -1,0 +1,34 @@
+{
+  "appId": "todofuken",
+  "id": "prefecture-ibaraki",
+  "name": "筑波山",
+  "status": "registered-candidate",
+  "origin": "generated",
+  "generatedAt": "2026-12-10",
+  "checkedAt": "2026-12-10",
+  "sourceUrl": "https://ttca.jp/tourisminfo/mttsukuba/",
+  "sourceTitle": "一般社団法人つくば観光コンベンション協会 筑波山",
+  "reviewNote": "独自生成画の二峰・平野・田園という学習上の主題を資料と照合。山容・正確な視点・山頂施設・植生は個別監修前。地図やUIを含む他の生成は採用しない。",
+  "rightsNote": "GPT Imagesによる独自生成。第三者写真の転用なし。候補素材。公開・販売・商用印刷承認前。",
+  "originalWidth": 1672,
+  "originalHeight": 941,
+  "originalSha256": "20f0c7556d4563a125d858bda6a329c5301fc5f7b33beb9090d9573e2395ec68",
+  "packFile": "todofuken_kanto_cover_batch01.zip",
+  "packStatus": "imported-to-candidate-branch",
+  "thumb": {
+    "path": "atlas-art/prefecture-ibaraki-thumb-1b032a46feef.webp",
+    "width": 320,
+    "height": 180,
+    "bytes": 17498,
+    "sha256": "1b032a46feef5bb683867a29da39342d4dfb251679129f7dc16a6757dab692bf"
+  },
+  "detail": {
+    "path": "atlas-art/prefecture-ibaraki-detail-b7ba73169583.webp",
+    "width": 960,
+    "height": 540,
+    "bytes": 152802,
+    "sha256": "b7ba731695837851063f40fad172d1c9e0748b74f9d808d9683e797bcb5bfd7b"
+  },
+  "registered": true,
+  "productionBatch": "kanto-01"
+}

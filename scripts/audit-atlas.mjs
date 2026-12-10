@@ -24,6 +24,7 @@ try {
     assert.match(await page.locator(".atlas-detail").textContent(),/東京都/);
     assert.match(await page.locator(".regional-agriculture").textContent(),/226億円/);
     assert.match(await page.locator(".regional-culture").textContent(),/深川めし/);
+    assert.match(await page.locator(".regional-culture").textContent(),/もんじゃ焼き/);
     assert.match(await page.locator(".regional-craft").textContent(),/江戸切子/);
     assert.match(await page.locator(".regional-place").textContent(),/浅草/);
     assert.match(await page.locator(".production-pref-card").textContent(),/東京しゃも/);
@@ -85,7 +86,7 @@ try {
     await page.locator(".atlas-nav button").nth(5).click();
     assert.match(await page.locator(".gallery-results").textContent(),/141 件/);
     assert.equal(await page.locator(".gallery-card").count(),24);
-    await page.getByRole("button",{name:/もっと見る/}).click();
+    await page.locator(".journey-gallery .gallery-more").click();
     assert.equal(await page.locator(".gallery-card").count(),48);
     await page.getByRole("searchbox",{name:"県名・題材・よみでさがす"}).fill("ぐんま");
     assert.equal(await page.locator(".gallery-card").count(),3);
@@ -155,6 +156,55 @@ try {
     assert.equal(await page.locator(".art-viewer[open]").count(),0);
     await page.getByRole("button",{name:"画像を消す"}).click();
     assert.equal(await page.locator(".art-review-result").count(),0);
+    // Exercise real registered cover artwork after the earlier progress assertions.
+    const cover=await page.evaluate(async()=>{
+      const {journeyMedia}=await import("/src/data/journeyMedia.ts");
+      const {prefectureById}=await import("/src/data/prefectures.ts");
+      const m=journeyMedia.find(row=>row.id.startsWith("prefecture-"));
+      return m?{name:prefectureById.get(m.id.slice("prefecture-".length))?.name,media:m}:null;
+    });
+    if(cover){
+      await page.getByRole("button",{name:"← ホーム",exact:true}).click();
+      await page.locator(".atlas-shortcut").click();
+      const card=page.locator(".atlas-pref-list button").filter({hasText:cover.name});
+      const thumb=card.locator('img[src$="'+cover.media.thumb.path+'"]');
+      await thumb.scrollIntoViewIfNeeded();
+      await thumb.evaluate(img=>img.decode());
+      assert.deepEqual(await thumb.evaluate(img=>[img.naturalWidth,img.naturalHeight]),[cover.media.thumb.width,cover.media.thumb.height]);
+      await card.click();
+      const detail=page.locator('.atlas-detail img[src$="'+cover.media.detail.path+'"]');
+      await detail.scrollIntoViewIfNeeded();
+      await detail.evaluate(img=>img.decode());
+      assert.deepEqual(await detail.evaluate(img=>[img.naturalWidth,img.naturalHeight]),[cover.media.detail.width,cover.media.detail.height]);
+      if(cover.media.status==="candidate")assert.match(await detail.locator("..").textContent(),/制作候補/);
+      assert.ok(await page.locator(".atlas-body").evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+      await page.screenshot({path:`${out}/atlas-cover-${width}.png`});
+      // Worksheet uses the exact selected prefecture and never reveals the answer in the student sheet.
+      await page.getByRole("button",{name:"この県の探究ワークをつくる",exact:true}).click();
+      const sheet=page.locator(".prefecture-worksheet-page");
+      await sheet.waitFor();
+      assert.equal(await sheet.getAttribute("data-worksheet-id"),cover.media.id.slice("prefecture-".length));
+      assert.equal(await sheet.getAttribute("data-worksheet-mode"),"student");
+      assert.equal(await sheet.locator(".worksheet-map-answer").count(),0);
+      assert.equal(await sheet.locator(".worksheet-blank").count(),1);
+      assert.equal(await sheet.locator(".worksheet-topic-grid > div").count(),4);
+      assert.ok(await page.locator(".atlas-body").evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+      for(const img of await sheet.locator("img").all())await img.evaluate(el=>el.decode());
+      await page.emulateMedia({media:"print"});
+      assert.equal(await page.locator(".worksheet-controls").isVisible(),false);
+      assert.equal(await page.locator(".atlas-nav").isVisible(),false);
+      assert.equal(await sheet.isVisible(),true);
+      if(width===1024)await page.pdf({path:out+"/prefecture-worksheet-student.pdf",format:"A4",printBackground:true,preferCSSPageSize:true});
+      await page.emulateMedia({media:"screen"});
+      await page.getByRole("button",{name:"先生用・解説",exact:true}).click();
+      assert.equal(await sheet.getAttribute("data-worksheet-mode"),"teacher");
+      assert.equal(await sheet.locator(".worksheet-map-answer").count(),1);
+      assert.equal(await sheet.locator(".worksheet-blank").count(),0);
+      for(const img of await sheet.locator("img").all())await img.evaluate(el=>el.decode());
+      if(width===1024)await page.pdf({path:out+"/prefecture-worksheet-teacher.pdf",format:"A4",printBackground:true,preferCSSPageSize:true});
+      await page.getByRole("button",{name:"← 県図鑑へ戻る",exact:true}).click();
+      assert.equal(await page.locator(".atlas-detail").count(),1);
+    }
     assert.deepEqual(errors,[]);
     console.log(`Atlas audit passed at width ${width}`);
     await context.close();

@@ -8,6 +8,8 @@ import { JAPAN_BBOX } from "../../data/prefectures";
 import { JourneyArt } from "./JourneyArt";
 import { PrefectureProduction } from "./ProductionStudy";
 import { PrefectureLandmarks } from "./LandmarkExplorer";
+import {RegionalFoodDetails} from "./RegionalFoodDetails";
+import {regionalFoodForPrefecture} from "../../data/regionalFoodCatalog";
 
 function Reading({text,reading}:{text:string;reading:string}) {
   return <ruby>{text}<rt>{reading}</rt></ruby>;
@@ -18,15 +20,16 @@ function RegionButtons({region,onChange}:{region:string;onChange:(r:string)=>voi
     {regions.map(r=><button key={r.id} type="button" aria-pressed={region===r.id} onClick={()=>onChange(r.id)}>{r.name}</button>)}
   </div>;
 }
+const sectorArtIds={"畜産":"agri-sector-livestock","野菜":"agri-sector-vegetable","米":"agri-sector-rice","果実":"agri-sector-fruit","花き":"agri-sector-flower","いも類":"agri-sector-potato","工芸農作物":"agri-sector-industrial-crop"} as const;
 function AgricultureBars({record,scale=record.total}:{record:RegionalStudy;scale?:number}) {
   return <div className="regional-sector-list">
     {record.sectors.map(s=><div key={s.label} className="regional-sector">
-      <div><strong>{s.label}</strong><span>{formatAgriculture(s.amount)}（約{sectorShare(s.amount,record.total)}%）</span></div>
+      <JourneyArt id={sectorArtIds[s.label]} variant="thumb" caption={false}/><div><strong>{s.label}</strong><span>{formatAgriculture(s.amount)}（約{sectorShare(s.amount,record.total)}%）</span></div>
       <div className="regional-bar" aria-hidden="true"><span style={{width:`${s.amount/scale*100}%`}}/></div>
     </div>)}
   </div>;
 }
-export function PrefectureFeatures({id,onCompare,onTravel,onProduction,onLandmarks}:{id:string;onCompare:()=>void;onTravel:(kind:JourneyKind)=>void;onProduction?:()=>void;onLandmarks:(prefectureId:string,landmarkId?:string)=>void}) {
+export function PrefectureFeatures({id,onCompare,onTravel,onProduction,onLandmarks,onFoodAtlas}:{id:string;onCompare:()=>void;onTravel:(kind:JourneyKind)=>void;onProduction?:()=>void;onLandmarks:(prefectureId:string,landmarkId?:string)=>void;onFoodAtlas?:()=>void}) {
   const record=regionalStudyById.get(id);
   if(!record) return null;
   return <div className="regional-pref-features">
@@ -40,10 +43,12 @@ export function PrefectureFeatures({id,onCompare,onTravel,onProduction,onLandmar
     </section>
     <section className="regional-feature regional-culture">
       <p className="atlas-kicker">02 / LOCAL FOOD</p>
-      <h4><Reading text="郷土食" reading="きょうどしょく"/>の例</h4>
+      <h4><Reading text="郷土料理" reading="きょうどりょうり"/>（{regionalFoodForPrefecture(id,"food").length}件）</h4>
       <JourneyArt id={"food-"+id}/>
       <p className="regional-food-title"><Reading text={record.food} reading={record.reading}/></p>
       <p className="atlas-caption">{journeyRecord("food",id)?.summary}</p>
+      <RegionalFoodDetails prefectureId={id} kind="food"/>
+      {onFoodAtlas&&<button type="button" onClick={onFoodAtlas}>郷土料理ずかんで調べる →</button>}
       <button type="button" onClick={()=>onTravel("food")}>47県の食の旅へ →</button>
     </section>
     {journeyRecord("craft",id)&&<section className="regional-feature regional-craft"><p className="atlas-kicker">03 / TRADITIONAL CRAFT</p><h4>伝統的工芸品の例</h4><JourneyArt id={"craft-"+id}/><p className="regional-food-title"><Reading text={journeyRecord("craft",id)!.name} reading={journeyRecord("craft",id)!.reading}/></p><span className="regional-category">{journeyRecord("craft",id)!.category}</span><p>{journeyRecord("craft",id)!.summary}</p><button type="button" onClick={()=>onTravel("craft")}>ものづくりの旅へ →</button></section>}
