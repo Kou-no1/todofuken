@@ -8,6 +8,7 @@ import { AgricultureCompare, FoodJourney, PrefectureFeatures, RegionalSources } 
 import { journeyCounts, type JourneyCourse } from "../../utils/journeyMission";
 import { JourneyGallery } from "./JourneyGallery";
 import { JourneyArt } from "./JourneyArt";
+import { prefecturePreview } from "../../data/prefecturePreview";
 import { LandmarkExplorer, LandmarkSources } from "./LandmarkExplorer";
 import { ArtworkReview } from "./ArtworkReview";
 import { CapitalMapMode } from "./CapitalMapMode";
@@ -191,7 +192,7 @@ export function AtlasMode({ onHome, initialView = "atlas",initialOptions }: { on
             <PrefectureFeatures id={active.id} onCompare={()=>switchView("compare")} onTravel={kind=>{setJourneyCourse(kind);switchView("food");}} onProduction={()=>openRegionalFood("specialty",active.id)} onFoodAtlas={()=>openRegionalFood("food",active.id)} onLandmarks={openLandmarks}/>
             <span className="atlas-caption">✓ 図鑑で見た県</span>
           </div> : <p className="atlas-detail">地図や県名を押して、形と県庁所在地を見てみよう。</p>}
-          <div className="atlas-pref-list" aria-label="県名一覧">{listed.map(p => <button key={p.id} type="button" aria-pressed={selected === p.id} onClick={() => pick(p.id)}><span className="atlas-pref-visual" aria-hidden="true"><svg className="atlas-pref-mini-map" viewBox={`${p.bbox.x-4} ${p.bbox.y-4} ${p.bbox.width+8} ${p.bbox.height+8}`}><path d={p.path}/></svg><JourneyArt id={"prefecture-"+p.id} variant="thumb" caption={false}/></span><Ruby text={p.name} reading={p.kana}/>{progress.visited.includes(p.id) && <span aria-label="見た">✓</span>}</button>)}</div>
+          <div className="atlas-pref-list" aria-label="県名一覧">{listed.map(p => {const preview=prefecturePreview(p.id);return <button key={p.id} type="button" aria-pressed={selected === p.id} onClick={() => pick(p.id)}><span className="atlas-pref-visual" aria-hidden="true"><svg className="atlas-pref-mini-map" viewBox={`${p.bbox.x-4} ${p.bbox.y-4} ${p.bbox.width+8} ${p.bbox.height+8}`}><path d={p.path}/></svg>{preview&&<JourneyArt id={preview.id} variant="thumb" caption={false}/>}</span><Ruby text={p.name} reading={p.kana}/>{preview&&<small className="atlas-pref-preview-label">{preview.name}{preview.status==="candidate"?"（制作候補）":""}</small>}{progress.visited.includes(p.id) && <span aria-label="見た">✓</span>}</button>;})}</div>
         </div>
       </section>}
       {view === "themes" && <section className="atlas-layout">
