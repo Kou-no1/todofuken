@@ -12,7 +12,7 @@ const prod=rows(await read("src/data/productionStudy.ts"),"export const producti
 const place=rows(await read("src/data/journeyCatalog.ts"),"const placeRows","\n] as const;");
 const craft=rows(await read("src/data/journeyCatalog.ts"),"const craftRows","\n] as const;");
 const visualPlan=JSON.parse(await read("src/data/atlasVisualPlan.json"));
-const all=process.argv.includes("--all")||process.argv.includes("--prompts")||process.argv.includes("--require-complete")||process.argv.includes("--batches");
+const all=process.argv.includes("--all")||process.argv.includes("--prompts")||process.argv.includes("--require-complete")||process.argv.includes("--batches")||process.argv.includes("--prepared");
 const flag=name=>{const matches=process.argv.slice(2).filter(a=>a.startsWith(name+"="));if(matches.length>1)throw Error("Duplicate option "+name);return matches[0]?.slice(name.length+1);};
 const regionFilter=flag("--region"),stageFilter=flag("--stage"),limit=flag("--limit");
 const stages=["cover","catalog","context"];
@@ -24,6 +24,15 @@ const extraFood=JSON.parse(await read("src/data/regionalFoodEntries.json"));
 const extraPlace=JSON.parse(await read("src/data/landmarkEntries.json"));
 const media=JSON.parse(await read("src/data/journeyMedia.json"));
 const byMedia=new Map(media.map(m=>[m.id,m]));
+// A locally prepared pack is not a registered image. Do not regenerate it automatically.
+const preparedById=new Map();
+let drafts=[];try{drafts=await fs.readdir(new URL("artwork-drafts/",root));}catch(e){if(e.code!=="ENOENT")throw e;}
+for(const file of drafts.filter(n=>n.endsWith(".json")).sort()){
+ const d=JSON.parse(await read("artwork-drafts/"+file));
+ if(d.status!=="prepared-candidate"||d.packStatus!=="prepared-local-not-imported"||d.registered!==false)continue;
+ if(file!==d.id+".json"||preparedById.has(d.id)||!/^[-a-z0-9]+$/.test(d.id)||!/^[-a-zA-Z0-9_.]+\.zip$/.test(d.packFile)||!/^[a-f0-9]{64}$/.test(d.originalSha256))throw Error("Invalid prepared artwork record "+file);
+ if(!byMedia.has(d.id))preparedById.set(d.id,d);
+}
 const records=[];
 for(const p of pref){
  const base=[{id:"place-"+p.id,kind:"place",name:place.find(r=>r.id===p.id).name},{id:"specialty-"+p.id,kind:"specialty",name:prod.find(r=>r.id===p.id).name},{id:"food-"+p.id,kind:"food",name:reg.find(r=>r.id===p.id).food}];
@@ -33,9 +42,9 @@ if(all){
  for(const p of pref){const c=craft.find(r=>r.id===p.id);if(!c)throw Error("Missing craft "+p.id);records.push({id:"craft-"+p.id,kind:"craft",name:c.name,category:c.category,prefectureId:p.id,prefecture:p.name,region:p.regionId,sourceUrl:"https://kougeihin.jp/craft/"});}
  for(const r of visualPlan){const p=pref.find(p=>p.id===r.prefectureId);if(!p&&r.kind!=="agri-sector")throw Error("Unknown prefecture "+r.id);records.push({...r,prefecture:p?.name??"全国共通",region:p?.regionId??"all"});}
 }
-const report=records.map(r=>{const m=byMedia.get(r.id);return {id:r.id,prefecture:r.prefecture,region:r.region,kind:r.kind,name:r.name,status:m?.status??(r.id==="place-hiroshima"?"separate-review":"missing"),originalWidth:m?.originalWidth??null,originalHeight:m?.originalHeight??null,sourceUrl:r.sourceUrl??m?.sourceUrl??(r.kind==="food"?"https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/":r.kind==="specialty"?"https://www.maff.go.jp/j/shokusan/gi_act/register/":r.kind==="place"?"https://www.japan.travel/en/destinations/":null),brief:r.brief??null,aspect:r.aspect??"4:3",subject:r.subject??r.name,prefectureId:r.prefectureId??null,productionBatch:r.productionBatch??null,sourceStatus:r.sourceStatus??"reference-candidate"};});
+const report=records.map(r=>{const m=byMedia.get(r.id),d=preparedById.get(r.id);return {id:r.id,prefecture:r.prefecture,region:r.region,kind:r.kind,name:r.name,status:m?.status??(r.id==="place-hiroshima"?"separate-review":d?"prepared":"missing"),originalWidth:m?.originalWidth??d?.originalWidth??null,originalHeight:m?.originalHeight??d?.originalHeight??null,packFile:d?.packFile??null,sourceUrl:r.sourceUrl??m?.sourceUrl??(r.kind==="food"?"https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/":r.kind==="specialty"?"https://www.maff.go.jp/j/shokusan/gi_act/register/":r.kind==="place"?"https://www.japan.travel/en/destinations/":null),brief:r.brief??null,aspect:r.aspect??"4:3",subject:r.subject??r.name,prefectureId:r.prefectureId??null,productionBatch:r.productionBatch??null,sourceStatus:r.sourceStatus??"reference-candidate"};});
 if(new Set(report.map(r=>r.id)).size!==report.length)throw Error("Duplicate catalog ID");
-const count=list=>({total:list.length,registered:list.filter(r=>r.status==="candidate"||r.status==="approved").length,approved:list.filter(r=>r.status==="approved").length,candidate:list.filter(r=>r.status==="candidate").length,missing:list.filter(r=>r.status==="missing").length,separateReview:list.filter(r=>r.status==="separate-review").length});
+const count=list=>({total:list.length,registered:list.filter(r=>r.status==="candidate"||r.status==="approved").length,approved:list.filter(r=>r.status==="approved").length,candidate:list.filter(r=>r.status==="candidate").length,missing:list.filter(r=>r.status==="missing").length,prepared:list.filter(r=>r.status==="prepared").length,separateReview:list.filter(r=>r.status==="separate-review").length});
 const summary=Object.fromEntries((all?["place","specialty","food","craft","prefecture","capital","feature","theme","industry-product","agri-sector"]:["place","specialty","food"]).map(k=>[k,count(report.filter(r=>r.kind===k))]));
 const missing=report.filter(r=>r.status==="missing");
 const stageOf=r=>["prefecture","capital"].includes(r.kind)?"cover":["place","specialty","food","craft"].includes(r.kind)?"catalog":"context";
@@ -58,6 +67,8 @@ const styles={
 };
 if(process.argv.includes("--prompts")){
  console.log(JSON.stringify(selected.map(r=>({id:r.id,name:r.name,prefecture:r.prefecture,subject:r.subject,region:r.region,stage:r.stage,productionBatch:r.productionBatch,aspect:r.aspect,sourceCandidate:r.sourceUrl,sourceStatus:r.sourceStatus,reviewRequired:true,originalFile:r.id+".png",prompt:"GPT Images用・独自の教育図鑑原画。題材："+r.subject+"（"+r.prefecture+"）。"+(r.brief??styles[r.kind])+"。写実的で精細な博物画・地理図鑑風、自然な色と光、観察対象が明瞭、余計な装飾なし。文字・ラベル・画面UI・地図・ロゴ・透かしなし。構図 "+r.aspect+"、題材を切らず一枚の原画にする。生成前に個別の公式資料で外観を照合すること。実写や正確な地図と誤認させない。"})),null,2));
+}else if(process.argv.includes("--prepared")){
+ console.log(JSON.stringify(report.filter(r=>r.status==="prepared").map(r=>({id:r.id,subject:r.subject,prefecture:r.prefecture,packFile:r.packFile,originalSha256:preparedById.get(r.id).originalSha256,action:"import-candidate",registered:false})),null,2));
 }else if(process.argv.includes("--batches")){
  const group=[...new Set(priority.map(r=>r.region))].map(region=>({region,...Object.fromEntries(stages.map(stage=>[stage,priority.filter(r=>r.region===region&&r.stage===stage).length]))}));
  console.log(JSON.stringify(group,null,2));
