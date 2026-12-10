@@ -42,7 +42,7 @@ def main():
         approval_date=checked_date(a.checked_at)
     pref_ids=set(re.findall(r'"id": "([^"]+)"',(ROOT/"src/data/prefectures.ts").read_text(encoding="utf-8")))
     require(len(pref_ids)==47,"Expected 47 stable prefecture IDs")
-    extra_ids={r["id"] for filename in ("landmarkEntries.json","regionalFoodEntries.json") for r in json.loads((ROOT/"src/data"/filename).read_text(encoding="utf-8"))}
+    extra_ids={r["id"] for filename in ("landmarkEntries.json","regionalFoodEntries.json","atlasVisualPlan.json") for r in json.loads((ROOT/"src/data"/filename).read_text(encoding="utf-8"))}
     old=json.loads(MANIFEST.read_text(encoding="utf-8"))
     require(not (candidates & {m["id"] for m in old}),"Candidate registration cannot replace an existing media ID")
     records=[];private_payloads=[];public_payloads=[];seen=set()
