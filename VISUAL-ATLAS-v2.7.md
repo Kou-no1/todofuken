@@ -77,3 +77,17 @@ npm run verify:art
 - 前回 Phase 4P の CI run 48570907278 は成功。
 - report:art -- --prepared でローカル作成済み・未登録の候補パックを抽出する。画像台帳登録済みの場合は登録状態を優先し、制作済みパックを二重計上しない。現時点の実データを使用した集計・生成キュー検証：全568、承認14、候補2、制作済み未登録1、未制作550、別審査1。未制作プロンプト550件は一意で、筑波山を再生成対象から除外。関東の未制作coverは13件。完成判定は未達のまま。
 - 筑波山の元ZIPを再検証し、アプリ用WebP（320×180、960×540）と台帳の1レコードだけを追加するGitバイナリパッチをチャット添付用に作成した。隔離した16レコードの模擬環境で適用、既存記録不変、両画像のSHA-256一致、二重適用拒否を確認。元PNGは前回のZIPに保管し、パッチには含めない。実際の候補ブランチへのバイナリ登録は未実施（チャット環境からの直接転送・git接続不可）。適用には手元のクローンで `git apply --check`、`git apply` と `npm run verify:art` が必要。既存の候補取り込みスクリプトによる原画アーカイブ付き登録を推奨。main・公開・販売は未変更。
+
+## Phase 4R：華厳滝の独立原画・累積素材パック（2026-12-11）
+- Phase 4QのCI run 48574863312は成功。華厳滝（prefecture-tochigi）の文字・UIなしの原画1点を新規生成。日光市公式観光サイト https://www.nikko-kankou.org/spot/5 の説明と主瀑・岩壁・小滝を照合した参考画。実際の岩壁の形・撮影位置・水量・植生の精密な監修は別工程。実寸1672×941px、WebP 320×180／960×540。制作記録 artwork-drafts/prefecture-tochigi.json。
+- 前回の筑波山と今回の華厳滝を累積ZIP todofuken_kanto_cover_batch02.zip に収録。原寸PNG2点・WebP4点・台帳を実ファイルで検証（SHA-256、形式、寸法、ZIP内メタデータ一致）。原画はGitHubに入れない。ZIPは制作チャットの添付成果物。
+- scripts/import-prepared-atlas.py を追加。既存の取り込み検証器でZIP全体を検証し、制作記録と照合、既存と完全一致ならスキップ、同じIDでハッシュが異なる場合は中止。既定はdry run。登録は明示的な --apply とリポジトリ外原画保管先が必要。scripts/test-import-prepared-atlas.py に単体試験を追加。同じ選択ロジックを実ZIPの2件に適用した隔離試験6ケース成功。実リポジトリでの全取り込み試験は未実施。
+
+```sh
+python scripts/import-prepared-atlas.py /path/to/todofuken_kanto_cover_batch02.zip
+python scripts/import-prepared-atlas.py /path/to/todofuken_kanto_cover_batch02.zip --apply --archive /private/path/artwork
+npm run verify:art
+python scripts/test-import-prepared-atlas.py
+````
+
+最新データ集計：全568、承認14、候補2、制作済み未登録2、未制作549、別審査1。関東cover残12。GitHubへのバイナリ直接転送・git接続は不可（DNS解決不可を確認）。画像登録数16のまま、最新CI・実際の表示は未検証。main・保存・公開・販売未変更。
