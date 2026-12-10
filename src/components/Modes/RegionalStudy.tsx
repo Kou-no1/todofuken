@@ -20,10 +20,11 @@ function RegionButtons({region,onChange}:{region:string;onChange:(r:string)=>voi
     {regions.map(r=><button key={r.id} type="button" aria-pressed={region===r.id} onClick={()=>onChange(r.id)}>{r.name}</button>)}
   </div>;
 }
+const sectorArtIds:Record<string,string>={"畜産":"agri-sector-livestock","野菜":"agri-sector-vegetable","米":"agri-sector-rice","果実":"agri-sector-fruit","花き":"agri-sector-flower","いも類":"agri-sector-potato","工芸農作物":"agri-sector-industrial-crop"};
 function AgricultureBars({record,scale=record.total}:{record:RegionalStudy;scale?:number}) {
   return <div className="regional-sector-list">
     {record.sectors.map(s=><div key={s.label} className="regional-sector">
-      <div><strong>{s.label}</strong><span>{formatAgriculture(s.amount)}（約{sectorShare(s.amount,record.total)}%）</span></div>
+      <JourneyArt id={sectorArtIds[s.label]} variant="thumb" caption={false}/><div><strong>{s.label}</strong><span>{formatAgriculture(s.amount)}（約{sectorShare(s.amount,record.total)}%）</span></div>
       <div className="regional-bar" aria-hidden="true"><span style={{width:`${s.amount/scale*100}%`}}/></div>
     </div>)}
   </div>;
