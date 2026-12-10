@@ -43,6 +43,16 @@ describe("visual atlas plan",()=>{
   expect(report(["--batches"]).reduce((n:number,r:{cover:number})=>n+r.cover,0)).toBe(report(["--prompts","--stage=cover"]).length);
   expect(visualPlan.find(r=>r.id==="prefecture-hiroshima")?.subject).toBe("尾道の町並み");
  });
+ it("tracks prepared originals independently of registered images",()=>{
+  const all=report(["--all","--json"]);
+  const row=all.records.find((r:Row)=>r.id==="prefecture-ibaraki");
+  const prepared=report(["--prepared"]);
+  if(row.status==="prepared"){
+   expect(prepared.some((r:{id:string;registered:boolean;packFile:string})=>r.id===row.id&&!r.registered&&r.packFile==="todofuken_kanto_cover_batch01.zip")).toBe(true);
+   expect(report(["--prompts"]).some((r:{id:string})=>r.id===row.id)).toBe(false);
+  }else expect(["candidate","approved"]).toContain(row.status);
+  expect(all.total.total).toBe(all.total.approved+all.total.candidate+all.total.missing+all.total.prepared+all.total.separateReview);
+ });
  it("generates prompts only for missing subjects, never separate-review or approved items",()=>{
   const all=report(["--all","--json"]);
   const prompts:{id:string;prompt:string;reviewRequired:boolean}[]=report(["--prompts"]);
