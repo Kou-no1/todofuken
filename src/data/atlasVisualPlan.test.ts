@@ -32,6 +32,15 @@ describe("visual atlas plan",()=>{
   expect(rows.find(r=>r.id==="place-hiroshima")?.status).toBe("separate-review");
   for(const p of prefectures){const items=rows.filter(r=>r.prefecture===p.name);for(const [kind,n] of [["place",3],["specialty",3],["food",2],["craft",1],["prefecture",1],["capital",1]] as const)expect(items.filter(r=>r.kind===kind)).toHaveLength(n);}
  });
+ it("groups production by region and puts prefecture/capital covers first",()=>{
+  const prompts=report(["--prompts","--stage=cover","--region=kanto"]);
+  expect(prompts).toHaveLength(14);
+  expect(prompts.every((r:{stage:string;region:string;originalFile:string;id:string})=>r.stage==="cover"&&r.region==="kanto"&&r.originalFile===r.id+".png")).toBe(true);
+  expect(prompts.slice(0,2).map((r:{id:string})=>r.id)).toEqual(["prefecture-ibaraki","capital-ibaraki"]);
+  expect(report(["--prompts","--stage=cover","--region=kanto","--limit=2"])).toHaveLength(2);
+  expect(report(["--batches"]).reduce((n:number,r:{cover:number})=>n+r.cover,0)).toBe(report(["--prompts","--stage=cover"]).length);
+  expect(visualPlan.find(r=>r.id==="prefecture-hiroshima")?.subject).toBe("尾道の町並み");
+ });
  it("generates prompts only for missing subjects, never separate-review or approved items",()=>{
   const all=report(["--all","--json"]);
   const prompts:{id:string;prompt:string;reviewRequired:boolean}[]=report(["--prompts"]);
