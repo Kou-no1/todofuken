@@ -31,7 +31,7 @@ const views = [
   { id: "geography-test", name: "総合地理テスト", desc: "10・30・50問と苦手の復習" },
   { id: "production", name: "産業・特産品", desc: "47県の産品・工業統計" },
   { id: "feature-map", name: "地形・工業地域マップ", desc: "山・川・平野・工業地域" },
-  { id: "song", name: "歌でおぼえる", desc: "音源と47県の地図" },
+  { id: "song", name: "歌でおぼえる", desc: "音楽と地図の同期・手動練習" },
   { id: "learning", name: "学習のきろく", desc: "分野・地方ごとにふりかえる" },
   { id: "landmarks", name: "名所・文化をめぐる", desc: "全国の名所図鑑・探究パスポート" }
 ] as const;
