@@ -207,3 +207,43 @@ Batch 02の4題材・8WebPを候補版へ登録。ハッシュ・実寸・出典
 | landmark-nara-ishibutai | 石舞台古墳 | 未制作・個別資料あり |
 | landmark-wakayama-koyasan | 高野山 | 未制作・個別資料あり |
 | landmark-wakayama-hashiguiiwa | 橋杭岩 | 未制作・個別資料あり |
+
+## Phase 4G・4H・5A 全国拡充 追加素材台帳（2026-12-12）
+新規34題材はすべて未制作。参考資料は landmarkEntries.json。地域資料を用いたものは個別原画制作前に詳細資料を再確認する。
+
+| ID | 題材 | 状態 |
+|---|---|---|
+| landmark-tottori-daisen | 大山 | 未制作・個別監修前 |
+| landmark-tottori-uradome | 浦富海岸 | 未制作・個別監修前 |
+| landmark-shimane-iwami-ginzan | 石見銀山 | 未制作・個別監修前 |
+| landmark-shimane-matsue-castle | 松江城 | 未制作・個別監修前 |
+| landmark-okayama-kurashiki | 倉敷美観地区 | 未制作・個別監修前 |
+| landmark-okayama-bitchu-matsuyama | 備中松山城 | 未制作・個別監修前 |
+| landmark-hiroshima-itsukushima | 厳島神社 | 未制作・個別監修前 |
+| landmark-hiroshima-takehara | 竹原の町並み | 未制作・個別監修前 |
+| landmark-yamaguchi-kintai | 錦帯橋 | 未制作・個別監修前 |
+| landmark-yamaguchi-hagi | 萩城下町 | 未制作・個別監修前 |
+| landmark-tokushima-uzu-no-michi | 渦の道 | 未制作・個別監修前 |
+| landmark-tokushima-iya-kazura | 祖谷のかずら橋 | 未制作・個別監修前 |
+| landmark-kagawa-naoshima | 直島 | 未制作・個別監修前 |
+| landmark-kagawa-kanamaruza | 旧金毘羅大芝居（金丸座） | 未制作・個別監修前 |
+| landmark-ehime-uchikoza | 内子座 | 未制作・個別監修前 |
+| landmark-ehime-imabari-towels | 今治のタオル産業 | 未制作・個別監修前 |
+| landmark-kochi-shimanto | 四万十川 | 未制作・個別監修前 |
+| landmark-kochi-ashizuri | 足摺岬 | 未制作・個別監修前 |
+| landmark-fukuoka-dazaifu | 太宰府天満宮 | 未制作・個別監修前 |
+| landmark-fukuoka-mojiko | 門司港レトロ | 未制作・個別監修前 |
+| landmark-saga-yoshinogari | 吉野ヶ里歴史公園 | 未制作・個別監修前 |
+| landmark-saga-karatsu-kunchi | 唐津くんち | 未制作・個別監修前 |
+| landmark-nagasaki-dejima | 出島 | 未制作・個別監修前 |
+| landmark-nagasaki-unzen | 雲仙温泉 | 未制作・個別監修前 |
+| landmark-kumamoto-aso | 阿蘇のカルデラ | 未制作・個別監修前 |
+| landmark-kumamoto-kurokawa | 黒川温泉 | 未制作・個別監修前 |
+| landmark-oita-takasakiyama | 高崎山自然動物園 | 未制作・個別監修前 |
+| landmark-oita-kokonoe-bridge | 九重夢大吊橋 | 未制作・個別監修前 |
+| landmark-miyazaki-aoshima | 青島 | 未制作・個別監修前 |
+| landmark-miyazaki-obi | 飫肥城下町 | 未制作・個別監修前 |
+| landmark-kagoshima-sakurajima | 桜島 | 未制作・個別監修前 |
+| landmark-kagoshima-tanegashima-space | 種子島宇宙センター | 未制作・個別監修前 |
+| landmark-okinawa-churaumi | 沖縄美ら海水族館 | 未制作・個別監修前 |
+| landmark-okinawa-iriomote | 西表島 | 未制作・個別監修前 |
