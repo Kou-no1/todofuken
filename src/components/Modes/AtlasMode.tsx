@@ -33,7 +33,7 @@ const views = [
   { id: "feature-map", name: "地形・工業地域マップ", desc: "山・川・平野・工業地域" },
   { id: "song", name: "歌でおぼえる", desc: "音源と47県の地図" },
   { id: "learning", name: "学習のきろく", desc: "分野・地方ごとにふりかえる" },
-  { id: "landmarks", name: "名所・文化をめぐる", desc: "61題材の図鑑と探究" }
+  { id: "landmarks", name: "名所・文化をめぐる", desc: "全国の名所図鑑・探究パスポート" }
 ] as const;
 
 function Ruby({ text, reading }: { text: string; reading: string }) {
@@ -225,7 +225,7 @@ export function AtlasMode({ onHome, initialView = "atlas" }: { onHome: () => voi
       {view === "guide" && <section className="atlas-panel atlas-guide">
         <h2>保護者・先生へ</h2><p>都道府県の形・位置・県名・県庁所在地を結びつけた後、地域の特色を学ぶための教材です。既存パズルや練習はすべて従来どおり利用できます。</p>
         <h3>家庭や授業での使い方</h3><ol><li>まず地方別「覚えるモード」で形と場所を確かめる。</li><li>日本地図ずかんで県名・県庁所在地を見て、テーマ地図の特色を比べる。</li><li>紙に考えを書き、パズルや地理ミッションで振り返る。速さだけで評価しない。</li></ol>
-        <h3>図鑑の学習記録</h3><p>「見た都道府県」は選択した県の数、「正解したミッション」はテーマ問題のうち一度でも正解した数、「旅のスタンプ」は郷土食・伝統的工芸品・名所や文化の問題に正解した種類数（各47、計141）です。定着度や成績を判定するものではありません。端末内だけに保存し、外部には送信しません。</p>
+        <h3>図鑑の学習記録</h3><p>「見た都道府県」は選択した県の数、「正解したミッション」はテーマ問題のうち一度でも正解した数、「旅のスタンプ」は郷土食・伝統的工芸品・名所や文化の問題に正解した種類数（各47、計141）です。「名所探究パスポート」は名所を調べて自分で確認した題材数で、従来の旅スタンプとは別です。定着度や成績を判定するものではありません。端末内だけに保存し、外部には送信しません。</p>
         <p>下のバックアップには新しい図鑑の記録だけが含まれます。既存のパズル・なぞり書き・タイム記録・県庁所在地の地図トレーニング記録・総合地理テスト記録・地形工業地域マップの記録は対象外です。復元は加算方式で既存図鑑記録を消しません。</p>
         <div className="atlas-options"><button type="button" onClick={downloadBackup}>図鑑記録を保存（JSON）</button><button type="button" onClick={() => fileRef.current?.click()}>図鑑記録を読み込む</button><input id="atlas-backup-file" ref={fileRef} type="file" accept=".json,application/json" hidden onChange={e => void importBackup(e.target.files?.[0])}/></div>
         <LearningBackupPanel onRestored={()=>{const next=mergeAtlasProgress(progressRef.current,loadAtlasProgress());progressRef.current=next;setProgress(next);}}/>

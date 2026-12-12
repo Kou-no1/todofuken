@@ -55,6 +55,22 @@ describe("complete learning backup",()=>{
   const result=restoreLearningBackup(s,pack({[atlas]:av(["tokyo"],[]),[best]:bestValue(100)}));
   expect(result).toEqual({status:"ok",changed:0,kept:1,blocked:1});expect(s.getItem(atlas)).toBe("corrupt");expect(s.getItem("other-app:key")).toBe("keep");
  });
+ it("backs up and merges landmark inquiry progress without changing old stamp IDs",()=>{
+  const key="pref-puzzle:landmarks:v1",s=new Memory();
+  s.setItem(atlas,av(["gunma"],["food-gunma"]));
+  s.setItem(key,JSON.stringify({schemaVersion:1,completed:["place-gunma"]}));
+  expect(isLearningKey(key)).toBe(true);
+  expect(createLearningBackup(s,new Date(date)).backup?.records[key]).toBe(s.getItem(key));
+  const input=pack({[key]:JSON.stringify({schemaVersion:1,completed:["place-gunma","landmark-okinawa-iriomote"]})});
+  expect(restoreLearningBackup(s,input).changed).toBe(1);
+  expect(JSON.parse(s.getItem(key)!).completed).toEqual(["place-gunma","landmark-okinawa-iriomote"]);
+  expect(restoreLearningBackup(s,input).changed).toBe(0);
+  expect(s.getItem(atlas)).toBe(av(["gunma"],["food-gunma"]));
+  expect(parseLearningBackup(JSON.stringify(pack({[key]:'{"schemaVersion":1,"completed":["invalid"]}'})))).toBeNull();
+  s.setItem(key,'{"schemaVersion":2,"completed":[]}');
+  expect(restoreLearningBackup(s,input).blocked).toBe(1);
+  expect(s.getItem(key)).toBe('{"schemaVersion":2,"completed":[]}');
+ });
  it("rolls back successful writes after a later quota failure",()=>{
   const s=new Memory();s.setItem(atlas,av(["gunma"],[]));s.failOn=best;
   const result=restoreLearningBackup(s,pack({[atlas]:av(["tokyo"],[]),[best]:bestValue(80)}));
