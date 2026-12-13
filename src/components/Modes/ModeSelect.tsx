@@ -9,6 +9,7 @@ import { journeyCounts } from "../../utils/journeyMission";
 import { prefectures, JAPAN_BBOX } from "../../data/prefectures";
 import { getRegionColor } from "../../data/regionColors";
 import { JourneyArt } from "./JourneyArt";
+import { CurriculumNavigator } from "./CurriculumNavigator";
 import type { AtlasView } from "./AtlasMode";
 import "../../styles/flagship-home.css";
 
@@ -301,8 +302,9 @@ export function ModeSelect({
           <div className="flagship-stat"><span>3つ集めた県</span><strong>{discovery.complete}<small> / 47</small></strong><progress value={discovery.complete} max={47} aria-label="3種類のスタンプを獲得した都道府県数"/></div>
         </div>
       </section>
+      <CurriculumNavigator locked={launchingMode!==null} onStart={route=>route==="puzzle"?startLaunch("curriculum-puzzle",onNationalLearn):startLaunch("curriculum-"+route,()=>onAtlas(route))} onFree={()=>{const heading=document.getElementById("flagship-explore-title");heading?.focus({preventScroll:true});heading?.scrollIntoView({block:"start",behavior:"instant"});}}/>
       <section className="flagship-section" aria-labelledby="flagship-explore-title">
-        <div className="flagship-section-title"><p>EXPLORE JAPAN</p><h2 id="flagship-explore-title">何を学ぶ？</h2><span>大きなカードを押すと、すぐに始められるよ。</span></div>
+        <div className="flagship-section-title"><p>EXPLORE JAPAN</p><h2 id="flagship-explore-title" tabIndex={-1}>何を学ぶ？</h2><span>大きなカードを押すと、すぐに始められるよ。</span></div>
         <div className="flagship-destinations">
           <button type="button" className="home-destination destination-puzzle" data-view="puzzle" disabled={launchingMode!==null} onClick={jumpToPuzzle}>
             <span className="destination-visual" aria-hidden="true"><svg viewBox="0 0 160 96"><g transform="translate(0 -1)"><path d="M12 12h39v13c0 9 16 9 16 0V12h35v29H88c-9 0-9 16 0 16h14v28H67V73c0-9-16-9-16 0v12H12V57h12c9 0 9-16 0-16H12z" fill="currentColor" opacity=".92"/><path d="M117 12h31v29h-10c-9 0-9 16 0 16h10v28h-31V57h-10c-9 0-9-16 0-16h10z" fill="currentColor" opacity=".45"/></g></svg></span>
