@@ -1,0 +1,32 @@
+{
+  "id": "landmark-ibaraki-tsukuba",
+  "status": "draft",
+  "origin": "generated",
+  "generatedAt": "2026-12-13",
+  "checkedAt": "2026-12-13",
+  "sourceTitle": "つくば観光コンベンション協会 筑波山",
+  "sourceUrl": "https://ttca.jp/tourisminfo/mttsukuba/",
+  "alt": "関東平野の水田の向こうに二つの峰が連なる筑波山を描いた生成参考画",
+  "description": "筑波山の二峰と平野の地形の違いを観察するための参考イラスト。",
+  "reviewNote": "観光協会の説明にある二峰と関東平野の主要特徴を確認した制作候補。峰の高さ・位置関係、植生、水田の配置、実景の厳密な再現ではない。専門監修・公開採用・印刷試験は未実施。",
+  "rightsNote": "GPT Imagesによる独自生成の制作候補。公式写真の転載なし。公開採用・商用印刷・再配布は未承認。",
+  "originalWidth": 1536,
+  "originalHeight": 1024,
+  "originalSha256": "820abca25d4407c267c03766e5e5770a42224c813a759a4918a251b8a603842c",
+  "version": "v0.1",
+  "originalPath": "landmark-ibaraki-tsukuba/original.png",
+  "thumb": {
+    "path": "atlas-art/landmark-ibaraki-tsukuba-thumb-007e5ab88d2d.webp",
+    "width": 320,
+    "height": 213,
+    "bytes": 21800,
+    "sha256": "007e5ab88d2d2381f659814074d89c850f74b063a0a901017c60c7d0cc6b33b0"
+  },
+  "detail": {
+    "path": "atlas-art/landmark-ibaraki-tsukuba-detail-9542c6d26803.webp",
+    "width": 960,
+    "height": 640,
+    "bytes": 190026,
+    "sha256": "9542c6d26803ed2399671b7336304b09c076a7e4bf726e740aeb514249e05f68"
+  }
+}

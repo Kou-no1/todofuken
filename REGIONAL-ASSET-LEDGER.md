@@ -285,3 +285,9 @@ Batch 02の4題材・8WebPを候補版へ登録。ハッシュ・実寸・出典
 | landmark-fukushima-ouchijuku | 独立原画・派生2点制作 / draft未登録 |
 | landmark-ibaraki-tsukuba | 別題材・文字入り出力不採用 / 未制作 |
 5題材統合ZIPを検証。公開台帳は14素材28 WebPを維持。外部候補一覧は artwork-drafts/landmark-batch-index.json。名所141題材のメタデータ監査をCIに追加。
+
+## Phase 6A-5 Batch 08
+| ID | 制作状況 |
+|---|---|
+| landmark-ibaraki-tsukuba | 独立原画・派生2点制作 / draft未登録 |
+統合ZIP6題材の実ファイル照合・改変検知をローカルで確認。公開台帳は変更しない。

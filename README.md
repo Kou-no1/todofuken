@@ -239,3 +239,6 @@ npm run generate:prefectures
 
 ## Phase 6A-5 Batch 07
 大内宿の独立原画1点を制作し、外部候補5題材の統合ZIPへ追加。北海道・東北7道県で登録済みまたは外部制作候補が最低1点ずつ存在する。登録済み名所8点（4都道県）、外部候補5点（5県）、未制作128題材。`npm run audit:art-coverage` は47都道府県のメタデータ集計と重複・寸法・ID・ハッシュ整合の検証を実施し、CIのQA成果物にJSONを出す。外部ZIPそのものはCI未検証。筑波山は不一致出力を不採用。既存公開資材・保存・販売原本は未変更。
+
+## Phase 6A-5 Batch 08
+筑波山の独立原画1点を追加し6題材の外部候補ZIPへ統合。`python scripts/verify-landmark-batch.py /path/to/todofuken_landmark_art_batch03_08.zip` で外部ZIPを個別台帳と照合（読み取りのみ・Pillow必須）。ローカルの実ZIPと台帳写しで成功・改変検知を確認。合成素材によるCI試験追加。名所登録済み8、外部候補6。公開版・学習記録・販売原本は未変更。

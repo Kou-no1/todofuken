@@ -5,12 +5,13 @@
     "landmark-miyagi-matsushima",
     "landmark-akita-kakunodate",
     "landmark-yamagata-yamadera",
-    "landmark-fukushima-ouchijuku"
+    "landmark-fukushima-ouchijuku",
+    "landmark-ibaraki-tsukuba"
   ],
   "pack": {
-    "file": "todofuken_landmark_art_batch03_07.zip",
-    "bytes": 18900095,
-    "sha256": "0024ec884627aef2159a95c764022c4f7e37fbff524fb17982733f7ab2871550"
+    "file": "todofuken_landmark_art_batch03_08.zip",
+    "bytes": 22371506,
+    "sha256": "36540960f6f09f48a603f6483947104cf6be746c1eb6bd462c93f2cca5907152"
   },
   "scope": "metadata-only; original and derivatives stored outside public repository"
 }
