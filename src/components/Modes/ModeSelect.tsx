@@ -340,6 +340,7 @@ export function ModeSelect({
           <button type="button" data-view="landmarks" disabled={launchingMode!==null} onClick={()=>startLaunch("landmarks",()=>onAtlas("landmarks"))}><span className="secondary-visual secondary-landmark-preview" aria-hidden="true"><JourneyArt id="landmark-saitama-nagatoro" variant="thumb" caption={false}/></span><span><strong>名所・文化をめぐる</strong><small>全国141名所・探究パスポート</small></span><span aria-hidden="true">→</span></button>
           <button type="button" data-view="song" disabled={launchingMode!==null} onClick={()=>startLaunch("song",()=>onAtlas("song"))}><span className="secondary-visual" aria-hidden="true">歌</span><span><strong>歌でおぼえる</strong><small>音楽に合わせて47県の地図</small></span><span aria-hidden="true">→</span></button>
           <button type="button" data-view="learning" disabled={launchingMode!==null} onClick={()=>startLaunch("learning",()=>onAtlas("learning"))}><span className="secondary-visual" aria-hidden="true">録</span><span><strong>学習のきろく</strong><small>地方・分野別の進み具合</small></span><span aria-hidden="true">→</span></button>
+          <button type="button" data-view="map-skills" disabled={launchingMode!==null} onClick={()=>startLaunch("map-skills",()=>onAtlas("map-skills"))}><span className="secondary-visual" aria-hidden="true">↑北</span><span><strong>地図探検ラボ</strong><small>方位・縮尺・距離を読み取る</small></span><span aria-hidden="true">→</span></button>
         </div>
       </section>
       <section className="flagship-section" aria-labelledby="flagship-daily-title">

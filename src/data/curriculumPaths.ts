@@ -1,15 +1,17 @@
 import type {AtlasView} from "../components/Modes/AtlasMode";
 export const CURRICULUM_SOURCE={title:"文部科学省 現行学習指導要領関連資料（社会科等）2025年9月26日 資料7 p.8",url:"https://www.mext.go.jp/content/20250926-mxt_kyoiku01-000044902_10.pdf#page=8",checkedAt:"2026-12-13"} as const;
 export type LearningRoute=AtlasView|"puzzle";
-export type PathPreview="map"|"capital"|"landmark"|"food"|"industry"|"compare"|"test"|"paper";
+export type PathPreview="map"|"capital"|"landmark"|"food"|"industry"|"compare"|"test"|"paper"|"compass";
 export type LearningUnit={id:string;label:string;goal:string;action:string;view:LearningRoute;preview:PathPreview;scope:"core"|"extension";reference:string};
 export type LearningStage={id:string;label:string;description:string;units:readonly LearningUnit[]};
 export const curriculumPaths:readonly LearningStage[]=[
- {id:"grade3",label:"小3・地域",description:"身近な地域の学習を広げる発展活動です。市区町村の詳しい地図は学校の地図や地図帳と組み合わせよう。",units:[
+ {id:"grade3",label:"小3・地域",description:"身近な地域の地図を読む練習と関連発展です。市区町村の詳しい地図は学校の地図や地図帳と組み合わせよう。",units:[
+  {id:"g3-direction",label:"四方位・地図の読み方",goal:"北を手がかりに、出発点から見た場所の方位を答える。",action:"方位を練習する",view:"map-skills",preview:"compass",scope:"core",reference:"第3学年 身近な地域の地図活用／国土地理院 小学3・4年 方位"},
   {id:"g3-local",label:"自分の住む県を見つける",goal:"市や町がある県と、周りの県を地図で見つける。",action:"県の地図をしらべる",view:"atlas",preview:"map",scope:"extension",reference:"第3学年(1) 身近な地域や市区町村の様子の関連活動"},
   {id:"g3-work",label:"地域の仕事をしらべる",goal:"住んでいる県の特産品から、地域の仕事に目を向ける。",action:"産品を見てみる",view:"production",preview:"food",scope:"extension",reference:"第3学年(2) 地域に見られる生産や販売の仕事の関連活動"}]},
  {id:"grade4",label:"小4・都道府県",description:"47都道府県の名前と位置から、県の特色・文化へ。県庁所在地は関連する発展練習です。",units:[
   {id:"g4-position",label:"47都道府県の名前と位置",goal:"県の形と場所を地図上で結び付ける。",action:"パズルで覚える",view:"puzzle",preview:"map",scope:"core",reference:"第4学年(1) 都道府県の様子"},
+  {id:"g4-map-skills",label:"八方位・縮尺",goal:"八方位や地図の長さを手がかりに、場所の関係を説明する。",action:"地図探検ラボへ",view:"map-skills",preview:"compass",scope:"extension",reference:"国土地理院 小学3・4年 方位・距離と縮尺（関連練習）"},
   {id:"g4-capital",label:"県庁所在地",goal:"県名と県庁所在地の名前・位置を結び付ける。",action:"県庁所在地を練習",view:"capital-map",preview:"capital",scope:"extension",reference:"第4学年(1) の関連発展"},
   {id:"g4-culture",label:"県の伝統や文化",goal:"名所を調べ、地域の文化とくらしのつながりを説明する。",action:"名所を探究する",view:"landmarks",preview:"landmark",scope:"core",reference:"第4学年(4) 県内の伝統や文化、先人の働き・(5) 県内の特色ある地域の様子"}]},
  {id:"grade5",label:"小5・国土と産業",description:"山や川、農業や工業の資料を比べ、日本の国土とくらしの関係を考えよう。水産業など未収録の内容は教科書を使って補ってください。",units:[
