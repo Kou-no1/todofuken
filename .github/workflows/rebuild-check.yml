@@ -18,6 +18,11 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      - name: Test local artwork importer isolation
+        run: |
+          python3 -m venv "$RUNNER_TEMP/art-import-qa"
+          "$RUNNER_TEMP/art-import-qa/bin/python" -m pip install Pillow==12.3.0
+          "$RUNNER_TEMP/art-import-qa/bin/python" scripts/test-import-journey-pack.py
       - run: npm run build
       - run: npm run build:pages
       - name: Install isolated browser test tools

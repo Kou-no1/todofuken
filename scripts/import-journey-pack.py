@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate a draft asset pack, then optionally register explicitly reviewed items.
+"""Validate a draft asset pack; optionally stage local candidates or register reviewed items.
 Dry run by default. Pillow is required; originals stay in a private archive.
 The ZIP is read in memory per file, never extracted by paths supplied by the ZIP."""
 import argparse, datetime, hashlib, io, json, pathlib, re, zipfile
@@ -23,14 +23,18 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("pack",type=pathlib.Path)
     p.add_argument("--archive",type=pathlib.Path,help="Private path outside the repository")
-    p.add_argument("--approve-id",action="append",default=[],help="Repeat only for independently reviewed assets")
+    mode=p.add_mutually_exclusive_group()
+    mode.add_argument("--approve-id",action="append",default=[],help="Repeat only for independently reviewed assets")
+    mode.add_argument("--candidate-id",action="append",default=[],help="Stage selected drafts for local development preview ONLY; never deploy candidates")
     p.add_argument("--review-note",default="")
     p.add_argument("--rights-note",default="")
     p.add_argument("--checked-at",default="")
     a=p.parse_args()
     approved=set(a.approve_id)
-    if approved:
-        require(a.archive and a.review_note.strip() and a.rights_note.strip() and a.checked_at,"Approval requires private archive, review note, rights note and date")
+    candidates=set(a.candidate_id)
+    selected=approved|candidates
+    if selected:
+        require(a.archive and a.review_note.strip() and a.rights_note.strip() and a.checked_at,"Registration requires private archive, review note, rights note and date")
         archive=a.archive.resolve()
         require(archive!=ROOT and ROOT not in archive.parents,"Archive must be outside the repository")
         approval_date=checked_date(a.checked_at)
@@ -38,6 +42,7 @@ def main():
     require(len(pref_ids)==47,"Expected 47 stable prefecture IDs")
     extra_ids={r["id"] for r in json.loads((ROOT/"src/data/landmarkEntries.json").read_text(encoding="utf-8"))}
     old=json.loads(MANIFEST.read_text(encoding="utf-8"))
+    require(not any(m["id"] in candidates and m["status"]=="approved" for m in old),"Candidate staging cannot replace an approved asset")
     records=[];private_payloads=[];public_payloads=[];seen=set()
     with zipfile.ZipFile(a.pack) as z:
         infos=z.infolist(); names=[i.filename for i in infos]
@@ -69,22 +74,26 @@ def main():
                 require(0<len(raw)<=450000 and len(raw)==v["bytes"] and sha(raw)==v["sha256"] and name.endswith(v["sha256"][:12]+".webp"),"Variant checksum mismatch "+name)
                 verified_image(raw,"WEBP",(v["width"],v["height"]))
                 payloads.append((name,raw))
-                if id in approved: public_payloads.append((ROOT/"public"/v["path"],raw))
-            if id in approved:
-                require(approval_date>=checked_date(m["generatedAt"]),"Approval before generation")
-                m={**m,"status":"approved","checkedAt":a.checked_at,"reviewNote":a.review_note,"rightsNote":a.rights_note}
+                if id in selected: public_payloads.append((ROOT/"public"/v["path"],raw))
+            if id in selected:
+                require(approval_date>=checked_date(m["checkedAt"]),"Registration date before source review")
+                m={**m,"status":"approved" if id in approved else "candidate","checkedAt":a.checked_at,"reviewNote":a.review_note,"rightsNote":a.rights_note}
+                m.pop("approvalScope",None)
+                if id in candidates:
+                    m["approvalScope"]="local-preview-only"
+                    m["rightsNote"]="LOCAL PREVIEW ONLY; NOT APPROVED FOR RELEASE. "+a.rights_note
                 payloads.append(("metadata.json",(json.dumps(m,ensure_ascii=False,indent=2)+"\n").encode()))
                 private_payloads.extend((archive/id/m["originalSha256"]/name,raw) for name,raw in payloads)
                 records.append(m)
-    require(approved<=seen,"Approved IDs not in pack: "+str(approved-seen))
+    require(selected<=seen,"Selected IDs not in pack: "+str(selected-seen))
     print("Validated "+str(len(seen))+" draft(s): "+", ".join(sorted(seen)))
-    if not approved:
+    if not selected:
         print("Dry run; no files modified.")
         return
     # Check all destinations before writing; originals and variants are immutable.
     for dest,raw in private_payloads+public_payloads:
         require(not dest.exists() or sha(dest.read_bytes())==sha(raw) or dest.name=="metadata.json","Asset conflict "+str(dest))
-    new=[m for m in old if m["id"] not in approved]+records
+    new=[m for m in old if m["id"] not in selected]+records
     new_paths={v[k]["path"] for v in new for k in ("thumb","detail")}
     require(len(new_paths)==2*len(new),"Duplicate public path")
     for dest,raw in private_payloads+public_payloads:
@@ -94,9 +103,12 @@ def main():
     tmp.write_text(json.dumps(sorted(new,key=lambda x:x["id"]),ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     tmp.replace(MANIFEST)
     for m in old:
-        if m["id"] in approved:
+        if m["id"] in selected:
             for k in ("thumb","detail"):
                 path=m[k]["path"]
                 if path not in new_paths and re.fullmatch(r"atlas-art/"+re.escape(m["id"])+r"-(thumb|detail)-[0-9a-f]{12}\.webp",path): (ROOT/"public"/path).unlink(missing_ok=True)
-    print("Registered "+str(len(records))+" reviewed items locally; commit/deploy separately.")
+    if candidates:
+        print("Staged "+str(len(records))+" LOCAL preview candidates; do not commit or deploy these files. Release requires separate review and --approve-id.")
+    else:
+        print("Registered "+str(len(records))+" reviewed items locally; commit/deploy separately.")
 if __name__=="__main__": main()

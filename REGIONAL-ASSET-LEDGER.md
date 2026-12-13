@@ -254,3 +254,12 @@ Batch 02の4題材・8WebPを候補版へ登録。ハッシュ・実寸・出典
 | landmark-iwate-jodogahama | 原画1点・派生WebP2点制作済み / draft・未登録 | 1536×1024 |
 | landmark-miyagi-matsushima | 題材不一致のため不採用・再制作 | — |
 原画・派生画像はリポジトリ外の制作ZIP。`artwork-drafts/landmark-iwate-jodogahama.json` と `artwork-drafts/BATCH03-HANDOFF.md` に記録。公開承認・商用・印刷は未確認。既存14登録題材を維持。
+
+## Phase 6A-5 Batch 04
+| ID | 制作状況 |
+|---|---|
+| landmark-miyagi-matsushima | 独立原画1点・派生WebP2点・draft未登録 |
+| landmark-akita-kakunodate | 文字入り分割出力不採用・未制作 |
+| landmark-yamagata-yamadera | 文字入り分割出力不採用・未制作 |
+| landmark-fukushima-ouchijuku | 文字入り分割出力不採用・未制作 |
+統合ZIPには浄土ヶ浜と松島の2候補のみ。公開台帳は変更しない。既存approvedを置換できないローカル候補登録モードを追加、公開・商用承認と区別する。
