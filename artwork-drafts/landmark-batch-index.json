@@ -8,12 +8,13 @@
     "landmark-fukushima-ouchijuku",
     "landmark-ibaraki-tsukuba",
     "landmark-tochigi-kegon",
-    "landmark-chiba-inubosaki"
+    "landmark-chiba-inubosaki",
+    "landmark-tokyo-tower"
   ],
   "pack": {
-    "file": "todofuken_landmark_art_batch03_10.zip",
-    "bytes": 29457468,
-    "sha256": "6880bfadece0e72b3fc1d6bf359844c6ff61472adf6616574e02782630add3db"
+    "file": "todofuken_landmark_art_batch03_11.zip",
+    "bytes": 32891388,
+    "sha256": "b0f74e595d9c2a74055c1dc60bb338a457161e97e7b6a73a8a630ffa1d21e32e"
   },
   "scope": "metadata-only; original and derivatives stored outside public repository"
 }
