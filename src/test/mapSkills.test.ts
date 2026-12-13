@@ -4,7 +4,7 @@ describe("map skills",()=>{
  it("contains 32 unique, valid questions with exactly 8 in each mode",()=>{
   expect(mapSkillQuestions).toHaveLength(32);
   expect(new Set(mapSkillQuestions.map(q=>q.id)).size).toBe(32);
-  for(const m of mapSkillModes)expect(questionsForMapSkill(m.id)).toHaveLength(8);
+  for(const m of mapSkillModes){const qs=questionsForMapSkill(m.id);expect(qs).toHaveLength(8);expect(new Set(qs.map(q=>q.choices.indexOf(q.answer))).size).toBe(m.id==="eight"?8:4);}
   for(const q of mapSkillQuestions){
    expect(q.choices.includes(q.answer)).toBe(true);
    expect(new Set(q.choices).size).toBe(q.choices.length);

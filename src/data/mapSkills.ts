@@ -41,7 +41,7 @@ function directionQuestion(mode:"four"|"eight",i:number):MapSkillQuestion{
  const ds=mode==="four"?fourDirections:compass,d=ds[i%ds.length];
  const length=mode==="four"&&i>=4?2:1;
  const from={x:2,y:2},to={x:2+d.dx*length,y:2+d.dy*length};
- const pool=ds.map(o=>o.label);
+ const pool=[d.label,...ds.filter(o=>o.label!==d.label).map(o=>o.label)];
  return {id:mode+"-"+(i+1),mode,from,to,prompt:"Aから見て、Bはどの方位にある？",choices:rotate(pool,i+1),answer:d.label,hint:"Aを出発点にして、北を上にした方位の図と見比べよう。",explanation:"AからBへ進む向きは"+d.label+"（"+d.reading+"）です。"};
 }
 function scaleQuestion(mode:"scale"|"mixed",i:number):MapSkillQuestion{
@@ -52,7 +52,7 @@ function scaleQuestion(mode:"scale"|"mixed",i:number):MapSkillQuestion{
  const meters=mapDistanceMeters(cm,denominator)!;
  const distance=meters.toLocaleString("ja-JP")+" m";
  const answer=mode==="scale"?distance:d.label+"・"+distance;
- const alternatives=mode==="scale"?[meters*2,meters/2,meters+denominator/100].filter((m,j,all)=>m!==meters&&all.indexOf(m)===j).map(m=>m.toLocaleString("ja-JP")+" m"):
+ const alternatives=mode==="scale"?[meters*2,meters/2,meters+denominator/100,meters+2*denominator/100].filter((m,j,all)=>m!==meters&&all.indexOf(m)===j).slice(0,3).map(m=>m.toLocaleString("ja-JP")+" m"):
   [fourDirections[(i+1)%4].label+"・"+distance,d.label+"・"+(meters*2).toLocaleString("ja-JP")+" m",fourDirections[(i+2)%4].label+"・"+(meters*2).toLocaleString("ja-JP")+" m"];
  return {id:mode+"-"+(i+1),mode,from,to,denominator,prompt:mode==="scale"?"AからBまでの実際の直線距離は？":"AからBは、どの方位へ何m？",choices:rotate([answer,...alternatives],i+1),answer,hint:"地図の1マスを1 cmとする模型だよ。1 cmが実際に何mか確かめよう。",explanation:"模型上は"+cm+" cm。"+cm+" × "+denominator.toLocaleString("ja-JP")+" ÷ 100 = "+meters.toLocaleString("ja-JP")+" m。"+(mode==="mixed"?"方位は"+d.label+"です。":"cmからmへ直すために100で割ります。")};
 }

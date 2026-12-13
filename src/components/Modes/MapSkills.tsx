@@ -15,7 +15,7 @@ function PracticeMap({q,reveal}:{q:MapSkillQuestion;reveal:boolean}){
    {Array.from({length:25},(_,i)=>{const x=i%5,y=Math.floor(i/5),a=x===q.from.x&&y===q.from.y,b=x===q.to.x&&y===q.to.y;const onLine=reveal&&q.denominator!==undefined&&(q.from.x===q.to.x?x===q.from.x&&y>=Math.min(q.from.y,q.to.y)&&y<=Math.max(q.from.y,q.to.y):y===q.from.y&&x>=Math.min(q.from.x,q.to.x)&&x<=Math.max(q.from.x,q.to.x));return <div key={i} className={"map-skills-cell"+(onLine?" is-line":"")+(a?" is-start":b?" is-goal":"")}>{a?<span>A</span>:b?<span>B</span>:null}</div>;})}
   </div>
   <p className="map-skills-legend"><b>A</b> 出発地点　<b>B</b> 目的地</p>
-  {q.denominator!==undefined&&<div className="map-skills-scale"><strong>模型の縮尺 1 : {q.denominator.toLocaleString("ja-JP")}</strong><span>中心と中心の間隔 1マス = 地図上の1 cmとする。実際の画面を定規で測る問題ではありません。</span><div className="map-skills-scale-bar" aria-label={"1マスは実際の"+q.denominator/100+"メートル"}><i/><span>0</span><span>{(q.denominator/100).toLocaleString("ja-JP")} m</span></div>{reveal&&<span>中心間の長さ：{straightGridLength(q.from,q.to)}マス</span>}</div>}
+  {q.denominator!==undefined&&<div className="map-skills-scale"><strong>模型の縮尺 1 : {q.denominator.toLocaleString("ja-JP")}</strong><span>中心と中心の間隔 1マス = 地図上の1 cmとする。実際の画面を定規で測る問題ではありません。</span><strong className="map-skills-unit">1マスは実際の {(q.denominator/100).toLocaleString("ja-JP")} m</strong>{reveal&&<span>中心間の長さ：{straightGridLength(q.from,q.to)}マス</span>}</div>}
  </div>;
 }
 function AnswerText({value}:{value:string}){
