@@ -7,6 +7,7 @@ import {regionalStudyById,AGRICULTURE_SOURCE} from "../../data/regionalStudy";
 import {INDUSTRY_SOURCE} from "../../data/productionStudy";
 import {layerById,layerMetrics,layerMax,layerBand,layerRanges,layerValue,scopedFeatures,compareLayer,type LayerMetric} from "../../data/layeredAtlas";
 import "../../styles/layered-atlas.css";
+import {LayeredWorksheet} from "./LayeredWorksheet";
 const palette=["#edf4f7","#c6e1e8","#8abdcf","#437f9c","#184d70"];
 const pointColors={mountain:"#80532a",river:"#135c9a",plain:"#36714b",industry:"#7e488c"};
 const num=(n:number)=>n.toLocaleString("ja-JP");
@@ -56,6 +57,7 @@ export function LayeredAtlas({onExplore}:{onExplore:(id:string)=>void}){
    <div className="atlas-options">{pair.map(p=><button key={p.slot} type="button" onClick={()=>onExplore(p.id)}>{prefectureById.get(p.id)?.name}の図鑑へ →</button>)}</div></div>
   </div>
   <section className="layered-inquiry"><h3>4. 地図から考えてみよう</h3><p>山・川・平野と産業の分布にどんな関係がありそう？ 似たところと違うところを一つずつ説明しよう。地図だけで原因は決めず、交通・気候・人口など別の資料も調べよう。</p></section>
+  <LayeredWorksheet input={{metric,left,right,kinds}}/>
   <details className="capital-map-source"><summary>資料・統計の読み方と注意</summary><p><a href={AGRICULTURE_SOURCE.url} target="_blank" rel="noopener noreferrer">{AGRICULTURE_SOURCE.title}</a>（2024年・億円、既存収録値）。</p><p><a href={INDUSTRY_SOURCE.url} target="_blank" rel="noopener noreferrer">{INDUSTRY_SOURCE.title}</a>（出荷額は2023年、従業者・事業所数は2024年6月1日。個人経営等を除く公表推計）。<a href={INDUSTRY_SOURCE.corrections} target="_blank" rel="noopener noreferrer">統計表・訂正情報</a>。農業産出額と製造品出荷額等は意味が異なり、合計・比率・利益としては比較しません。最新版の数値への再照合は未実施です。</p><p>既存の学習用簡略境界と代表座標を使用。色は全国の絶対額等の区分で、面積当たりの密度ではありません。学習状態は保存しません。</p><ul>{[...new Map(points.map(f=>[f.source,mapFeatureSource(f)])).values()].map(s=><li key={s.url}><a href={s.url} target="_blank" rel="noopener noreferrer">{s.title}</a></li>)}</ul></details>
  </section>;
 }
