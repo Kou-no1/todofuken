@@ -1,0 +1,32 @@
+{
+  "id": "landmark-kanagawa-ashinoko",
+  "status": "draft",
+  "origin": "generated",
+  "generatedAt": "2026-12-13",
+  "checkedAt": "2026-12-13",
+  "sourceTitle": "箱根町観光協会 芦ノ湖（参照候補・再照合待ち）",
+  "sourceUrl": "https://www.hakone.or.jp/6317",
+  "alt": "湖と森林、遠方の富士山を描いた生成参考画",
+  "description": "芦ノ湖の景観を学ぶ参考画。",
+  "reviewNote": "目視で題材一致を確認。実景・鳥居・船の配置や公式資料との再照合は未確認。",
+  "rightsNote": "独自生成候補。公開・商用印刷未承認。",
+  "originalWidth": 1536,
+  "originalHeight": 1024,
+  "originalSha256": "6056cd63508a83692e4c25849d9c16a8795fe14b277d173f88e4b531996ff745",
+  "version": "v0.1",
+  "originalPath": "landmark-kanagawa-ashinoko/original.png",
+  "thumb": {
+    "path": "atlas-art/landmark-kanagawa-ashinoko-thumb-59fe961f2d2c.webp",
+    "width": 320,
+    "height": 213,
+    "bytes": 28158,
+    "sha256": "59fe961f2d2c99ac0376030096f717ff04ac5990339629b29251de34961a1751"
+  },
+  "detail": {
+    "path": "atlas-art/landmark-kanagawa-ashinoko-detail-df1fbfaddcc6.webp",
+    "width": 960,
+    "height": 640,
+    "bytes": 213100,
+    "sha256": "df1fbfaddcc6b3d4d5d5ac9885a76c20461f479d9a900edbcbd038c33a04627d"
+  }
+}

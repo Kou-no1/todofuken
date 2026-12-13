@@ -9,12 +9,13 @@
     "landmark-ibaraki-tsukuba",
     "landmark-tochigi-kegon",
     "landmark-chiba-inubosaki",
-    "landmark-tokyo-tower"
+    "landmark-tokyo-tower",
+    "landmark-kanagawa-ashinoko"
   ],
   "pack": {
-    "file": "todofuken_landmark_art_batch03_11.zip",
-    "bytes": 32891388,
-    "sha256": "b0f74e595d9c2a74055c1dc60bb338a457161e97e7b6a73a8a630ffa1d21e32e"
+    "file": "todofuken_landmark_art_batch03_12.zip",
+    "bytes": 36296127,
+    "sha256": "de7cd06483d8b7b09550d6b5d857fa51b8b73604ce0734b7eb3b04fd63b1f621"
   },
   "scope": "metadata-only; original and derivatives stored outside public repository"
 }
