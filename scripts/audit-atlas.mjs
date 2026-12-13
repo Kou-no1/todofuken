@@ -144,7 +144,7 @@ try {
     assert.equal(await page.locator(".mode-card").count(),6);
     await page.locator(".atlas-adult-entry").click();
     assert.equal(await page.locator(".atlas-guide").count(),1);
-    assert.equal(await page.locator(".learning-pack-steps button").count(),6);
+    assert.deepEqual(await page.locator(".learning-pack-steps button").evaluateAll(els=>els.map(el=>el.getAttribute("data-pack-view"))),["atlas","gallery","capital-map","feature-map","production","geography-test","map-skills"]);
     await page.locator('[data-pack-view="feature-map"]').click();
     await page.locator(".feature-map-study").waitFor();
     await page.locator(".atlas-footer button").click();
