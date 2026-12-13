@@ -278,3 +278,10 @@ Batch 02の4題材・8WebPを候補版へ登録。ハッシュ・実寸・出典
 | landmark-yamagata-yamadera | 独立原画・派生2点制作 / draft未登録 |
 | landmark-fukushima-ouchijuku | 不一致・文字入り出力不採用 / 未制作 |
 浄土ヶ浜・松島・角館・山寺の4題材統合ZIPを検証。公開登録数は変更しない。
+
+## Phase 6A-5 Batch 07
+| ID | 制作状況 |
+|---|---|
+| landmark-fukushima-ouchijuku | 独立原画・派生2点制作 / draft未登録 |
+| landmark-ibaraki-tsukuba | 別題材・文字入り出力不採用 / 未制作 |
+5題材統合ZIPを検証。公開台帳は14素材28 WebPを維持。外部候補一覧は artwork-drafts/landmark-batch-index.json。名所141題材のメタデータ監査をCIに追加。

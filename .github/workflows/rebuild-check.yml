@@ -18,6 +18,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      - run: node --test scripts/test-art-coverage.mjs
+      - run: npm run audit:art-coverage
       - name: Test local artwork importer isolation
         run: |
           python3 -m venv "$RUNNER_TEMP/art-import-qa"

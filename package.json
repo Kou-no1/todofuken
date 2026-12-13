@@ -10,7 +10,8 @@
     "generate:prefectures": "node scripts/generate-prefecture-paths.cjs",
     "preview": "vite preview --host 127.0.0.1",
     "test": "vitest run",
-    "verify:art": "node scripts/verify-journey-art.mjs"
+    "verify:art": "node scripts/verify-journey-art.mjs",
+    "audit:art-coverage": "node scripts/audit-art-coverage.mjs"
   },
   "dependencies": {
     "react": "19.2.7",

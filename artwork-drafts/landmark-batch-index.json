@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "ids": [
+    "landmark-iwate-jodogahama",
+    "landmark-miyagi-matsushima",
+    "landmark-akita-kakunodate",
+    "landmark-yamagata-yamadera",
+    "landmark-fukushima-ouchijuku"
+  ],
+  "pack": {
+    "file": "todofuken_landmark_art_batch03_07.zip",
+    "bytes": 18900095,
+    "sha256": "0024ec884627aef2159a95c764022c4f7e37fbff524fb17982733f7ab2871550"
+  },
+  "scope": "metadata-only; original and derivatives stored outside public repository"
+}
