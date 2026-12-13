@@ -6,7 +6,8 @@ const steps:readonly {label:string;description:string;view:AtlasView}[]=[
  {label:"4. 地形を考える",description:"山地・河川・平野とくらしの関係を調べる。",view:"feature-map"},
  {label:"5. 産業をくらべる",description:"農業・工業の資料を読み取り、違いを説明する。",view:"production"},
  {label:"6. 苦手を復習する",description:"総合地理テストで理解を確かめる。",view:"geography-test"},
- {label:"補助：地図を読み取る",description:"四方位・八方位と縮尺を練習する。",view:"map-skills"}
+ {label:"補助：地図を読み取る",description:"四方位・八方位と縮尺を練習する。",view:"map-skills"},
+ {label:"発展：地図を重ねる",description:"地形の代表地点と統計地図を見比べ、2県の特色を考える。",view:"layered-atlas"}
 ];
 export function LearningPackGuide({onNavigate}:{onNavigate:(view:AtlasView)=>void}){
  return <section className="learning-pack-guide" aria-labelledby="learning-pack-guide-title">

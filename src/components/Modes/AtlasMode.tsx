@@ -17,10 +17,11 @@ import { SongPractice } from "./SongPractice";
 import { LearningPackGuide } from "./LearningPackGuide";
 import { GeographyPrintSample } from "./GeographyPrintSample";
 import { MapSkills } from "./MapSkills";
+import { LayeredAtlas } from "./LayeredAtlas";
 import "../../styles/learning-pack-guide.css";
 import { LearningDashboard, LearningBackupPanel } from "./LearningDashboard";
 
-export type AtlasView = "atlas" | "themes" | "quiz" | "guide" | "compare" | "food" | "gallery" | "capital-map" | "geography-test" | "production" | "feature-map" | "song" | "learning" | "landmarks" | "map-skills";
+export type AtlasView = "atlas" | "themes" | "quiz" | "guide" | "compare" | "food" | "gallery" | "capital-map" | "geography-test" | "production" | "feature-map" | "song" | "learning" | "landmarks" | "map-skills" | "layered-atlas";
 type View = AtlasView;
 const views = [
   { id: "atlas", name: "47都道府県ずかん", desc: "名前・形・県庁所在地" },
@@ -36,7 +37,8 @@ const views = [
   { id: "song", name: "歌でおぼえる", desc: "音楽と地図の同期・手動練習" },
   { id: "learning", name: "学習のきろく", desc: "分野・地方ごとにふりかえる" },
   { id: "landmarks", name: "名所・文化をめぐる", desc: "全国の名所図鑑・探究パスポート" },
-  { id: "map-skills", name: "地図探検ラボ", desc: "四方位・八方位・距離と縮尺" }
+  { id: "map-skills", name: "地図探検ラボ", desc: "四方位・八方位・距離と縮尺" },
+  { id: "layered-atlas", name: "重ねてくらべる日本地図", desc: "地形と農業・工業統計を重ねる" }
 ] as const;
 
 function Ruby({ text, reading }: { text: string; reading: string }) {
@@ -224,6 +226,7 @@ export function AtlasMode({ onHome, initialView = "atlas" }: { onHome: () => voi
       {view === "feature-map" && <FeatureMapStudy/>}
       {view === "song" && <SongPractice/>}
       {view === "map-skills" && <MapSkills/>}
+      {view === "layered-atlas" && <LayeredAtlas onExplore={id=>{setRegion("all");pick(id);switchView("atlas");}}/>}
       {view === "learning" && <LearningDashboard onNavigate={switchView} onHome={onHome}/>}
       {view === "landmarks" && <LandmarkExplorer key={(landmarkScope.prefectureId??"all")+":"+(landmarkScope.landmarkId??"")} initialPrefectureId={landmarkScope.prefectureId} initialLandmarkId={landmarkScope.landmarkId} onExplore={id=>{setRegion("all");pick(id);switchView("atlas");}}/>}
       {view === "guide" && <section className="atlas-panel atlas-guide">

@@ -17,10 +17,11 @@ export const curriculumPaths:readonly LearningStage[]=[
  {id:"grade5",label:"小5・国土と産業",description:"山や川、農業や工業の資料を比べ、日本の国土とくらしの関係を考えよう。水産業など未収録の内容は教科書を使って補ってください。",units:[
   {id:"g5-land",label:"日本の国土・地形",goal:"代表的な山地・河川・平野の位置を地図で確かめる。",action:"地形マップを開く",view:"feature-map",preview:"map",scope:"core",reference:"第5学年(1) 国土の様子と国民生活"},
   {id:"g5-agriculture",label:"食料生産・農業",goal:"農業の統計を2県で比べて、地域の特色を考える。",action:"農業をくらべる",view:"compare",preview:"compare",scope:"core",reference:"第5学年(2) 農業や水産業における食料生産のうち農業"},
+  {id:"g5-layers",label:"地形と産業の関係",goal:"地形の代表地点を統計地図に重ね、2県を比較する。",action:"地図を重ねてみる",view:"layered-atlas",preview:"compare",scope:"extension",reference:"第5学年(1)・(2)・(3)をつなぐ関連活動"},
   {id:"g5-industry",label:"工業生産",goal:"工業統計・製品の例から地域ごとの特色を調べる。",action:"工業をしらべる",view:"production",preview:"industry",scope:"core",reference:"第5学年(3) 工業生産"}]},
  {id:"junior",label:"中学・地理",description:"日本の諸地域の関連学習です。統計資料の年度と単位、地域による特色の違いを考えよう。",units:[
   {id:"j-region",label:"日本の地域構成",goal:"地方区分と都道府県の位置を復習する。",action:"日本地図を確認",view:"atlas",preview:"map",scope:"core",reference:"地理的分野 A(1) 地域構成"},
-  {id:"j-compare",label:"地域的特色と比較",goal:"地形や産業の資料から地域の特色を説明する。",action:"地域をくらべる",view:"production",preview:"industry",scope:"core",reference:"地理的分野 C(2) 日本の地域的特色と地域区分・C(3) 日本の諸地域"},
+  {id:"j-compare",label:"地域的特色と比較",goal:"地形や産業の資料から地域の特色を説明する。",action:"地域をくらべる",view:"layered-atlas",preview:"industry",scope:"core",reference:"地理的分野 C(2) 日本の地域的特色と地域区分・C(3) 日本の諸地域"},
   {id:"j-review",label:"日本地理を振り返る",goal:"総合地理テストで苦手な分野を見つける。",action:"地理テストに挑戦",view:"geography-test",preview:"test",scope:"extension",reference:"地理的分野 A・C の一部に関連した復習"}]},
  {id:"unsure",label:"単元がわからない",description:"学年を決めなくても大丈夫。目的に合う学び方から始めよう。",units:[
   {id:"u-map",label:"まず名前と場所を覚えたい",goal:"地図を見て名前や形を知る。",action:"パズルで覚える",view:"puzzle",preview:"map",scope:"extension",reference:"自由選択"},

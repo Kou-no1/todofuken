@@ -42,6 +42,7 @@ jobs:
           node scripts/audit-feature-map.mjs
           node scripts/audit-song.mjs
           node scripts/audit-map-skills.mjs
+          node scripts/audit-layered-atlas.mjs
           node scripts/audit-ui.mjs
           node scripts/audit-learning.mjs
           node scripts/audit-handwriting.mjs

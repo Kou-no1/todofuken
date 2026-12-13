@@ -341,6 +341,7 @@ export function ModeSelect({
           <button type="button" data-view="song" disabled={launchingMode!==null} onClick={()=>startLaunch("song",()=>onAtlas("song"))}><span className="secondary-visual" aria-hidden="true">歌</span><span><strong>歌でおぼえる</strong><small>音楽に合わせて47県の地図</small></span><span aria-hidden="true">→</span></button>
           <button type="button" data-view="learning" disabled={launchingMode!==null} onClick={()=>startLaunch("learning",()=>onAtlas("learning"))}><span className="secondary-visual" aria-hidden="true">録</span><span><strong>学習のきろく</strong><small>地方・分野別の進み具合</small></span><span aria-hidden="true">→</span></button>
           <button type="button" data-view="map-skills" disabled={launchingMode!==null} onClick={()=>startLaunch("map-skills",()=>onAtlas("map-skills"))}><span className="secondary-visual" aria-hidden="true">↑北</span><span><strong>地図探検ラボ</strong><small>方位・縮尺・距離を読み取る</small></span><span aria-hidden="true">→</span></button>
+          <button type="button" data-view="layered-atlas" disabled={launchingMode!==null} onClick={()=>startLaunch("layered-atlas",()=>onAtlas("layered-atlas"))}><span className="secondary-visual secondary-bars" aria-hidden="true"><i/><i/><i/></span><span><strong>重ねてくらべる日本地図</strong><small>地形・農業・工業を見くらべる</small></span><span aria-hidden="true">→</span></button>
         </div>
       </section>
       <section className="flagship-section" aria-labelledby="flagship-daily-title">
