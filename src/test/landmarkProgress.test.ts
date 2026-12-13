@@ -1,6 +1,7 @@
 import {describe,it,expect,vi} from "vitest";
 import {landmarkRecords,landmarkById,landmarksForPrefecture} from "../data/landmarkCatalog";
 import {prefectures} from "../data/prefectures";
+import {journeyMedia} from "../data/journeyMedia";
 import {LANDMARK_PROGRESS_KEY,emptyLandmarkProgress,completeLandmark,parseLandmarkProgress,persistLandmarkProgress,loadLandmarkProgress,landmarkStudyStats,filterLandmarkStudy,nextUnfinishedLandmark,landmarkInquiry} from "../utils/landmarkProgress";
 describe("landmark inquiry passport",()=>{
  it("counts explicit self-confirmation only, deduplicates, and completes prefectures and the nation",()=>{
@@ -17,7 +18,9 @@ describe("landmark inquiry passport",()=>{
   const pool=landmarksForPrefecture("gunma");const p=completeLandmark(emptyLandmarkProgress(),pool[0].id);
   expect(filterLandmarkStudy(pool,p,"done").map(r=>r.id)).toEqual([pool[0].id]);
   expect(filterLandmarkStudy(pool,p,"todo")).toHaveLength(2);
-  expect(filterLandmarkStudy(landmarkRecords,p,"all",true)).toHaveLength(8);
+  const expectedIds=journeyMedia.filter(m=>landmarkById.has(m.id)).map(m=>m.id).sort();
+  expect(expectedIds.length).toBeGreaterThanOrEqual(8);
+  expect(filterLandmarkStudy(landmarkRecords,p,"all",true).map(r=>r.id).sort()).toEqual(expectedIds);
   expect(nextUnfinishedLandmark(pool,p,pool[2].id)?.id).toBe(pool[1].id);
   expect(nextUnfinishedLandmark([],p)).toBeUndefined();
   expect(landmarkRecords.every(r=>landmarkInquiry(r).length>0)).toBe(true);

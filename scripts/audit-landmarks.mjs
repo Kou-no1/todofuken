@@ -1,6 +1,10 @@
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import {openBrowser,dismissOnboarding} from "./browser-helpers.mjs";
+const media=JSON.parse(await fs.readFile("src/data/journeyMedia.json","utf8"));
+const landmarkMedia=media.filter(m=>m.id.startsWith("landmark-")||m.id.startsWith("place-"));
+assert.ok(landmarkMedia.length>=8,"Previously registered landmark images must be preserved");
+const mediaById=new Map(landmarkMedia.map(m=>[m.id,m]));
 const browser=await openBrowser(),out="artifacts/qa";await fs.mkdir(out,{recursive:true});
 try{for(const [width,height] of [[320,640],[390,844],[768,1024],[1440,900]]){
  const context=await browser.newContext({viewport:{width,height},reducedMotion:"reduce"}),page=await context.newPage(),errors=[];
@@ -10,7 +14,10 @@ try{for(const [width,height] of [[320,640],[390,844],[768,1024],[1440,900]]){
  assert.match(await page.locator(".landmark-result-count").textContent(),/141件/);
  assert.match(await page.locator(".landmark-passport-count").textContent(),/0 \/ 141/);
  await page.getByRole("button",{name:"イラストありのみ",exact:true}).click();
- assert.match(await page.locator(".landmark-result-count").textContent(),/8件/);
+ assert.match(await page.locator(".landmark-result-count").textContent(),new RegExp("^"+landmarkMedia.length+"件"));
+ const actualIllustratedIds=await page.locator(".landmark-grid .landmark-card").evaluateAll(els=>els.map(el=>el.getAttribute("data-landmark-id")));
+ assert.equal(actualIllustratedIds.length,Math.min(12,landmarkMedia.length));
+ assert.ok(actualIllustratedIds.every(id=>mediaById.has(id)));
  await page.getByRole("button",{name:"イラストありのみ",exact:true}).click();
  await page.locator(".landmark-pref-filter button").filter({hasText:"群馬県"}).click();
  await page.getByRole("button",{name:"まだの名所",exact:true}).click();
@@ -66,7 +73,7 @@ try{for(const [width,height] of [[320,640],[390,844],[768,1024],[1440,900]]){
  await page.locator('[data-landmark-id="landmark-aomori-oirase"]').click();
  assert.match(await page.locator(".landmark-detail").textContent(),/森林の環境/);
  await page.locator(".landmark-detail img").scrollIntoViewIfNeeded();
- await page.waitForFunction(()=>document.querySelector(".landmark-detail img")?.naturalWidth===762);
+ await page.waitForFunction(width=>document.querySelector(".landmark-detail img")?.naturalWidth===width,mediaById.get("landmark-aomori-oirase").detail.width);
  await page.locator(".landmark-detail .journey-art-expand").click();
  await page.locator(".art-viewer[open]").waitFor();await page.keyboard.press("Escape");
  await page.screenshot({path:`${out}/landmark-oirase-${width}.png`});
@@ -77,7 +84,7 @@ try{for(const [width,height] of [[320,640],[390,844],[768,1024],[1440,900]]){
  await page.screenshot({path:`${out}/landmark-gunma-${width}.png`});
  await page.locator('[data-landmark-id="landmark-gunma-tomioka"]').click();
  await page.locator(".landmark-detail img").scrollIntoViewIfNeeded();
- await page.waitForFunction(()=>document.querySelector(".landmark-detail img")?.naturalWidth===760);
+ await page.waitForFunction(width=>document.querySelector(".landmark-detail img")?.naturalWidth===width,mediaById.get("landmark-gunma-tomioka").detail.width);
  assert.match(await page.locator(".landmark-detail").textContent(),/木骨煉瓦造/);
  assert.match(await page.locator(".landmark-detail").textContent(),/探究ミッション/);
  await page.locator(".landmark-detail .journey-art-expand").click();
