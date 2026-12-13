@@ -263,3 +263,11 @@ Batch 02の4題材・8WebPを候補版へ登録。ハッシュ・実寸・出典
 | landmark-yamagata-yamadera | 文字入り分割出力不採用・未制作 |
 | landmark-fukushima-ouchijuku | 文字入り分割出力不採用・未制作 |
 統合ZIPには浄土ヶ浜と松島の2候補のみ。公開台帳は変更しない。既存approvedを置換できないローカル候補登録モードを追加、公開・商用承認と区別する。
+
+## Phase 6A-5 Batch 05
+| ID | 制作状況 |
+|---|---|
+| landmark-akita-kakunodate | 独立原画・派生2点制作 / draft未登録 |
+| landmark-yamagata-yamadera | 題材不一致のため未制作 |
+| landmark-fukushima-ouchijuku | 題材不一致のため未制作 |
+3題材の統合ZIPを検証。公開台帳への登録は未実施。Pagesビルドは承認済み画像のみを許可する。既存14素材28 WebPの状態は維持。

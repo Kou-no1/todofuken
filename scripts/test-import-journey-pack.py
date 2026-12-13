@@ -31,6 +31,7 @@ class ImportPack(unittest.TestCase):
             (root/"src/data").mkdir(parents=True)
             shutil.copy2(HERE/"import-journey-pack.py",root/"scripts")
             shutil.copy2(HERE/"verify-journey-art.mjs",root/"scripts")
+            shutil.copy2(HERE.parent/"package.json",root/"package.json")
             # The real importer insists on 47 stable IDs. Use the actual prefecture source.
             shutil.copy2(HERE.parent/"src/data/prefectures.ts",root/"src/data")
             (root/"src/data/landmarkEntries.json").write_text(json.dumps([{"id":ID}]),encoding="utf-8")
@@ -60,6 +61,11 @@ class ImportPack(unittest.TestCase):
             self.assertFalse(any((root/"public").rglob("*.png")))
             verify()
             verify("--require-approved",ok=False)
+            # A Pages build must fail at the asset gate, before any compiler or build output.
+            pages=subprocess.run(["npm","run","build:pages"],cwd=root,capture_output=True,text=True)
+            self.assertNotEqual(pages.returncode,0)
+            self.assertIn("Invalid metadata "+ID,pages.stdout+pages.stderr)
+            self.assertFalse((root/"docs").exists())
             run("--approve-id",ID,*common)
             approved=json.loads(manifest.read_text())[0]
             self.assertEqual(approved["status"],"approved")

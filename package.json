@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "build": "npm run verify:art && tsc -b && vite build && node scripts/build-pwa.mjs dist",
-    "build:pages": "npm run verify:art && tsc -b && vite build --outDir docs --base ./ && node scripts/build-pwa.mjs docs",
+    "build:pages": "npm run verify:art -- --require-approved && tsc -b && vite build --outDir docs --base ./ && node scripts/build-pwa.mjs docs",
     "generate:prefectures": "node scripts/generate-prefecture-paths.cjs",
     "preview": "vite preview --host 127.0.0.1",
     "test": "vitest run",
