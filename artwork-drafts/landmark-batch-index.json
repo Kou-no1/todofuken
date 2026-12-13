@@ -7,12 +7,13 @@
     "landmark-yamagata-yamadera",
     "landmark-fukushima-ouchijuku",
     "landmark-ibaraki-tsukuba",
-    "landmark-tochigi-kegon"
+    "landmark-tochigi-kegon",
+    "landmark-chiba-inubosaki"
   ],
   "pack": {
-    "file": "todofuken_landmark_art_batch03_09.zip",
-    "bytes": 26158890,
-    "sha256": "fc0778f77b7f229c98b7a75eb17d2e3789a8e67db08b38714614a8f51618b1dc"
+    "file": "todofuken_landmark_art_batch03_10.zip",
+    "bytes": 29457468,
+    "sha256": "6880bfadece0e72b3fc1d6bf359844c6ff61472adf6616574e02782630add3db"
   },
   "scope": "metadata-only; original and derivatives stored outside public repository"
 }

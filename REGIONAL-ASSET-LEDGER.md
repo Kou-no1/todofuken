@@ -298,3 +298,9 @@ Batch 02の4題材・8WebPを候補版へ登録。ハッシュ・実寸・出典
 | landmark-tochigi-kegon | 独立原画・派生2点制作 / draft未登録 |
 | landmark-chiba-inubosaki | 別題材出力不採用 / 未制作 |
 統合ZIP7題材を制作環境で検証。公開台帳は変更しない。
+
+## Phase 6A-5 Batch 10
+| ID | 制作状況 |
+|---|---|
+| landmark-chiba-inubosaki | 独立原画・派生2点制作 / draft未登録 |
+統合ZIP8題材を制作環境で検証。公開台帳は変更しない。
