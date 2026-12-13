@@ -1,0 +1,32 @@
+{
+  "id": "landmark-tochigi-kegon",
+  "status": "draft",
+  "origin": "generated",
+  "generatedAt": "2026-12-13",
+  "checkedAt": "2026-12-13",
+  "sourceTitle": "日光市観光協会 日光旅ナビ 華厳滝",
+  "sourceUrl": "https://www.nikko-kankou.org/spot/5",
+  "alt": "紅葉に囲まれた岩壁から落下する華厳滝と、周囲の細い滝を描いた生成参考画",
+  "description": "岩壁から落ちる大きな滝と、その周囲の小滝・森林の景観を観察するための参考イラスト。",
+  "reviewNote": "日光市観光協会の公式説明にある落差約97mの主瀑と周辺の細い小滝の特徴を目視照合。岩壁の形、滝幅・水量、伏流水の本数、樹木、実景の厳密な再現ではない。専門監修・公開採用・印刷試験は未実施。",
+  "rightsNote": "GPT Imagesによる独自生成の制作候補。公式写真の転載なし。公開採用・商用印刷・再配布は未承認。",
+  "originalWidth": 1536,
+  "originalHeight": 1024,
+  "originalSha256": "0c47c5d5debe05d109b62b43863fffd8c74cd21c86fd68c26534d501a7df855b",
+  "version": "v0.1",
+  "originalPath": "landmark-tochigi-kegon/original.png",
+  "thumb": {
+    "path": "atlas-art/landmark-tochigi-kegon-thumb-1674767eecc3.webp",
+    "width": 320,
+    "height": 213,
+    "bytes": 25862,
+    "sha256": "1674767eecc3d815ab68bd01237b96fa39911efbfb1d6eb3b87bc5a481c9f51b"
+  },
+  "detail": {
+    "path": "atlas-art/landmark-tochigi-kegon-detail-11caf629cb96.webp",
+    "width": 960,
+    "height": 640,
+    "bytes": 218868,
+    "sha256": "11caf629cb96d284aef6eaafeba945bdf8ae2ace0bc09bbfc7c1a687e84041ce"
+  }
+}

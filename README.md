@@ -242,3 +242,6 @@ npm run generate:prefectures
 
 ## Phase 6A-5 Batch 08
 筑波山の独立原画1点を追加し6題材の外部候補ZIPへ統合。`python scripts/verify-landmark-batch.py /path/to/todofuken_landmark_art_batch03_08.zip` で外部ZIPを個別台帳と照合（読み取りのみ・Pillow必須）。ローカルの実ZIPと台帳写しで成功・改変検知を確認。合成素材によるCI試験追加。名所登録済み8、外部候補6。公開版・学習記録・販売原本は未変更。
+
+## Phase 6A-5 Batch 09
+華厳滝の独立原画1点を追加し7題材の外部候補ZIPへ統合。前回6題材の個別ファイルをバイト単位で維持、全原画・WebPのハッシュ・実寸・形式・CRC・manifest一致を制作環境で検証。名所登録済み8、外部候補7。犬吠埼灯台は不一致出力不採用。公開版・学習記録・販売原本は未変更。
