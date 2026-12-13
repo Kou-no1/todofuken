@@ -247,3 +247,10 @@ Batch 02の4題材・8WebPを候補版へ登録。ハッシュ・実寸・出典
 | landmark-kagoshima-tanegashima-space | 種子島宇宙センター | 未制作・個別監修前 |
 | landmark-okinawa-churaumi | 沖縄美ら海水族館 | 未制作・個別監修前 |
 | landmark-okinawa-iriomote | 西表島 | 未制作・個別監修前 |
+
+## Phase 6A-5 名所原画 Batch 03
+| ID | 状態 | 実寸 |
+|---|---|---|
+| landmark-iwate-jodogahama | 原画1点・派生WebP2点制作済み / draft・未登録 | 1536×1024 |
+| landmark-miyagi-matsushima | 題材不一致のため不採用・再制作 | — |
+原画・派生画像はリポジトリ外の制作ZIP。`artwork-drafts/landmark-iwate-jodogahama.json` と `artwork-drafts/BATCH03-HANDOFF.md` に記録。公開承認・商用・印刷は未確認。既存14登録題材を維持。

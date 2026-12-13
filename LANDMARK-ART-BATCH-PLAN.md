@@ -53,3 +53,6 @@
 |43|landmark-okinawa-churaumi|沖縄美ら海水族館|[日本政府観光局 沖縄県ガイド（地域資料）](https://www.japan.travel/en/destinations/okinawa/okinawa/)|
 
 残る名所は個別監修の後に追加。画像数が変わった際には実ファイル・journeyMedia.jsonを検証し、テストの件数も更新する。
+
+## Batch 03（2026-12-13）
+浄土ヶ浜を独立原画1点として生成し、1536×1024pxの原画と320/960px WebPを制作ZIPに収録。公式資料の主要特徴と照合したdraft。松島は題材不一致のため不採用。公開登録済み名所は8/141のまま、別途新規制作候補1点。原画・派生バイナリは未転送。詳細は artwork-drafts/BATCH03-HANDOFF.md と個別JSON。

@@ -1,0 +1,32 @@
+{
+  "id": "landmark-iwate-jodogahama",
+  "status": "draft",
+  "origin": "generated",
+  "generatedAt": "2026-12-13",
+  "checkedAt": "2026-12-13",
+  "sourceTitle": "宮古市 浄土ヶ浜",
+  "sourceUrl": "https://www.city.miyako.iwate.jp/gyosei/soshiki/kanko/4/8/2/1/1154.html",
+  "alt": "白い岩が立つ海岸と岩の上の松、青く澄んだ海を描いた生成参考画",
+  "description": "浄土ヶ浜の白い流紋岩と松、海の色に注目する参考イラスト。",
+  "reviewNote": "宮古市公式資料の記述と照合し、白い流紋岩の険しい形状、松と青い海の特徴を目視確認した候補画。実際の岩の配置・大きさや地質構造の厳密な再現ではない。専門監修・採用判定・印刷試験は未実施。",
+  "rightsNote": "GPT Imagesの独自生成素材。公開採用・商用印刷・再配布は未承認。第三者写真の転載ではない。",
+  "originalWidth": 1536,
+  "originalHeight": 1024,
+  "originalSha256": "aa7a6b1d07006bf3d79aba8036ad486172272d8c0135140308f3c74d41e5deee",
+  "version": "v0.1",
+  "originalPath": "landmark-iwate-jodogahama/original.png",
+  "thumb": {
+    "path": "atlas-art/landmark-iwate-jodogahama-thumb-042ff3f72729.webp",
+    "width": 320,
+    "height": 213,
+    "bytes": 22742,
+    "sha256": "042ff3f72729dea8b43b1c0bcd3d51b7ddd74301863a5657a9d369b0ebdd0387"
+  },
+  "detail": {
+    "path": "atlas-art/landmark-iwate-jodogahama-detail-418477348186.webp",
+    "width": 960,
+    "height": 640,
+    "bytes": 200154,
+    "sha256": "41847734818661652adf31455ae4c9492d46492d1730bc3f21dda88a69707977"
+  }
+}
