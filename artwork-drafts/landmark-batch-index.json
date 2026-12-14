@@ -13,12 +13,13 @@
     "landmark-kanagawa-ashinoko",
     "landmark-niigata-yahiko",
     "landmark-toyama-kurobe",
-    "landmark-ishikawa-higashi"
+    "landmark-ishikawa-higashi",
+    "landmark-fukui-dinosaur"
   ],
   "pack": {
-    "file": "todofuken_landmark_art_batch03_15.zip",
-    "bytes": 47411605,
-    "sha256": "1277eee1502e01cd47cc22dc982fbc7435deb664c6e08226a01a02db4f522698"
+    "file": "todofuken_landmark_art_batch03_16.zip",
+    "bytes": 50930526,
+    "sha256": "354f7dce967a4d3676d171e303940783b6b556332bb5cca1b3194cf73360335d"
   },
   "scope": "metadata-only; original and derivatives stored outside public repository"
 }
