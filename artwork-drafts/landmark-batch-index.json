@@ -17,12 +17,13 @@
     "landmark-fukui-dinosaur",
     "landmark-yamanashi-shosenkyo",
     "landmark-nagano-matsumoto",
-    "place-gifu"
+    "place-gifu",
+    "landmark-shizuoka-ikawa"
   ],
   "pack": {
-    "file": "todofuken_landmark_art_batch03_19.zip",
-    "bytes": 62637626,
-    "sha256": "96d6b60b5a585619451a73d11e7e0be81dc4ad958428975ae805b59b5b2177ef"
+    "file": "todofuken_landmark_art_batch03_20.zip",
+    "bytes": 66464145,
+    "sha256": "d28c4109a07f6b6197acccc3543e5a0946aa75565ee5a7a162953d83c6f8bd70"
   },
   "scope": "metadata-only; original and derivatives stored outside public repository"
 }
