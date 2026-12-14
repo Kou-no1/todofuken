@@ -18,12 +18,13 @@
     "landmark-yamanashi-shosenkyo",
     "landmark-nagano-matsumoto",
     "place-gifu",
-    "landmark-shizuoka-ikawa"
+    "landmark-shizuoka-ikawa",
+    "landmark-aichi-nagoya"
   ],
   "pack": {
-    "file": "todofuken_landmark_art_batch03_20.zip",
-    "bytes": 66464145,
-    "sha256": "d28c4109a07f6b6197acccc3543e5a0946aa75565ee5a7a162953d83c6f8bd70"
+    "file": "todofuken_landmark_art_batch03_21.zip",
+    "bytes": 70068636,
+    "sha256": "cd79680007e11bb43b7b8d59c029d4ecd0cfbdb900e4b6aae6c2bca9e5802c6c"
   },
   "scope": "metadata-only; original and derivatives stored outside public repository"
 }
