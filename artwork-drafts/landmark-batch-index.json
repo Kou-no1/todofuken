@@ -12,12 +12,13 @@
     "landmark-tokyo-tower",
     "landmark-kanagawa-ashinoko",
     "landmark-niigata-yahiko",
-    "landmark-toyama-kurobe"
+    "landmark-toyama-kurobe",
+    "landmark-ishikawa-higashi"
   ],
   "pack": {
-    "file": "todofuken_landmark_art_batch03_14.zip",
-    "bytes": 43804957,
-    "sha256": "2941954c0d3e960d5838482bd82543a7bfe2addddb5ceb500d0a5e53f798bcad"
+    "file": "todofuken_landmark_art_batch03_15.zip",
+    "bytes": 47411605,
+    "sha256": "1277eee1502e01cd47cc22dc982fbc7435deb664c6e08226a01a02db4f522698"
   },
   "scope": "metadata-only; original and derivatives stored outside public repository"
 }
