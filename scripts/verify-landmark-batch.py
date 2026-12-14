@@ -5,7 +5,7 @@ from PIL import Image
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 HASH = re.compile(r"[a-f0-9]{64}")
-ID = re.compile(r"landmark-[a-z0-9-]+")
+ID = re.compile(r"(?:landmark|place)-[a-z0-9-]+")
 
 def require(ok, message):
     if not ok:

@@ -51,7 +51,7 @@ async function main(){
  const prefs=JSON.parse(source.slice(source.indexOf("[\n"),source.indexOf("\n];")+2));
  const json=async p=>JSON.parse(await fs.readFile(p,"utf8"));
  const [extra,media,index]=await Promise.all([json("src/data/landmarkEntries.json"),json("src/data/journeyMedia.json"),json("artwork-drafts/landmark-batch-index.json")]);
- require(index.schemaVersion===1&&Array.isArray(index.ids)&&new Set(index.ids).size===index.ids.length&&index.ids.every(id=>/^landmark-[a-z0-9-]+$/.test(id)),"Invalid draft index");
+ require(index.schemaVersion===1&&Array.isArray(index.ids)&&new Set(index.ids).size===index.ids.length&&index.ids.every(id=>/^(landmark|place)-[a-z0-9-]+$/.test(id)),"Invalid draft index");
  require(index.pack&&/^todofuken_landmark_art_batch[0-9_]+\.zip$/.test(index.pack.file)&&hash.test(index.pack.sha256)&&Number.isSafeInteger(index.pack.bytes)&&index.pack.bytes>0,"Invalid archive reference");
  const drafts=await Promise.all(index.ids.map(async id=>{const d=await json("artwork-drafts/"+id+".json");require(d.id===id,"Draft filename mismatch "+id);return d;}));
  const report=reportCoverage(prefs,extra,media,drafts);
