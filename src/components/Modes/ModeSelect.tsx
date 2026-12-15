@@ -1,3 +1,4 @@
+import { lastPuzzle, type PuzzleChoice } from "../../utils/lastPuzzle";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { ReactNode, RefObject } from "react";
 import { loadBestTime } from "../../hooks/useBestTime";
@@ -28,6 +29,7 @@ type ModeCardProps = {
 };
 
 type ModeSelectProps = {
+  onResume: (choice: PuzzleChoice) => void;
   onNationalLearn: () => void;
   onNationalTimeAttack: () => void;
   onNationalColorTimeAttack: () => void;
@@ -163,6 +165,7 @@ function RubyText({ label, kana }: { label: string; kana: string }) {
 }
 
 export function ModeSelect({
+  onResume,
   onNationalLearn,
   onNationalTimeAttack,
   onNationalColorTimeAttack,
@@ -175,6 +178,8 @@ export function ModeSelect({
   onAtlas,
   onAdultGuide
 }: ModeSelectProps) {
+  const [previous] = useState(lastPuzzle);
+  const quickStart = useRef<HTMLButtonElement>(null);
   const nationalBest = loadBestTime("prefecture-national");
   const nationalColorBest = loadBestTime("prefecture-national-color");
   const learnBest = loadBestTime("prefecture-learn-national");
@@ -226,12 +231,12 @@ export function ModeSelect({
       return;
     }
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { action(); return; }
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     isLaunchLockedRef.current = true;
     launchActionRef.current = action;
     setLaunchingMode(modeId);
     // The flagship home no longer uses the long launch animation.
-    launchTimerRef.current = window.setTimeout(finishLaunch, 100);
+    launchTimerRef.current = window.setTimeout(finishLaunch, reduced ? 0 : 100);
   };
 
   useEffect(() => {
@@ -272,6 +277,7 @@ export function ModeSelect({
     }
 
     setShowOnboarding(false);
+    requestAnimationFrame(() => quickStart.current?.focus({preventScroll:true}));
   };
 
   return (
@@ -280,7 +286,6 @@ export function ModeSelect({
       <div className="flagship-content">
       <header className="flagship-topbar">
         <div className="flagship-brand"><span>まなびたね</span><small>地球探検シリーズ</small></div>
-        <button type="button" className="flagship-help" onClick={() => setShowOnboarding(true)}>遊び方をもう一回</button>
       </header>
       <section className="flagship-hero" aria-labelledby="home-title">
         <div className="flagship-hero-copy">
@@ -288,7 +293,6 @@ export function ModeSelect({
           <h1 id="home-title"><ruby>都道府県<rt>とどうふけん</rt></ruby><span>パズル</span></h1>
           <p className="flagship-subtitle">日本地理大図鑑</p>
           <p className="flagship-intro">47都道府県を、遊んで、調べて、旅しよう。</p>
-          <button type="button" className="flagship-start" disabled={launchingMode!==null} onClick={jumpToPuzzle}>パズルを選ぶ <span aria-hidden="true">↓</span></button>
         </div>
         <div className="flagship-map-wrap">
           <svg className="flagship-map" viewBox={`${JAPAN_BBOX.x-20} ${JAPAN_BBOX.y-20} ${JAPAN_BBOX.width+40} ${JAPAN_BBOX.height+40}`} aria-hidden="true">
@@ -302,6 +306,19 @@ export function ModeSelect({
           <div className="flagship-stat"><span>3つ集めた県</span><strong>{discovery.complete}<small> / 47</small></strong><progress value={discovery.complete} max={47} aria-label="3種類のスタンプを獲得した都道府県数"/></div>
         </div>
       </section>
+      <section className="quick-puzzle" aria-label="すぐパズル">
+        <button ref={quickStart} type="button" className="quick-start" disabled={launchingMode !== null}
+          onClick={() => startLaunch("quick", previous ? () => onResume(previous) : onNationalLearn)}>
+          <span aria-hidden="true" className="quick-play">▶</span>
+          <span>{previous ? <>つづきから<small>（{previous.label}）</small></> : "全国パズルをはじめる"}</span>
+        </button>
+        <div className="quick-options">
+          <button type="button" disabled={launchingMode !== null}
+            onClick={() => startLaunch("region-learn", onRegionLearn)}>地方をえらぶ</button>
+          <button type="button" disabled={launchingMode !== null} onClick={jumpToPuzzle}>モードをえらぶ</button>
+        </div>
+      </section>
+        <button type="button" className="flagship-help" onClick={() => setShowOnboarding(true)}>遊び方をもう一回</button>
       <CurriculumNavigator locked={launchingMode!==null} onStart={route=>route==="puzzle"?startLaunch("curriculum-puzzle",onNationalLearn):startLaunch("curriculum-"+route,()=>onAtlas(route))} onFree={()=>{const heading=document.getElementById("flagship-explore-title");heading?.focus({preventScroll:true});heading?.scrollIntoView({block:"start",behavior:"instant"});}}/>
       <section className="flagship-section" aria-labelledby="flagship-explore-title">
         <div className="flagship-section-title"><p>EXPLORE JAPAN</p><h2 id="flagship-explore-title" tabIndex={-1}>何を学ぶ？</h2><span>大きなカードを押すと、すぐに始められるよ。</span></div>

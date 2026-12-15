@@ -1,3 +1,4 @@
+import { rememberPuzzle } from "./utils/lastPuzzle";
 import { useState } from "react";
 import { AppShell } from "./components/Layout/AppShell";
 import { CapitalQuizMode } from "./components/Modes/CapitalQuizMode";
@@ -21,6 +22,7 @@ export function App() {
   const [puzzleChallenge, setPuzzleChallenge] = useState<PuzzleChallenge | undefined>();
 
   const startNationalPuzzle = (playMode: PuzzlePlayMode = "time-attack") => {
+    rememberPuzzle(playMode);
     setPuzzleChallenge(undefined);
     setPuzzlePlayMode(playMode);
     setSelectedRegionId(undefined);
@@ -28,6 +30,7 @@ export function App() {
   };
 
   const startRegionPuzzle = (regionId: string, playMode: PuzzlePlayMode = puzzlePlayMode) => {
+    rememberPuzzle(playMode, regionId);
     setPuzzleChallenge(undefined);
     setPuzzlePlayMode(playMode);
     setSelectedRegionId(regionId);
@@ -73,6 +76,7 @@ export function App() {
     <AppShell>
       {screen === "home" ? (
         <ModeSelect
+          onResume={({playMode, regionId}) => regionId ? startRegionPuzzle(regionId, playMode) : startNationalPuzzle(playMode)}
           onNationalLearn={() => startNationalPuzzle("learn")}
           onNationalTimeAttack={() => startNationalPuzzle("time-attack")}
           onNationalColorTimeAttack={() => startNationalPuzzle("time-attack-color")}
