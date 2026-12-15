@@ -66,7 +66,13 @@ describe("complete learning backup",()=>{
   expect(JSON.parse(s.getItem(key)!).completed).toEqual(["place-gunma","landmark-okinawa-iriomote"]);
   expect(restoreLearningBackup(s,input).changed).toBe(0);
   expect(s.getItem(atlas)).toBe(av(["gunma"],["food-gunma"]));
-  expect(parseLearningBackup(JSON.stringify(pack({[key]:'{"schemaVersion":1,"completed":["invalid"]}'})))).toBeNull();
+  expect(parseLearningBackup(JSON.stringify(pack({[key]:'{"schemaVersion":1,"completed":["Not An ID"]}'})))).toBeNull();
+  // A backup made before a landmark was retired or renamed must still restore everything else.
+  const retired=pack({[key]:JSON.stringify({schemaVersion:1,completed:["landmark-retired-example"]}),[atlas]:av(["tokyo"],[])});
+  expect(parseLearningBackup(JSON.stringify(retired))).not.toBeNull();
+  expect(restoreLearningBackup(s,retired).changed).toBe(2);
+  expect(JSON.parse(s.getItem(key)!).completed).toEqual(["place-gunma","landmark-okinawa-iriomote","landmark-retired-example"]);
+  expect(JSON.parse(s.getItem(atlas)!).visited).toEqual(["gunma","tokyo"]);
   s.setItem(key,'{"schemaVersion":2,"completed":[]}');
   expect(restoreLearningBackup(s,input).blocked).toBe(1);
   expect(s.getItem(key)).toBe('{"schemaVersion":2,"completed":[]}');

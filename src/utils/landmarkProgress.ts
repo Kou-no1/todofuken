@@ -7,16 +7,24 @@ export type LandmarkProgress={schemaVersion:1;completed:string[]};
 export type LandmarkStudyFilter="all"|"todo"|"done";
 export const emptyLandmarkProgress=():LandmarkProgress=>({schemaVersion:1,completed:[]});
 
+// IDs removed or renamed in a later catalogue must not invalidate a child's whole record or backup.
+// Keep any well-formed ID as stored data; counts and filters only use IDs in the current catalogue.
+export const MAX_LANDMARK_PROGRESS_IDS=2000;
+const LANDMARK_ID=/^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+export const isStoredLandmarkId=(id:unknown):id is string=>typeof id==="string"&&id.length<=80&&LANDMARK_ID.test(id);
 export function parseLandmarkProgress(raw:string):LandmarkProgress|null{
  try{
   const v=JSON.parse(raw);
-  if(!v||v.schemaVersion!==1||!Array.isArray(v.completed)||v.completed.length>landmarkRecords.length||
-     !v.completed.every((id:unknown)=>typeof id==="string"&&landmarkById.has(id)))return null;
+  if(!v||v.schemaVersion!==1||!Array.isArray(v.completed)||v.completed.length>MAX_LANDMARK_PROGRESS_IDS||
+     !v.completed.every(isStoredLandmarkId))return null;
   return {schemaVersion:1,completed:[...new Set<string>(v.completed)]};
  }catch{return null;}
 }
 export function mergeLandmarkProgress(a:LandmarkProgress,b:LandmarkProgress):LandmarkProgress{
- return {schemaVersion:1,completed:[...new Set([...a.completed,...b.completed])]};
+ const all=[...new Set([...a.completed,...b.completed])];
+ if(all.length<=MAX_LANDMARK_PROGRESS_IDS)return {schemaVersion:1,completed:all};
+ // Stay parseable: keep every current-catalogue ID first, then as many retired IDs as fit.
+ return {schemaVersion:1,completed:[...all.filter(id=>landmarkById.has(id)),...all.filter(id=>!landmarkById.has(id))].slice(0,MAX_LANDMARK_PROGRESS_IDS)};
 }
 export function completeLandmark(progress:LandmarkProgress,id:string):LandmarkProgress{
  if(!landmarkById.has(id)||progress.completed.includes(id))return progress;

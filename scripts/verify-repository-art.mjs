@@ -8,6 +8,9 @@ import { pathToFileURL } from "node:url";
 const icons = new Map();
 for (const dir of ["icons", "public/icons", "docs/icons"]) {
   icons.set(`${dir}/apple-touch-icon.png`, "4a56b72e160bd5c539294a0663ae2acd7b699b082be9f55dde7dcc4138dcf75c");
+  // Favicons are downscaled from icon-512.png (Pillow LANCZOS).
+  icons.set(`${dir}/favicon-16.png`, "86a2418d5d74e2e4395984ee01028610283a93a873350db457f591d197e8fe1f");
+  icons.set(`${dir}/favicon-32.png`, "2346eab9ec5428e028e763f118d2b0f7b74b96ffc4d6355ad6bd374483059e02");
   for (const name of ["icon", "maskable"]) {
     icons.set(`${dir}/${name}-192.png`, "fc35981c71cee5cba506b0c198d10400ccb28f8df2340733f18c7b22337c5562");
     icons.set(`${dir}/${name}-512.png`, "b79c329d2a314c2e79f9602e0656b7291aa8e104356c5fef379c92966d0c5dd6");
