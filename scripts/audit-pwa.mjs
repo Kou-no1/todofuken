@@ -47,6 +47,7 @@ try {
   const errors = [];
   offline.on("pageerror", e => errors.push(e.message));
   await offline.goto("http://127.0.0.1:4175/todofuken/?offline-test=1");
+    await dismissOnboarding(offline);
   await offline.waitForSelector(".mode-card");
   assert.equal(await offline.locator(".mode-card").count(), 6);
   await offline.locator(".daily-shortcut").click();

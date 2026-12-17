@@ -15,7 +15,7 @@ try{
    localStorage.setItem("pref-puzzle:landmarks:v1",JSON.stringify({schemaVersion:1,completed:["place-gunma"]}));
    localStorage.setItem("other-app:record","keep");
   });
-  await page.reload();await page.locator('[data-view="learning"]').click();await page.locator(".learning-dashboard").waitFor();
+  await page.reload();await dismissOnboarding(page);await page.locator('[data-view="learning"]').click();await page.locator(".learning-dashboard").waitFor();
   assert.match(await page.locator(".learning-overview").first().textContent(),/図鑑で見た都道府県1 \/ 47/);
   assert.match(await page.locator(".learning-best").textContent(),/1:48/);
   assert.equal(await page.locator(".learning-categories>div").count(),9);

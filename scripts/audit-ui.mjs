@@ -10,6 +10,9 @@ try {
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
   await page.goto("http://127.0.0.1:5174/");
+  await dismissOnboarding(page);
+  assert.equal(await page.locator(".onboarding-card").count(),0);
+  await page.getByText("遊び方を見る",{exact:true}).click();
   await page.waitForSelector(".onboarding-card");
   for (let i = 0; i < 12; i++) {
     await page.keyboard.press("Tab");
@@ -17,7 +20,7 @@ try {
   }
   await page.keyboard.press("Escape");
   assert.equal(await page.locator(".onboarding-card").count(), 0);
-  await page.reload();
+  await page.reload();await dismissOnboarding(page);
   assert.equal(await page.locator(".onboarding-card").count(), 0);
   results.push({ onboardingFocusTrap: true, onceOnly: true });
 
@@ -41,6 +44,7 @@ try {
   }
 
   await page.goto("http://127.0.0.1:5174/");
+  await dismissOnboarding(page);
   await page.locator(".mode-card").filter({ hasText: "4択クイズ" }).click();
   await page.locator(".region-card").filter({ hasText: "関東地方" }).click();
   await page.waitForSelector(".option-button:not([disabled])");
@@ -70,6 +74,7 @@ try {
   results.push({ quiz4Options: true, wrongAnswerReview: true, separateBest: true, resultFocusTrap: true, timerStopped: true });
 
   await page.goto("http://127.0.0.1:5174/");
+  await dismissOnboarding(page);
   await page.locator(".mode-card").filter({ hasText: "4択クイズ" }).click();
   await page.locator(".special-card").filter({hasText:"県名とちがう市"}).click();
   await page.waitForSelector(".option-button:not([disabled])");

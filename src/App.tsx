@@ -1,4 +1,7 @@
-import { useState } from "react";
+import { StartScreen } from "./components/Modes/StartScreen";
+import { initialScreen } from "./utils/startScreen";
+import { rememberPuzzle, lastPuzzle } from "./utils/lastPuzzle";
+import { useState, useLayoutEffect, useRef } from "react";
 import { AppShell } from "./components/Layout/AppShell";
 import { CapitalQuizMode } from "./components/Modes/CapitalQuizMode";
 import { ModeSelect } from "./components/Modes/ModeSelect";
@@ -10,10 +13,22 @@ import type { PuzzleChallenge, PuzzlePlayMode } from "./types/puzzle";
 import type { CapitalQuizVariant } from "./utils/capitalQuiz";
 import { createDailyChallenge, createReviewChallenge } from "./utils/learningProgress";
 
-type Screen = "home" | "region-puzzle-select" | "region-quiz-select" | "prefecture-puzzle" | "capital-quiz" | "handwriting" | "atlas" | "atlas-guide";
+type Screen = "start" | "home" | "region-puzzle-select" | "region-quiz-select" | "prefecture-puzzle" | "capital-quiz" | "handwriting" | "atlas" | "atlas-guide";
 
 export function App() {
-  const [screen, setScreen] = useState<Screen>("home");
+  const [screen, setScreen] = useState<Screen>(initialScreen);
+  const [selection,onSelect] = useState({stageId:"grade4",unitId:""});
+  const [returnToGuide,setReturnToGuide] = useState(false);
+  const [guideOrigin,setGuideOrigin] = useState<"start"|"home">("home");
+  const free = useRef(false);
+  useLayoutEffect(() => {
+    if (screen === "home" && free.current) {
+      free.current = false;
+      const target = document.getElementById("flagship-explore-title");
+      target?.focus({preventScroll:true});
+      target?.scrollIntoView({block:"start"});
+    }
+  }, [screen]);
   const [atlasView,setAtlasView] = useState<AtlasView>("atlas");
   const [selectedRegionId, setSelectedRegionId] = useState<string | undefined>(undefined);
   const [puzzlePlayMode, setPuzzlePlayMode] = useState<PuzzlePlayMode>("time-attack");
@@ -22,6 +37,7 @@ export function App() {
 
   const startNationalPuzzle = (playMode: PuzzlePlayMode = "time-attack") => {
     setPuzzleChallenge(undefined);
+    rememberPuzzle(playMode);
     setPuzzlePlayMode(playMode);
     setSelectedRegionId(undefined);
     setScreen("prefecture-puzzle");
@@ -29,6 +45,7 @@ export function App() {
 
   const startRegionPuzzle = (regionId: string, playMode: PuzzlePlayMode = puzzlePlayMode) => {
     setPuzzleChallenge(undefined);
+    rememberPuzzle(playMode, regionId);
     setPuzzlePlayMode(playMode);
     setSelectedRegionId(regionId);
     setScreen("prefecture-puzzle");
@@ -58,7 +75,8 @@ export function App() {
   const goHome = () => {
     setPuzzleChallenge(undefined);
     setSelectedRegionId(undefined);
-    setScreen("home");
+    setScreen(returnToGuide ? "atlas-guide" : "home");
+    setReturnToGuide(false);
   };
 
   const startChallenge = (challenge: PuzzleChallenge) => {
@@ -71,6 +89,17 @@ export function App() {
 
   return (
     <AppShell>
+      {screen === "start" && <StartScreen
+        onMore={goHome}
+        onTeacher={() => {setGuideOrigin("start"); setScreen("atlas-guide");}}
+        onResume={() => {
+          const last = lastPuzzle();
+          if (last?.regionId) startRegionPuzzle(last.regionId, last.playMode);
+          else if (last) startNationalPuzzle(last.playMode);
+          else {setAtlasView("learning"); setScreen("atlas");}
+        }}
+        onPuzzle={() => startNationalPuzzle("learn")}
+      />}
       {screen === "home" ? (
         <ModeSelect
           onNationalLearn={() => startNationalPuzzle("learn")}
@@ -83,7 +112,8 @@ export function App() {
           onReview={() => startChallenge(createReviewChallenge())}
           onHandwriting={() => setScreen("handwriting")}
           onAtlas={(view="atlas") => {setAtlasView(view);setScreen("atlas");}}
-          onAdultGuide={() => setScreen("atlas-guide")}
+          onAdultGuide={() => {setGuideOrigin("home");setScreen("atlas-guide");}}
+          onStartScreen={() => setScreen("start")}
         />
       ) : null}
 
@@ -156,7 +186,11 @@ export function App() {
 
       {screen === "handwriting" ? <HandwritingMode onHome={goHome} /> : null}
       {screen === "atlas" || screen === "atlas-guide" ? (
-        <AtlasMode key={screen} initialView={screen === "atlas-guide" ? "guide" : atlasView} onHome={goHome} />
+        <AtlasMode key={screen} initialView={screen === "atlas-guide" ? "guide" : atlasView}
+          selection={selection} onSelect={onSelect}
+          onFree={() => { free.current = true; goHome(); }}
+          onPuzzle={() => {setGuideOrigin(screen==="atlas-guide" ? guideOrigin : "home");setReturnToGuide(true);startNationalPuzzle("learn");}}
+          onHome={screen==="atlas-guide" ? () => setScreen(guideOrigin) : goHome} />
       ) : null}
     </AppShell>
   );

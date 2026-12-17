@@ -52,7 +52,7 @@ type Celebration = {
 };
 
 const REGION_FOCUS_PADDING = 110;
-const SOUND_STORAGE_KEY = "pref-puzzle:settings:sound";
+export const SOUND_STORAGE_KEY = "pref-puzzle:settings:sound";
 
 function getScopePrefectures(regionId?: string): Prefecture[] {
   if (!regionId) {
@@ -95,7 +95,7 @@ function getModeText(playMode: PuzzlePlayMode, regionId?: string) {
   return regionId ? `${scope} タイムアタック` : "全国 ハードモード";
 }
 
-function playTone(kind: "correct" | "wrong", soundOn: boolean) {
+export function playTone(kind: "correct" | "wrong", soundOn: boolean) {
   if (!soundOn) {
     return;
   }
@@ -126,7 +126,7 @@ function playTone(kind: "correct" | "wrong", soundOn: boolean) {
   window.setTimeout(() => context.close(), 260);
 }
 
-function getStoredSoundSetting() {
+export function getStoredSoundSetting() {
   return readStoredValue(SOUND_STORAGE_KEY) === "on";
 }
 

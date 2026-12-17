@@ -36,6 +36,7 @@ try{
    await context.setOffline(true);
    const offline=await context.newPage();
    await offline.goto(new URL("/todofuken/?offline-release=1",page.url()).href);
+    await dismissOnboarding(offline);
    await offline.locator(".flagship-home").waitFor();
    await offline.locator(".daily-shortcut").click();
    await offline.waitForSelector(".puzzle-piece:not([disabled])");

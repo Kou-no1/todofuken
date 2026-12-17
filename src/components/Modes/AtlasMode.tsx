@@ -1,4 +1,7 @@
-import { useRef, useState } from "react";
+import { CurriculumNavigator, type CurriculumProps } from "./CurriculumNavigator";
+import { StartSettings } from "./StartSettings";
+import { landmarkRecords } from "../../data/landmarkCatalog";
+import { useRef, useState, useLayoutEffect } from "react";
 import { prefectures, prefectureById, JAPAN_BBOX } from "../../data/prefectures";
 import { regions, regionById } from "../../data/regions";
 import { atlasCategories, atlasTopics, type AtlasCategory } from "../../data/atlasTopics";
@@ -36,7 +39,7 @@ const views = [
   { id: "feature-map", name: "地形・工業地域マップ", desc: "山・川・平野・工業地域" },
   { id: "song", name: "歌でおぼえる", desc: "音楽と地図の同期・手動練習" },
   { id: "learning", name: "学習のきろく", desc: "分野・地方ごとにふりかえる" },
-  { id: "landmarks", name: "名所・文化をめぐる", desc: "全国の名所図鑑・探究パスポート" },
+  { id: "landmarks", name: "名所・文化をめぐる", desc: `全国${landmarkRecords.length}件・探究パスポート` },
   { id: "map-skills", name: "地図探検ラボ", desc: "四方位・八方位・距離と縮尺" },
   { id: "layered-atlas", name: "重ねてくらべる日本地図", desc: "地形と農業・工業統計を重ねる" }
 ] as const;
@@ -61,7 +64,7 @@ function AtlasMap({ region, selected, highlighted, onPick }: {
   </svg>;
 }
 
-export function AtlasMode({ onHome, initialView = "atlas" }: { onHome: () => void; initialView?: View }) {
+export function AtlasMode({ onHome, initialView = "atlas", onPuzzle, ...curriculum }: CurriculumProps & { onPuzzle: () => void; onHome: () => void; initialView?: View }) {
   const [view, setView] = useState<View>(initialView);
   const [region, setRegion] = useState("all");
   const [selected, setSelected] = useState<string>();
@@ -78,6 +81,14 @@ export function AtlasMode({ onHome, initialView = "atlas" }: { onHome: () => voi
   const [finished, setFinished] = useState(false);
   const [monochrome, setMonochrome] = useState(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
+  const [fromUnit, setFromUnit] = useState(false);
+  useLayoutEffect(() => {
+    if (view === "guide" && !curriculum.selection.unitId) {
+      document.getElementById("teacher-heading")?.focus();
+    } else if (view === "guide") {
+      document.querySelector<HTMLElement>('[data-unit="'+curriculum.selection.unitId+'"]')?.focus();
+    }
+  }, [view]);
   const fileRef = useRef<HTMLInputElement>(null);
   const nextLock = useRef(false);
   const choiceLock = useRef(false);
@@ -156,7 +167,7 @@ export function AtlasMode({ onHome, initialView = "atlas" }: { onHome: () => voi
 
   return <main className={`atlas-screen${monochrome ? " atlas-monochrome" : ""}`}>
     <header className="atlas-header">
-      <button type="button" onClick={onHome}>← ホーム</button>
+      <button type="button" onClick={fromUnit && view !== "guide" ? () => switchView("guide") : onHome}>{fromUnit && view !== "guide" ? "← 単元に戻る" : "← ホーム"}</button>
       <span className="atlas-brand">まなびたね / 地球探検</span>
       <button type="button" aria-pressed={monochrome} onClick={() => setMonochrome(v => !v)}>{monochrome ? "色あり" : "白黒表示"}</button>
     </header>
@@ -230,7 +241,20 @@ export function AtlasMode({ onHome, initialView = "atlas" }: { onHome: () => voi
       {view === "learning" && <LearningDashboard onNavigate={switchView} onHome={onHome}/>}
       {view === "landmarks" && <LandmarkExplorer key={(landmarkScope.prefectureId??"all")+":"+(landmarkScope.landmarkId??"")} initialPrefectureId={landmarkScope.prefectureId} initialLandmarkId={landmarkScope.landmarkId} onExplore={id=>{setRegion("all");pick(id);switchView("atlas");}}/>}
       {view === "guide" && <section className="atlas-panel atlas-guide">
-        <h2>保護者・先生へ</h2><p>都道府県の形・位置・県名・県庁所在地を結びつけた後、地域の特色を学ぶための教材です。既存パズルや練習はすべて従来どおり利用できます。</p>
+        <h2 id="teacher-heading" tabIndex={-1}>先生・保護者</h2>
+        <CurriculumNavigator {...curriculum} onStart={route => {
+          if (route === "guide") {
+            const paper = document.getElementById("print-sample-title");
+            paper?.focus({preventScroll:true});
+            paper?.scrollIntoView({block:"center"});
+          } else if (route === "puzzle") {
+            onPuzzle();
+          } else {
+            setFromUnit(true);
+            switchView(route);
+          }
+        }}/>
+        <StartSettings/><p>都道府県の形・位置・県名・県庁所在地を結びつけた後、地域の特色を学ぶための教材です。既存パズルや練習はすべて従来どおり利用できます。</p>
         <h3>家庭や授業での使い方</h3><ol><li>まず地方別「覚えるモード」で形と場所を確かめる。</li><li>日本地図ずかんで県名・県庁所在地を見て、テーマ地図の特色を比べる。</li><li>紙に考えを書き、パズルや地理ミッションで振り返る。速さだけで評価しない。</li></ol>
         <h3>図鑑の学習記録</h3><p>「見た都道府県」は選択した県の数、「正解したミッション」はテーマ問題のうち一度でも正解した数、「旅のスタンプ」は郷土食・伝統的工芸品・名所や文化の問題に正解した種類数（各47、計141）です。「名所探究パスポート」は名所を調べて自分で確認した題材数で、従来の旅スタンプとは別です。定着度や成績を判定するものではありません。端末内だけに保存し、外部には送信しません。</p>
         <p>下のバックアップには新しい図鑑の記録だけが含まれます。既存のパズル・なぞり書き・タイム記録・県庁所在地の地図トレーニング記録・総合地理テスト記録・地形工業地域マップの記録は対象外です。復元は加算方式で既存図鑑記録を消しません。</p>

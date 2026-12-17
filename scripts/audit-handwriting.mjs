@@ -149,7 +149,7 @@ try {
   assert.ok((await page.locator(".mode-card").filter({hasText:"全国47ピース"}).textContent()).includes("1:48"));
   await page.locator(".handwriting-shortcut").click();
   assert.ok((await page.locator(".handwriting-heading").textContent()).includes("1 / 47"));
-  await page.reload();
+  await page.reload();await dismissOnboarding(page);
   assert.equal(await page.locator(".mode-card").count(), 6);
   assert.deepEqual(errors, []);
   checks.push("return to home + persisted practice + no page errors");

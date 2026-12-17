@@ -15,7 +15,7 @@ function SampleMap(){
 export function GeographyPrintSample(){
  const [answer,setAnswer]=useState(false);
  return <>
-  <h3>紙とデジタルの連動・無料見本</h3><p>地図帳やテーマ地図を見て考え、紙に書いてみよう。児童用と解答・指導用を別々に印刷できます。</p>
+  <h3 id="print-sample-title" tabIndex={-1}>紙とデジタルの連動・無料見本</h3><p>地図帳やテーマ地図を見て考え、紙に書いてみよう。児童用と解答・指導用を別々に印刷できます。</p>
   <div className="atlas-options sample-print-controls" role="group" aria-label="印刷する用紙"><button type="button" aria-pressed={!answer} onClick={()=>setAnswer(false)}>児童用</button><button type="button" aria-pressed={answer} onClick={()=>setAnswer(true)}>解答・指導用</button></div>
   <div className="atlas-print-sample sample-visual-sheet" data-answer={answer?"yes":"no"}><p className="atlas-kicker">まなびたね 学習パックシリーズ / 無料見本 v0.3</p><h2>日本の特色 発見シート{answer?"（解答・指導用）":""}</h2>
    {!answer&&<p className="sample-name">年　　組　　名前：____________________</p>}
