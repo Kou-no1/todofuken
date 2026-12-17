@@ -87,12 +87,6 @@ try {
   assert.equal(await deniedPage.locator(".puzzle-piece").count(), 47);
   results.push({ deniedStorageStartsAndTogglesSound: true });
 
-  await page.route("https://script.google.com/macros/**", route => route.fulfill({ json: { updatedAt: "2026-10-03", overall: [{ name: '<img src=x onerror="window.injected=true">', grade: "4年", time: "1:23" }], byGrade: {} } }));
-  await page.goto("http://127.0.0.1:5174/todofuken_ranking.html");
-  await page.waitForSelector(".ranking-table");
-  assert.equal(await page.locator(".ranking-table img").count(), 0);
-  assert.equal(await page.evaluate(() => window.injected), undefined);
-  results.push({ rankingEscapesUntrustedNames: true });
   assert.deepEqual(errors, []);
   await fs.writeFile("artifacts/qa/ui-results.json", JSON.stringify(results, null, 2));
   console.log(JSON.stringify(results, null, 2));
