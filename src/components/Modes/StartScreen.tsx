@@ -1,3 +1,5 @@
+import { TreasureStage } from "./TreasureStage";
+import { stageRequest } from "../../utils/startScreen";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { prefectureById, prefectures } from "../../data/prefectures";
 import { mediaFor, mediaUrl } from "../../data/journeyMedia";
@@ -31,13 +33,14 @@ function Scene({index}:{index:number}) {
   const [broken,setBroken] = useState(false);
   return <figure className="local-scene">
     {!broken && <img alt={image.alt} src={mediaUrl(image.detail.path)} onError={()=>setBroken(true)}/>}
-    <figcaption>{prefectureById.get(item.id)!.name}・{item.place}</figcaption>
+    <figcaption>イメージ　{prefectureById.get(item.id)!.name}・{item.place}</figcaption>
   </figure>;
 }
 
 type Props = { onMore:()=>void; onTeacher:()=>void; onResume:()=>void; onPuzzle:()=>void };
 
 export function StartScreen({onMore,onTeacher,onResume,onPuzzle}:Props) {
+  const [entry,setEntry] = useState(()=>stageRequest(location.search)??1);
   const [saved] = useState(()=>detectSavedLearning());
   const [sound,setSound] = useState(getStoredSoundSetting);
   const [index,setIndex] = useState(0);
@@ -65,7 +68,7 @@ export function StartScreen({onMore,onTeacher,onResume,onPuzzle}:Props) {
   const [offset,setOffset] = useState({x:0,y:0});
 
   useLayoutEffect(()=>{
-    if(placed) return;
+    if(placed || entry!==1) return;
     const button = piece.current!, goal = target.current!;
     const align = () => {
       const a=button.getBoundingClientRect(), b=goal.getBoundingClientRect();
@@ -75,7 +78,7 @@ export function StartScreen({onMore,onTeacher,onResume,onPuzzle}:Props) {
     observer.observe(button);observer.observe(goal);observer.observe(document.body);
     align();
     return ()=>observer.disconnect();
-  },[placed,index,resume]);
+  },[placed,index,resume,entry]);
 
   function success(){
     if(locked.current) return;
@@ -134,7 +137,7 @@ export function StartScreen({onMore,onTeacher,onResume,onPuzzle}:Props) {
       }}>音 <span aria-hidden="true">{sound?"ON":"OFF"}</span></button>
       <button onClick={onTeacher}>先生・保護者</button>
     </header>
-    <div className="first-stage">
+    {entry!==1?<TreasureStage key={entry} entry={entry} onNext={setEntry} onPuzzle={onPuzzle}/>:<div className="first-stage">
       <div className="start-copy"><h1>地図をよむと、<br/>見えないけしきが見えてくる。</h1></div>
       {!placed && <section className="piece-dock">
         {resume && <button className="continue-play" onClick={onResume}>つづきから</button>}
@@ -200,9 +203,10 @@ export function StartScreen({onMore,onTeacher,onResume,onPuzzle}:Props) {
             <p>ピースをそろえると、産業カードが集まるよ。</p>
           </details>
           <p>自分の住んでいる県が、日本のどのあたりにあるか地図でさがそう。</p>
-          <button className="continue-play" onClick={onPuzzle}>全国パズル</button>
+          <div className="stage-exits"><button className="continue-play" onClick={()=>setEntry(2)}>宝のメモ →</button>
+            <button onClick={onPuzzle}>全国パズル</button></div>
         </>}
       </section>}
-    </div>
+    </div>}
   </main>;
 }

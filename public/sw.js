@@ -32,11 +32,23 @@ self.addEventListener("fetch", (event) => {
     const isNavigation = request.mode === "navigate";
     if (!isNavigation) {
       const cached = await cache.match(request);
+      // Safari requests byte ranges even for a small offline video.
+      const range = request.headers.get("Range")?.match(/^bytes=(\d+)-(\d*)$/);
+      if (cached && range && /play-guide\.(mp4|webm)$/.test(url.pathname)) {
+        const data = await cached.blob();
+        const start = Number(range[1]);
+        const end = Math.min(range[2] ? Number(range[2]) : data.size - 1, data.size - 1);
+        if (start > end) return new Response(null, {status:416, headers:{"Content-Range":"bytes */"+data.size}});
+        return new Response(data.slice(start,end+1), {status:206, headers:{
+          "Content-Type":url.pathname.endsWith(".mp4")?"video/mp4":"video/webm", "Accept-Ranges":"bytes", "Content-Length":String(end-start+1),
+          "Content-Range":"bytes "+start+"-"+end+"/"+data.size
+        }});
+      }
       if (cached) return cached;
     }
     try {
       const response = await fetch(request);
-      if (response.ok) event.waitUntil(cache.put(request, response.clone()));
+      if (response.ok && response.status !== 206) event.waitUntil(cache.put(request, response.clone()));
       return response;
     } catch (error) {
       const cached = await cache.match(request, { ignoreSearch: isNavigation });
