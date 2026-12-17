@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { openBrowser, dismissOnboarding } from "./browser-helpers.mjs";
 
 const root = process.cwd();
-const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".png": "image/png", ".webmanifest": "application/manifest+json" };
+const types = { ".mp4":"video/mp4", ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".png": "image/png", ".webmanifest": "application/manifest+json" };
 const server = http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url, "http://127.0.0.1:4175");
@@ -42,6 +42,15 @@ try {
   assert.ok(cached.some(url => /assets\/.*\.js$/.test(url)));
   assert.ok(cached.some(url => /assets\/.*\.css$/.test(url)));
   assert.ok(cached.some(url => /assets\/.*\.woff2$/.test(url)));
+  assert.deepEqual(cached.filter(url=>/\.(webm|mp4)$/.test(url)),["http://127.0.0.1:4175/todofuken/docs/play-guide.mp4"]);
+  for (const [i,selector] of [".first-piece",'[data-hunt="2"]','[data-hunt="3"]','[data-hunt="4"]','.ruler'].entries()) {
+    const entry = await context.newPage();
+    const query = "?stage="+(i+1)+"&source=class";
+    await entry.goto("http://127.0.0.1:4175/todofuken/"+query);
+    await entry.locator(selector).waitFor();
+    assert.equal(entry.url(),"http://127.0.0.1:4175/todofuken/docs/index.html"+query);
+    await entry.close();
+  }
   await context.setOffline(true);
   const offline = await context.newPage();
   const errors = [];
@@ -50,6 +59,14 @@ try {
     await dismissOnboarding(offline);
   await offline.waitForSelector(".mode-card");
   assert.equal(await offline.locator(".mode-card").count(), 6);
+  await offline.locator("button.play-guide").first().click();
+  const guide = offline.locator(".play-dialog video");
+  assert.equal(await guide.locator("source").count(),1);
+  await guide.evaluate(video=>video.play());
+  await offline.waitForFunction(()=>document.querySelector(".play-dialog video").currentTime>1);
+  assert.ok((await guide.evaluate(video=>video.currentSrc)).endsWith("/play-guide.mp4"));
+  await offline.keyboard.press("Escape");
+  console.log("Stage redirects 1-5 and offline MP4 playback passed");
   await offline.locator(".daily-shortcut").click();
   await offline.waitForSelector(".puzzle-piece:not([disabled])");
   assert.equal(await offline.locator(".puzzle-piece").count(), 5);

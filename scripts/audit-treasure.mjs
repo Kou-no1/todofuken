@@ -99,8 +99,16 @@ try {
     if(n!==4)await press(".continue-play");
   }
   await predict(2);
+  for(const sign of ['[data-stop="0"]', '.map-note span:first-child']){
+    assert.equal(await L(sign+" svg circle").count(),1);
+    assert.equal(await L(sign+" svg path").count(),1);
+  }
+  if(!old)await p.screenshot({path:out+"/post-"+id+".png"});
   for(let i=0;i<4;i++){
-    if(i===1&&!old)await press('[data-stop="3"]');
+    if(i===1&&!old){
+      await press('[data-stop="3"]');
+      assert.equal(await L('.hint[aria-hidden="true"]').textContent(),"↻");
+    }
     assert.equal(await L(".visited").count(),i);
     assert.equal(await L(".badge").count(),Number(i===3));
     await press('[data-stop="'+i+'"]');
@@ -181,15 +189,20 @@ try {
  await p.keyboard.press("Escape");
  await p.waitForFunction(()=>document.querySelector("video").paused);
  assert.ok(await show.evaluate(e=>e===document.activeElement));
- for(const [i,q] of [".first-piece",'[data-hunt="2"]','[data-hunt="3"]','[data-hunt="4"]','[data-hunt="4"] .learned'].entries()){
+ for(const [i,q] of [".first-piece",'[data-hunt="2"]','[data-hunt="3"]','[data-hunt="4"]','[data-hunt="4"] .ruler'].entries()){
    await p.goto(base+"?stage="+(i+1));
    await p.locator(q).waitFor();
+   if(i===4){
+     assert.equal(await p.getByText("わかった！",{exact:true}).count(),0);
+     assert.equal(await p.locator('.tracks,.badge,.learned').count(),0);
+     assert.equal(await p.locator('[data-scale="25000"]').getAttribute("aria-pressed"),"true");
+   }
    assert.deepEqual(await p.evaluate(()=>({...localStorage})),{[setting]:"home",[seen]:"1"});
  }
  await p.getByText("先生・保護者",{exact:true}).click();
  await p.locator(".stage-links").waitFor();
  for(const i of [1,2,3,4]){
-   const url=new URL(p.url());url.hash="";url.search="?stage="+i;
+   const url=new URL("/todofuken/?stage="+i,p.url());
    assert.equal(await p.locator(".stage-links a").nth(i-1).getAttribute("href"),url.href);
    await p.locator(".stage-links button").nth(i-1).click();
    assert.equal(await p.evaluate(()=>navigator.clipboard.readText()),url.href);

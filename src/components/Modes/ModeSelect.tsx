@@ -455,7 +455,6 @@ function PlayGuide(){
     <dialog ref={dialog} aria-label="遊び方の動画" className="play-dialog" onClose={()=>video.current?.pause()}>
       <video ref={video} controls playsInline preload="none">
         <source type="video/mp4" src={import.meta.env.BASE_URL+"play-guide.mp4"}/>
-        <source type="video/webm" src={import.meta.env.BASE_URL+"play-guide.webm"}/>
       </video>
       <button className="play-guide" onClick={()=>dialog.current?.close()}>閉じる</button>
     </dialog>

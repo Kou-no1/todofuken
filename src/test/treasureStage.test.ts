@@ -56,6 +56,6 @@ describe("B51",()=>{
   it("B11 accepts one stage without manufacturing history",()=>{
     for(const n of [1,2,3,4,5])expect(stageRequest("?stage="+n)).toBe(n);
     for(const q of ["","0","6","1.5","02","2&stage=2"])expect(stageRequest("?stage="+q)).toBeNull();
-    expect(startStage(5)).toMatchObject({stage:4,done:true,solved:[],step:0,compared:false});
+    expect(startStage(5)).toMatchObject({stage:4,done:false,solved:[],step:0,compared:false});
   });
 });

@@ -34,13 +34,13 @@ self.addEventListener("fetch", (event) => {
       const cached = await cache.match(request);
       // Safari requests byte ranges even for a small offline video.
       const range = request.headers.get("Range")?.match(/^bytes=(\d+)-(\d*)$/);
-      if (cached && range && /play-guide\.(mp4|webm)$/.test(url.pathname)) {
+      if (cached && range && url.pathname.endsWith("/play-guide.mp4")) {
         const data = await cached.blob();
         const start = Number(range[1]);
         const end = Math.min(range[2] ? Number(range[2]) : data.size - 1, data.size - 1);
         if (start > end) return new Response(null, {status:416, headers:{"Content-Range":"bytes */"+data.size}});
         return new Response(data.slice(start,end+1), {status:206, headers:{
-          "Content-Type":url.pathname.endsWith(".mp4")?"video/mp4":"video/webm", "Accept-Ranges":"bytes", "Content-Length":String(end-start+1),
+          "Content-Type":"video/mp4", "Accept-Ranges":"bytes", "Content-Length":String(end-start+1),
           "Content-Range":"bytes "+start+"-"+end+"/"+data.size
         }});
       }

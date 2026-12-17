@@ -9,7 +9,7 @@ export function startStage(entry:number) {
   const stage:Stage = entry===2 || entry===3 ? entry : 4;
   return {
     stage, step:0, position:station[stage], scale:25000 as Scale,
-    compared:false, solved:[] as Scale[], distance:0, done:entry===5,
+    compared:false, solved:[] as Scale[], distance:0, done:false,
     feedback:"", hint:"", attempt:0, tried:false, wrong:false
   };
 }

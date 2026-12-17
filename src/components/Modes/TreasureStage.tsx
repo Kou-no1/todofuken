@@ -7,7 +7,7 @@ import "../../styles/treasure.css";
 function Sign({index}:{index:number}){
   // Map symbols, separate from the pending illustrations.
   return <svg viewBox="0 0 40 40" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="3">
-    {index===0?<path d="M6 8H34M6 17H34M20 17V35"/>:
+    {index===0?<><circle cx="20" cy="20" r="17"/><path d="M11 12H29M10 19H30M20 19V32"/></>:
      index===1?<text x="20" y="32" fontSize="31" textAnchor="middle" fill="currentColor" stroke="none">文</text>:
      index===2?<><circle cx="20" cy="23" r="12"/><path d="M20 11V3"/></>:
      <path d="M3 8H37M6 16H34M12 8L10 35M28 8L30 35"/>}
@@ -102,7 +102,7 @@ export function TreasureStage({entry,onNext,onPuzzle}:{entry:number;onNext:(stag
           aria-pressed={position.x===cm} onClick={()=>move({cm})}>{cm}cm</button>)}</div>
       </>}
       <div className="discovery" role="status">
-        {s.feedback&&!done&&<div key={s.attempt} className="hint">{s.distance>0&&s.distance!==500? s.distance+"m ":""}{s.hint&&tip===s.attempt?s.hint:s.feedback}</div>}
+        {s.feedback&&!done&&<div key={s.attempt} className="hint" aria-hidden={stage===2 ? true : undefined}>{s.distance>0&&s.distance!==500? s.distance+"m ":""}{s.hint&&tip===s.attempt?s.hint:s.feedback}</div>}
         {reveal&&<div className="badge">{words.badge}{stage===4&&<b>{twice}</b>}</div>}
       </div>
       {!done&&<div className="forecast">
