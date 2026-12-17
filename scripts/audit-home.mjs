@@ -26,6 +26,8 @@ try{
   const layout=await home.evaluate(el=>({width:el.clientWidth,scroll:el.scrollWidth,bodyWidth:document.body.scrollWidth,viewport:innerWidth}));
   assert.ok(layout.scroll<=layout.width+1&&layout.bodyWidth<=layout.viewport+1,JSON.stringify(layout));
   await page.screenshot({path:`${out}/flagship-home-${width}x${height}.png`});
+  assert.equal(await page.locator(".curriculum-navigator").count(),0);
+  await page.locator(".atlas-adult-entry").click();
   const curriculum=page.locator(".curriculum-navigator");
   assert.equal(await curriculum.locator(".curriculum-stages button").count(),5);
   assert.equal(await curriculum.locator('[data-stage="grade4"]').getAttribute("aria-pressed"),"true");
@@ -36,7 +38,7 @@ try{
   assert.equal(await curriculum.locator(".curriculum-units button").count(),4);
   await curriculum.locator('[data-unit="g5-land"]').click();
   await page.locator(".feature-map-study").waitFor();
-  await page.getByRole("button",{name:"← ホーム",exact:true}).click();await home.waitFor();
+  await page.getByText("← 単元に戻る",{exact:true}).click();
   await curriculum.locator('[data-stage="unsure"]').click();
   await curriculum.locator('[data-unit="u-paper"]').click();
   await page.locator(".sample-visual-sheet").waitFor();
@@ -45,7 +47,7 @@ try{
   assert.match(await page.locator(".sample-visual-sheet").textContent(),/山梨県・静岡県/);
   await page.getByRole("button",{name:"児童用",exact:true}).click();
   assert.equal(await page.locator(".sample-answer").count(),0);
-  await page.getByRole("button",{name:"← ホーム",exact:true}).click();await home.waitFor();
+  await page.locator("#print-sample-title").waitFor();
   await curriculum.getByRole("button",{name:"自由に選ぶ ↓",exact:true}).click();
   assert.equal(await page.locator("#flagship-explore-title").evaluate(el=>el===document.activeElement),true);
   await page.locator(".flagship-start").click();
@@ -65,3 +67,6 @@ try{
   await context.close();
  }
 }finally{await browser.close();}
+
+// Also verify the default screen before entering the full catalogue.
+await import("./audit-start.mjs");

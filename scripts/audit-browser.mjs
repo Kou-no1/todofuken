@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
-import { openBrowser, startPuzzle, dragPiece } from "./browser-helpers.mjs";
+import { openBrowser, dismissOnboarding, startPuzzle, dragPiece } from "./browser-helpers.mjs";
 
 const out = "artifacts/qa";
 await fs.mkdir(out, { recursive: true });
@@ -63,7 +63,7 @@ try {
   await corrupt.addInitScript(() => localStorage.setItem("pref-puzzle:best:prefecture-national", "{}"));
   const badPage = await corrupt.newPage();
   await badPage.goto("http://127.0.0.1:5174/");
-  await badPage.waitForTimeout(400);
+  await dismissOnboarding(badPage);
   results.push({ corruptedNullLoads: await badPage.locator(".mode-card").count() === 6 });
   await fs.writeFile(`${out}/browser-results.json`, JSON.stringify(results, null, 2));
   console.log("BROWSER QA COMPLETE");

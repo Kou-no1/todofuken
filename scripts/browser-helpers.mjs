@@ -20,6 +20,10 @@ export async function openBrowser() {
 }
 
 export async function dismissOnboarding(page) {
+  await page.locator(".start-more,.flagship-home").first().waitFor();
+  const more = page.locator(".start-more");
+  if (await more.isVisible()) await more.click();
+  await page.locator(".flagship-home").waitFor();
   const skip = page.getByRole("button", { name: "スキップ", exact: true });
   if (await skip.isVisible()) await skip.click();
 }

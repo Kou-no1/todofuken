@@ -6,10 +6,10 @@ import { useDialogFocus } from "../../hooks/useDialogFocus";
 import { getJapanDateKey, getReviewPrefectureIds } from "../../utils/learningProgress";
 import { loadAtlasProgress } from "../../utils/atlasProgress";
 import { journeyCounts } from "../../utils/journeyMission";
+import { landmarkRecords } from "../../data/landmarkCatalog";
 import { prefectures, JAPAN_BBOX } from "../../data/prefectures";
 import { getRegionColor } from "../../data/regionColors";
 import { JourneyArt } from "./JourneyArt";
-import { CurriculumNavigator } from "./CurriculumNavigator";
 import type { AtlasView } from "./AtlasMode";
 import "../../styles/flagship-home.css";
 
@@ -39,6 +39,7 @@ type ModeSelectProps = {
   onHandwriting: () => void;
   onAtlas: (view?: AtlasView) => void;
   onAdultGuide: () => void;
+  onStartScreen: () => void;
 };
 
 const ONBOARDING_SEEN_KEY = "todofuken:onboarding:v1:seen";
@@ -173,7 +174,7 @@ export function ModeSelect({
   onReview,
   onHandwriting,
   onAtlas,
-  onAdultGuide
+  onAdultGuide, onStartScreen
 }: ModeSelectProps) {
   const nationalBest = loadBestTime("prefecture-national");
   const nationalColorBest = loadBestTime("prefecture-national-color");
@@ -243,16 +244,6 @@ export function ModeSelect({
   }, []);
 
   useEffect(() => {
-    try {
-      if (window.localStorage.getItem(ONBOARDING_SEEN_KEY) !== "1") {
-        setShowOnboarding(true);
-      }
-    } catch {
-      setShowOnboarding(true);
-    }
-  }, []);
-
-  useEffect(() => {
     if (!showOnboarding) {
       return;
     }
@@ -279,8 +270,9 @@ export function ModeSelect({
       {showOnboarding ? <OnboardingOverlay onClose={closeOnboarding} startButtonRef={onboardingStartRef} /> : null}
       <div className="flagship-content">
       <header className="flagship-topbar">
-        <div className="flagship-brand"><span>まなびたね</span><small>地球探検シリーズ</small></div>
-        <button type="button" className="flagship-help" onClick={() => setShowOnboarding(true)}>遊び方をもう一回</button>
+        <button type="button" className="flagship-help" onClick={onStartScreen}>← パズル</button>
+        <button type="button" className="flagship-help atlas-adult-entry" onClick={onAdultGuide}>先生・保護者</button>
+        <button type="button" className="flagship-help" onClick={() => setShowOnboarding(true)}>遊び方を見る</button>
       </header>
       <section className="flagship-hero" aria-labelledby="home-title">
         <div className="flagship-hero-copy">
@@ -302,7 +294,6 @@ export function ModeSelect({
           <div className="flagship-stat"><span>3つ集めた県</span><strong>{discovery.complete}<small> / 47</small></strong><progress value={discovery.complete} max={47} aria-label="3種類のスタンプを獲得した都道府県数"/></div>
         </div>
       </section>
-      <CurriculumNavigator locked={launchingMode!==null} onStart={route=>route==="puzzle"?startLaunch("curriculum-puzzle",onNationalLearn):startLaunch("curriculum-"+route,()=>onAtlas(route))} onFree={()=>{const heading=document.getElementById("flagship-explore-title");heading?.focus({preventScroll:true});heading?.scrollIntoView({block:"start",behavior:"instant"});}}/>
       <section className="flagship-section" aria-labelledby="flagship-explore-title">
         <div className="flagship-section-title"><p>EXPLORE JAPAN</p><h2 id="flagship-explore-title" tabIndex={-1}>何を学ぶ？</h2><span>大きなカードを押すと、すぐに始められるよ。</span></div>
         <div className="flagship-destinations">
@@ -337,7 +328,7 @@ export function ModeSelect({
           <button type="button" data-view="quiz" disabled={launchingMode!==null} onClick={()=>startLaunch("quiz",()=>onAtlas("quiz"))}><span className="secondary-visual" aria-hidden="true">問</span><span><strong>地理ミッション</strong><small>学んだことを確かめる</small></span><span aria-hidden="true">→</span></button>
           <button type="button" data-view="capital-map" disabled={launchingMode!==null} onClick={()=>startLaunch("capital-map",()=>onAtlas("capital-map"))}><span className="secondary-visual" aria-hidden="true">都</span><span><strong>県庁所在地の地図</strong><small>市区名と位置を学ぶ</small></span><span aria-hidden="true">→</span></button>
           <button type="button" data-view="feature-map" disabled={launchingMode!==null} onClick={()=>startLaunch("feature-map",()=>onAtlas("feature-map"))}><span className="secondary-visual" aria-hidden="true">山</span><span><strong>地形・工業地域マップ</strong><small>山・川・平野・工業地域</small></span><span aria-hidden="true">→</span></button>
-          <button type="button" data-view="landmarks" disabled={launchingMode!==null} onClick={()=>startLaunch("landmarks",()=>onAtlas("landmarks"))}><span className="secondary-visual secondary-landmark-preview" aria-hidden="true"><JourneyArt id="landmark-saitama-nagatoro" variant="thumb" caption={false}/></span><span><strong>名所・文化をめぐる</strong><small>全国141名所・探究パスポート</small></span><span aria-hidden="true">→</span></button>
+          <button type="button" data-view="landmarks" disabled={launchingMode!==null} onClick={()=>startLaunch("landmarks",()=>onAtlas("landmarks"))}><span className="secondary-visual secondary-landmark-preview" aria-hidden="true"><JourneyArt id="landmark-saitama-nagatoro" variant="thumb" caption={false}/></span><span><strong>名所・文化をめぐる</strong><small>全国{landmarkRecords.length}名所・探究パスポート</small></span><span aria-hidden="true">→</span></button>
           <button type="button" data-view="song" disabled={launchingMode!==null} onClick={()=>startLaunch("song",()=>onAtlas("song"))}><span className="secondary-visual" aria-hidden="true">歌</span><span><strong>歌でおぼえる</strong><small>音楽に合わせて47県の地図</small></span><span aria-hidden="true">→</span></button>
           <button type="button" data-view="learning" disabled={launchingMode!==null} onClick={()=>startLaunch("learning",()=>onAtlas("learning"))}><span className="secondary-visual" aria-hidden="true">録</span><span><strong>学習のきろく</strong><small>地方・分野別の進み具合</small></span><span aria-hidden="true">→</span></button>
           <button type="button" data-view="map-skills" disabled={launchingMode!==null} onClick={()=>startLaunch("map-skills",()=>onAtlas("map-skills"))}><span className="secondary-visual" aria-hidden="true">↑北</span><span><strong>地図探検ラボ</strong><small>方位・縮尺・距離を読み取る</small></span><span aria-hidden="true">→</span></button>
@@ -447,7 +438,6 @@ export function ModeSelect({
           <strong>まなびたね</strong>
           <small>All rights reserved.</small>
         </span>
-        <button type="button" className="atlas-adult-entry" disabled={launchingMode !== null} onClick={onAdultGuide}>保護者・先生へ：学習のすすめ方</button>
       </footer>
       </div>
     </main>

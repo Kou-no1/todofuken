@@ -53,6 +53,7 @@ try {
         await context.setOffline(true);
         const offline = await context.newPage();
         await offline.goto(new URL("/todofuken/?offline-public=1", page.url()).href);
+    await dismissOnboarding(offline);
         await offline.waitForSelector(".mode-card");
         assert.equal(await offline.locator(".mode-card").count(), 6);
         await offline.locator(".daily-shortcut").click();

@@ -173,3 +173,25 @@ export function readFeatureProgress():FeatureProgress{
  try{return parseFeatureProgress(localStorage.getItem(FEATURE_MAP_KEY)??"")??{schemaVersion:1,solved:[]};}
  catch{return {schemaVersion:1,solved:[]};}
 }
+
+// Only validated, nonempty learning records qualify. Never repair storage on startup.
+export function detectSavedLearning(storage?: StoragePort): "has" | "none" | "unavailable" {
+ try {
+  const source = storage ?? window.localStorage;
+  let found = false;
+  for (let i = 0; i < source.length; i++) {
+   const key = source.key(i);
+   if (!key || key.endsWith(":unknown") || !isLearningKey(key)) continue;
+   const raw = source.getItem(key);
+   if (!raw) continue;
+   const record = parseRecord(key, raw);
+   if (!record) continue;
+   if (key.startsWith(BEST) || Object.values(record).some(value =>
+    Array.isArray(value) ? value.length > 0 : object(value) && Object.keys(value).length > 0
+   )) found = true;
+  }
+  return found ? "has" : "none";
+ } catch {
+  return "unavailable";
+ }
+}

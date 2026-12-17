@@ -6,9 +6,17 @@ const output = process.argv[2];
 if (!output || !["docs", "dist"].includes(output)) throw new Error("Expected docs or dist output");
 const files = await fs.readdir(output, { recursive: true });
 const assets = files.filter(name => /\.(js|css|png|webp|jpg|jpeg|woff2|webmanifest)$/.test(name) && name !== "sw.js").sort();
-// Hash illustrations to invalidate older builds, but fetch/cache them only on use.
-// Pre-caching all 141 large pictures would make PWA installation too expensive.
-const coreAssets = assets.filter(name=>!name.replaceAll("\\","/").startsWith("atlas-art/"));
+// Only the two first-stage scenes are essential for first play offline.
+const scenes = ["landmark-hokkaido-otaru", "landmark-gunma-kusatsu"];
+const media = JSON.parse(await fs.readFile("src/data/journeyMedia.json","utf8"));
+const required = scenes.map(id => media.find(item => item.id === id && item.status === "approved")?.detail.path);
+const coreAssets = assets.filter(name=>{
+  const file = name.replaceAll("\\","/");
+  return !file.startsWith("atlas-art/") || required.includes(file);
+});
+for(const file of required) {
+  if(!file || !coreAssets.some(name=>name.replaceAll("\\","/")===file)) throw Error("Missing approved scene: "+file);
+}
 const html = await fs.readFile(path.join(output, "index.html"), "utf8");
 const hash = createHash("sha256").update(html);
 for (const file of assets) hash.update(await fs.readFile(path.join(output, file)));

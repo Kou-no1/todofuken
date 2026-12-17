@@ -24,7 +24,7 @@ try {
   await dismissOnboarding(page);
   const legacy = { mode: "prefecture-national", bestTimeSeconds: 108, bestMistakes: 2, achievedAt: "2026-10-01T00:00:00Z" };
   await page.evaluate((record) => localStorage.setItem("pref-puzzle:best:prefecture-national", JSON.stringify(record)), legacy);
-  await page.reload();
+  await page.reload();await dismissOnboarding(page);
   assert.equal(await page.locator(".mode-card").count(), 6);
   assert.equal(await page.locator(".review-shortcut").isDisabled(), true);
   await page.locator(".daily-shortcut").click();
@@ -89,7 +89,7 @@ try {
     await page.locator(".result-card").getByRole("button", { name: "モードを選ぶ", exact: true }).click();
     assert.equal(await page.locator(".review-shortcut").isDisabled(), run === 2);
   }
-  await page.reload();
+  await page.reload();await dismissOnboarding(page);
   assert.equal(await page.locator(".review-shortcut").isDisabled(), true);
   await page.locator(".daily-shortcut").click();
   await page.waitForSelector(".puzzle-piece:not([disabled])");
@@ -127,6 +127,7 @@ try {
   for (const viewport of [{ width: 390, height: 844 }, { width: 768, height: 1024 }, { width: 1366, height: 768 }]) {
     await page.setViewportSize(viewport);
     await page.goto(base);
+    await dismissOnboarding(page);
     await page.waitForSelector(".mode-card");
     const layout = await page.evaluate(() => {
       const grid = document.querySelector(".mode-grid").getBoundingClientRect();
