@@ -1,5 +1,7 @@
 import {useRef,useState} from "react";
 import {regions} from "../../data/regions";
+import {landmarksForPrefecture} from "../../data/landmarkCatalog";
+import {landmarkStudyStats,loadLandmarkProgress} from "../../utils/landmarkProgress";
 import {atlasTopics} from "../../data/atlasTopics";
 import {geographyQuestions} from "../../data/geographyQuestions";
 import {mapFeatures,mapFeatureKinds} from "../../data/landIndustryMap";
@@ -21,6 +23,7 @@ function Meter({label,value,total,note}:{label:string;value:number;total:number;
 export function LearningDashboard({onNavigate,onHome}:{onNavigate:(view:AtlasView)=>void;onHome:()=>void}){
  const atlas=loadAtlasProgress(),capital=loadCapitalMapRecord(),geo=loadGeoProgress(),puzzle=loadLearningProgress(),writing=loadHandwritingProgress(),features=readFeatureProgress();
  const journey=journeyCounts(atlas.solved);
+ const landmarks=landmarkStudyStats(loadLandmarkProgress());
  const categories=geoCategoryStats(geo);
  const answered=Object.keys(geo.items).length;
  const right=Object.values(geo.items).filter(x=>x.lastCorrect).length;
@@ -38,6 +41,7 @@ export function LearningDashboard({onNavigate,onHome}:{onNavigate:(view:AtlasVie
   <div className="learning-overview">
    <Meter label="図鑑で見た都道府県" value={atlas.visited.length} total={47} note="カードを開いた県"/>
    <Meter label="旅のスタンプ" value={journey.total} total={141} note={journey.complete+"県で3種類を獲得"}/>
+   <Meter label="名所探究パスポート" value={landmarks.completed} total={landmarks.total} note={landmarks.completePrefectures+"都道府県で全題材・自己確認"}/>
    <Meter label="パズルで練習した県" value={Object.keys(puzzle).length} total={47} note={"復習の対象："+review.length+"県"}/>
    <Meter label="県庁所在地・県名ラベル" value={capital.label.length} total={47} note="一度でも正解した県"/>
    <Meter label="県庁所在地・位置ピン" value={capital.pin.length} total={47} note="一度でも正解した県"/>
@@ -46,13 +50,16 @@ export function LearningDashboard({onNavigate,onHome}:{onNavigate:(view:AtlasVie
    <Meter label="漢字・所在地の練習" value={writing.capital.length} total={47} note="自己確認の練習済み"/>
    <Meter label="テーマ地理ミッション" value={atlasTopics.filter(t=>atlas.solved.includes(t.id)).length} total={atlasTopics.length} note="一度でも正解した問題"/>
   </div>
-  <h3>全国・地方ごとの記録</h3><p className="atlas-caption">地図パズルの習熟度とは別に、図鑑閲覧と旅のスタンプの記録を表示します。</p>
+  <h3>全国・地方ごとの記録</h3><p className="atlas-caption">地図パズルの習熟度とは別に、図鑑閲覧・旅のスタンプ・名所探究の記録を表示します。</p>
   <div className="learning-regions">{regions.map(r=>{
     const seen=r.prefectureIds.filter(id=>visited.has(id)).length;
     const stamps=r.prefectureIds.reduce((n,id)=>n+(journey.prefectureCounts[id]??0),0);
     const max=r.prefectureIds.length;
-    return <article key={r.id}><h4>{r.name}</h4><div><span>ずかん</span><progress value={seen} max={max} aria-label={r.name+" 図鑑"}/><strong>{seen}/{max}</strong></div><div><span>スタンプ</span><progress value={stamps} max={max*3} aria-label={r.name+" スタンプ"}/><strong>{stamps}/{max*3}</strong></div></article>;
+    const studied=r.prefectureIds.reduce((n,id)=>n+(landmarks.prefectureCounts[id]??0),0);
+    const landmarkTotal=r.prefectureIds.reduce((n,id)=>n+landmarksForPrefecture(id).length,0);
+    return <article key={r.id}><h4>{r.name}</h4><div><span>ずかん</span><progress value={seen} max={max} aria-label={r.name+" 図鑑"}/><strong>{seen}/{max}</strong></div><div><span>スタンプ</span><progress value={stamps} max={max*3} aria-label={r.name+" スタンプ"}/><strong>{stamps}/{max*3}</strong></div><div><span>名所探究</span><progress value={studied} max={landmarkTotal} aria-label={r.name+" 名所探究"}/><strong>{studied}/{landmarkTotal}</strong></div></article>;
   })}</div>
+  <button type="button" className="atlas-primary" onClick={()=>onNavigate("landmarks")}>名所探究パスポートを開く →</button>
   <h3>総合地理テスト</h3>
   <div className="learning-overview"><Meter label="解いた問題" value={answered} total={geographyQuestions.length}/><Meter label="最後に正解した問題" value={right} total={geographyQuestions.length}/><div className="learning-meter"><span>苦手の復習</span><strong>{missed}<small> 問</small></strong><small>最後の回答が不正解だった問題</small></div></div>
   <div className="learning-categories">{categories.map(c=><div key={c.id}><strong>{c.label}</strong><div className="learning-stacked" role="img" aria-label={"最後に正解 "+c.correct+"問・最後に不正解 "+c.wrong+"問・未回答 "+(c.total-c.answered)+"問"}><span className="learning-correct" style={{width:(c.total?c.correct/c.total*100:0)+"%"}}/><span className="learning-wrong" style={{width:(c.total?c.wrong/c.total*100:0)+"%"}}/></div><small>正解 {c.correct} / {c.total}　復習 {c.wrong}</small></div>)}</div>
@@ -102,7 +109,7 @@ export function LearningBackupPanel({onRestored}:{onRestored:()=>void}){
   clear();
  };
  return <section className="learning-backup-panel" aria-label="学習記録の一括バックアップ">
-  <h3>学習記録の一括バックアップ</h3><p>パズル・タイム記録（毎日の記録も含む）・復習・なぞり書き・図鑑・旅・県庁所在地の地図・地形・総合地理テストの保存済み記録をまとめます。設定・筆跡・音源・画像・他のアプリのデータは含みません。</p>
+  <h3>学習記録の一括バックアップ</h3><p>パズル・タイム記録（毎日の記録も含む）・復習・なぞり書き・図鑑・旅・名所探究・県庁所在地の地図・地形・総合地理テストの保存済み記録をまとめます。設定・筆跡・音源・画像・他のアプリのデータは含みません。</p>
   <p>復元は記録の追加・統合です。スタンプ等は重複を除き、タイムは良い記録を残します。復習記録は最終練習日が新しい状態を優先、総合テストの回数は重複加算せず回数の多い側（同数ならこの端末）を残します。自動同期ではありません。</p>
   <div className="atlas-options"><button type="button" onClick={exportBackup}>全学習記録を保存（JSON）</button><button type="button" onClick={()=>input.current?.click()}>全学習記録を読み込む</button></div>
   <input id="learning-backup-file" ref={input} type="file" accept=".json,application/json" hidden onChange={e=>void select(e.target.files?.[0])}/>

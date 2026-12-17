@@ -187,3 +187,157 @@ GPT Imagesでオリジナル画像を1点生成。農林水産省「うちの郷
 原画シート1536×1024pxから4題材を切り出し、原画・320pxサムネイル・実寸詳細WebP・ハッシュ・出典を別素材パックに保管。実寸約762×505pxで大型印刷用原画とはしない。landmark-hokkaido-otaru / landmark-hokkaido-furano / landmark-aomori-hirosaki / landmark-aomori-oirase。最終監修前。岩手・宮城の生成出力は題材不一致で除外。残り10件の新規名所画像は未制作。
 
 Batch 02の4題材・8WebPを候補版へ登録。ハッシュ・実寸・出典はjourneyMedia.jsonで管理。原画は別ZIP。累計14題材（名所8、食4、特産品2）。
+
+## Phase 4F 近畿の追加素材台帳（2026-12-12）
+全件未制作・画像監修前。出典は landmarkEntries.json。代用画像や公式写真の転載はしない。
+
+| ID | 題材 | 状態 |
+|---|---|---|
+| landmark-mie-toba-shima | 鳥羽・志摩の真珠養殖 | 未制作・個別資料あり |
+| landmark-mie-onigajo | 鬼ヶ城 | 未制作・個別資料あり |
+| landmark-shiga-hikone | 彦根城 | 未制作・個別資料あり |
+| landmark-shiga-hachimambori | 八幡堀 | 未制作・個別資料あり |
+| landmark-kyoto-kiyomizu | 清水寺 | 未制作・個別資料あり |
+| landmark-kyoto-amanohashidate | 天橋立 | 未制作・個別資料あり |
+| landmark-osaka-osakacastle | 大阪城天守閣 | 未制作・個別資料あり |
+| landmark-osaka-mozu | 百舌鳥古墳群 | 未制作・個別資料あり |
+| landmark-hyogo-akashi-bridge | 明石海峡大橋 | 未制作・個別資料あり |
+| landmark-hyogo-stork-park | コウノトリの郷公園 | 未制作・個別資料あり |
+| landmark-nara-todaiji | 東大寺・大仏殿 | 未制作・個別資料あり |
+| landmark-nara-ishibutai | 石舞台古墳 | 未制作・個別資料あり |
+| landmark-wakayama-koyasan | 高野山 | 未制作・個別資料あり |
+| landmark-wakayama-hashiguiiwa | 橋杭岩 | 未制作・個別資料あり |
+
+## Phase 4G・4H・5A 全国拡充 追加素材台帳（2026-12-12）
+新規34題材はすべて未制作。参考資料は landmarkEntries.json。地域資料を用いたものは個別原画制作前に詳細資料を再確認する。
+
+| ID | 題材 | 状態 |
+|---|---|---|
+| landmark-tottori-daisen | 大山 | 未制作・個別監修前 |
+| landmark-tottori-uradome | 浦富海岸 | 未制作・個別監修前 |
+| landmark-shimane-iwami-ginzan | 石見銀山 | 未制作・個別監修前 |
+| landmark-shimane-matsue-castle | 松江城 | 未制作・個別監修前 |
+| landmark-okayama-kurashiki | 倉敷美観地区 | 未制作・個別監修前 |
+| landmark-okayama-bitchu-matsuyama | 備中松山城 | 未制作・個別監修前 |
+| landmark-hiroshima-itsukushima | 厳島神社 | 未制作・個別監修前 |
+| landmark-hiroshima-takehara | 竹原の町並み | 未制作・個別監修前 |
+| landmark-yamaguchi-kintai | 錦帯橋 | 未制作・個別監修前 |
+| landmark-yamaguchi-hagi | 萩城下町 | 未制作・個別監修前 |
+| landmark-tokushima-uzu-no-michi | 渦の道 | 未制作・個別監修前 |
+| landmark-tokushima-iya-kazura | 祖谷のかずら橋 | 未制作・個別監修前 |
+| landmark-kagawa-naoshima | 直島 | 未制作・個別監修前 |
+| landmark-kagawa-kanamaruza | 旧金毘羅大芝居（金丸座） | 未制作・個別監修前 |
+| landmark-ehime-uchikoza | 内子座 | 未制作・個別監修前 |
+| landmark-ehime-imabari-towels | 今治のタオル産業 | 未制作・個別監修前 |
+| landmark-kochi-shimanto | 四万十川 | 未制作・個別監修前 |
+| landmark-kochi-ashizuri | 足摺岬 | 未制作・個別監修前 |
+| landmark-fukuoka-dazaifu | 太宰府天満宮 | 未制作・個別監修前 |
+| landmark-fukuoka-mojiko | 門司港レトロ | 未制作・個別監修前 |
+| landmark-saga-yoshinogari | 吉野ヶ里歴史公園 | 未制作・個別監修前 |
+| landmark-saga-karatsu-kunchi | 唐津くんち | 未制作・個別監修前 |
+| landmark-nagasaki-dejima | 出島 | 未制作・個別監修前 |
+| landmark-nagasaki-unzen | 雲仙温泉 | 未制作・個別監修前 |
+| landmark-kumamoto-aso | 阿蘇のカルデラ | 未制作・個別監修前 |
+| landmark-kumamoto-kurokawa | 黒川温泉 | 未制作・個別監修前 |
+| landmark-oita-takasakiyama | 高崎山自然動物園 | 未制作・個別監修前 |
+| landmark-oita-kokonoe-bridge | 九重夢大吊橋 | 未制作・個別監修前 |
+| landmark-miyazaki-aoshima | 青島 | 未制作・個別監修前 |
+| landmark-miyazaki-obi | 飫肥城下町 | 未制作・個別監修前 |
+| landmark-kagoshima-sakurajima | 桜島 | 未制作・個別監修前 |
+| landmark-kagoshima-tanegashima-space | 種子島宇宙センター | 未制作・個別監修前 |
+| landmark-okinawa-churaumi | 沖縄美ら海水族館 | 未制作・個別監修前 |
+| landmark-okinawa-iriomote | 西表島 | 未制作・個別監修前 |
+
+## Phase 6A-5 名所原画 Batch 03
+| ID | 状態 | 実寸 |
+|---|---|---|
+| landmark-iwate-jodogahama | 原画1点・派生WebP2点制作済み / draft・未登録 | 1536×1024 |
+| landmark-miyagi-matsushima | 題材不一致のため不採用・再制作 | — |
+原画・派生画像はリポジトリ外の制作ZIP。`artwork-drafts/landmark-iwate-jodogahama.json` と `artwork-drafts/BATCH03-HANDOFF.md` に記録。公開承認・商用・印刷は未確認。既存14登録題材を維持。
+
+## Phase 6A-5 Batch 04
+| ID | 制作状況 |
+|---|---|
+| landmark-miyagi-matsushima | 独立原画1点・派生WebP2点・draft未登録 |
+| landmark-akita-kakunodate | 文字入り分割出力不採用・未制作 |
+| landmark-yamagata-yamadera | 文字入り分割出力不採用・未制作 |
+| landmark-fukushima-ouchijuku | 文字入り分割出力不採用・未制作 |
+統合ZIPには浄土ヶ浜と松島の2候補のみ。公開台帳は変更しない。既存approvedを置換できないローカル候補登録モードを追加、公開・商用承認と区別する。
+
+## Phase 6A-5 Batch 05
+| ID | 制作状況 |
+|---|---|
+| landmark-akita-kakunodate | 独立原画・派生2点制作 / draft未登録 |
+| landmark-yamagata-yamadera | 題材不一致のため未制作 |
+| landmark-fukushima-ouchijuku | 題材不一致のため未制作 |
+3題材の統合ZIPを検証。公開台帳への登録は未実施。Pagesビルドは承認済み画像のみを許可する。既存14素材28 WebPの状態は維持。
+
+## Phase 6A-5 Batch 06
+| ID | 制作状況 |
+|---|---|
+| landmark-yamagata-yamadera | 独立原画・派生2点制作 / draft未登録 |
+| landmark-fukushima-ouchijuku | 不一致・文字入り出力不採用 / 未制作 |
+浄土ヶ浜・松島・角館・山寺の4題材統合ZIPを検証。公開登録数は変更しない。
+
+## Phase 6A-5 Batch 07
+| ID | 制作状況 |
+|---|---|
+| landmark-fukushima-ouchijuku | 独立原画・派生2点制作 / draft未登録 |
+| landmark-ibaraki-tsukuba | 別題材・文字入り出力不採用 / 未制作 |
+5題材統合ZIPを検証。公開台帳は14素材28 WebPを維持。外部候補一覧は artwork-drafts/landmark-batch-index.json。名所141題材のメタデータ監査をCIに追加。
+
+## Phase 6A-5 Batch 08
+| ID | 制作状況 |
+|---|---|
+| landmark-ibaraki-tsukuba | 独立原画・派生2点制作 / draft未登録 |
+統合ZIP6題材の実ファイル照合・改変検知をローカルで確認。公開台帳は変更しない。
+
+## Phase 6A-5 Batch 09
+| ID | 制作状況 |
+|---|---|
+| landmark-tochigi-kegon | 独立原画・派生2点制作 / draft未登録 |
+| landmark-chiba-inubosaki | 別題材出力不採用 / 未制作 |
+統合ZIP7題材を制作環境で検証。公開台帳は変更しない。
+
+## Phase 6A-5 Batch 10
+| ID | 制作状況 |
+|---|---|
+| landmark-chiba-inubosaki | 独立原画・派生2点制作 / draft未登録 |
+統合ZIP8題材を制作環境で検証。公開台帳は変更しない。
+
+## Phase 6A-5 Batch 11
+| ID | 制作状況 |
+|---|---|
+| landmark-tokyo-tower | 独立原画・派生2点制作 / draft未登録 |
+| landmark-kanagawa-ashinoko | 題材不一致 / 未制作 |
+統合ZIP9題材を制作環境で検証。公開台帳は変更しない。
+
+## Batch 12（2026-12-13）
+前回CI 49093242515・49093845919 合格。芦ノ湖原画1点を制作候補として追加。統合ZIP10題材のCRC、全画像寸法・SHA-256、個別メタデータ一致、旧9題材のバイト維持をローカル確認。公式資料再照合・専門監修・公開登録・商用印刷は未実施。登録済み8、外部候補10、未制作123。候補込み14/47都道府県。次は新潟の原画。最新CI未確認。本番・既存データは変更しない。
+
+## Batch 13（2026-12-13）
+Batch12 CI 49097589896 合格。彌彦神社の原画候補1点追加。統合ZIP11題材のCRC・全画像形式・寸法・SHA-256・個別JSON一致、旧10題材のファイル保持をローカル検証。公式資料再照合・建築監修・公開登録・商用印刷は未実施。登録済み8、外部候補11、未制作122。候補込み15/47都道府県。次は富山県の黒部ダム。最新CI未確認。本番・既存データ変更なし。
+
+## Batch 14（2026-12-14）
+Batch13 CI 49106742655 合格。黒部ダム原画候補1点追加。統合ZIP12題材のCRC・全画像形式・寸法・SHA-256・個別JSON一致、旧11題材のバイト保持をローカル検証。公式資料再照合・構造監修・公開登録・商用印刷は未実施。登録済み8、外部候補12、未制作121。候補込み16/47都道府県。次は石川県ひがし茶屋街。最新CI未確認。本番・既存データ変更なし。
+
+## Batch 15（2026-12-14）
+Batch14 CI 49191015897 合格。ひがし茶屋街の原画候補1点追加。統合ZIP13題材のCRC・画像形式・寸法・SHA-256・個別JSON一致、旧12題材のバイト保持をローカル検証。公式資料再照合・建築監修・公開登録・商用印刷は未実施。登録済み8、外部候補13、未制作120。候補込み17/47都道府県。次は福井県恐竜博物館。最新CI未確認。本番・既存データ変更なし。
+
+## Batch 16（2026-12-14）
+Batch15 CI 49197232395 合格。福井県立恐竜博物館の原画候補1点追加。統合ZIP14題材のCRC・画像形式・寸法・SHA-256・個別JSON一致、旧13題材のバイト保持をローカル検証。屋外展示の実在・配置、骨格と建築の正確性は未確認。公開登録・商用印刷未承認。登録済み8、外部候補14、未制作119。候補込み18/47都道府県。次は山梨県の原画。最新CI未確認。本番・既存データ変更なし。
+
+## Batch 17（2026-12-14）
+Batch16 CI 49198270232 合格。昇仙峡の原画候補1点追加。統合ZIP15題材のCRC・画像形式・寸法・SHA-256・個別JSON一致、旧14題材のバイト保持をローカル検証。岩の形状・配置の公式資料再照合、公開登録・商用印刷は未実施。登録済み8、外部候補15、未制作118。候補込み19/47都道府県。次は長野県の原画。最新CI未確認。本番・既存データ変更なし。
+
+## Batch 18（2026-12-14）
+Batch17 CI 49212551126 合格。松本城の原画候補1点追加。統合ZIP16題材のCRC・画像形式・寸法・SHA-256・個別JSON一致、旧15題材のバイト保持をローカル検証。建築の公式資料再照合・公開登録・商用印刷は未実施。登録済み8、外部候補16、未制作117。候補込み20/47都道府県。次は岐阜県の原画。最新CI未確認。本番・既存データ変更なし。
+
+## Batch 19（2026-12-14）
+白川郷原画候補1点追加。既存place-gifu IDを維持し、候補監査・ZIP検証のID形式をplaceにも対応。統合ZIP17題材のCRC・画像形式・寸法・SHA-256・個別JSON一致、旧16題材のバイト保持をローカル検証。公式資料再照合・公開登録は未実施。登録済み8、外部候補17、未制作116。候補込み21/47県。CI未確認。次は静岡県・愛知県。本番・既存データ変更なし。
+
+## Batch 20（2026-12-14）
+奥大井湖上駅原画候補1点追加。統合ZIP18題材のCRC・画像形式・寸法・SHA-256・個別JSON一致、旧17題材のバイト保持をローカル検証。公式資料再照合・公開登録未実施。登録済み8、外部候補18、未制作115。候補込み22/47県。前回CI確認時実行中、最新CI未確認。次は愛知県名古屋城。本番・既存データ変更なし。
+
+## Batch 21（2026-12-14）
+Batch19・20 CI 49221664150・49222057831 合格。名古屋城原画候補1点追加。統合ZIP19題材のCRC・画像形式・寸法・SHA-256・個別JSON一致、旧18題材のバイト保持をローカル検証。公式資料再照合・公開登録未実施。登録済み8、外部候補19、未制作114。候補込み23/47県、中部9/9。最新CI未確認。次は近畿地方・三重県。本番・既存データ変更なし。

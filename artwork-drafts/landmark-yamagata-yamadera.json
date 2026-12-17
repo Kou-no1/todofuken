@@ -1,0 +1,32 @@
+{
+  "id": "landmark-yamagata-yamadera",
+  "status": "draft",
+  "origin": "generated",
+  "generatedAt": "2026-12-13",
+  "checkedAt": "2026-12-13",
+  "sourceTitle": "宝珠山立石寺 公式 開山堂・納経堂",
+  "sourceUrl": "https://rissyakuji.jp/",
+  "alt": "秋の山の岩場に立つ小さな赤い堂と木造の仏堂、石段を描いた生成参考画",
+  "description": "山寺の岩場と仏堂の関係、山地の景観を観察するための参考イラスト。",
+  "reviewNote": "立石寺公式および山寺観光協会の説明と、岩上の赤い小堂と木造の堂があるという主要特徴を照合。実際の建築の形態・寸法・配置、石段や眺望の厳密な再現ではない。専門監修・採用判定・印刷試験は未実施。",
+  "rightsNote": "GPT Imagesによる独自生成の制作候補。公開採用・商用印刷・再配布は未承認。公式写真の転載なし。",
+  "originalWidth": 1536,
+  "originalHeight": 1024,
+  "originalSha256": "1baf00f3b5a14866f78c50380d625db74201e600e1fc1f57b78d27cea1a120ec",
+  "version": "v0.1",
+  "originalPath": "landmark-yamagata-yamadera/original.png",
+  "thumb": {
+    "path": "atlas-art/landmark-yamagata-yamadera-thumb-1b6e39f0b92f.webp",
+    "width": 320,
+    "height": 213,
+    "bytes": 27580,
+    "sha256": "1b6e39f0b92fad48d6dcd748b60352f58a0ededd26cdd2fb605a9e3fc60ebcc9"
+  },
+  "detail": {
+    "path": "atlas-art/landmark-yamagata-yamadera-detail-97f4818ab772.webp",
+    "width": 960,
+    "height": 640,
+    "bytes": 236074,
+    "sha256": "97f4818ab7720a802e2ac15e6cfca93da93a42b339c2c8c3741ca5e56623315c"
+  }
+}

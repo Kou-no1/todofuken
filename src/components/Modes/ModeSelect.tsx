@@ -9,6 +9,7 @@ import { journeyCounts } from "../../utils/journeyMission";
 import { prefectures, JAPAN_BBOX } from "../../data/prefectures";
 import { getRegionColor } from "../../data/regionColors";
 import { JourneyArt } from "./JourneyArt";
+import { CurriculumNavigator } from "./CurriculumNavigator";
 import type { AtlasView } from "./AtlasMode";
 import "../../styles/flagship-home.css";
 
@@ -301,8 +302,9 @@ export function ModeSelect({
           <div className="flagship-stat"><span>3つ集めた県</span><strong>{discovery.complete}<small> / 47</small></strong><progress value={discovery.complete} max={47} aria-label="3種類のスタンプを獲得した都道府県数"/></div>
         </div>
       </section>
+      <CurriculumNavigator locked={launchingMode!==null} onStart={route=>route==="puzzle"?startLaunch("curriculum-puzzle",onNationalLearn):startLaunch("curriculum-"+route,()=>onAtlas(route))} onFree={()=>{const heading=document.getElementById("flagship-explore-title");heading?.focus({preventScroll:true});heading?.scrollIntoView({block:"start",behavior:"instant"});}}/>
       <section className="flagship-section" aria-labelledby="flagship-explore-title">
-        <div className="flagship-section-title"><p>EXPLORE JAPAN</p><h2 id="flagship-explore-title">何を学ぶ？</h2><span>大きなカードを押すと、すぐに始められるよ。</span></div>
+        <div className="flagship-section-title"><p>EXPLORE JAPAN</p><h2 id="flagship-explore-title" tabIndex={-1}>何を学ぶ？</h2><span>大きなカードを押すと、すぐに始められるよ。</span></div>
         <div className="flagship-destinations">
           <button type="button" className="home-destination destination-puzzle" data-view="puzzle" disabled={launchingMode!==null} onClick={jumpToPuzzle}>
             <span className="destination-visual" aria-hidden="true"><svg viewBox="0 0 160 96"><g transform="translate(0 -1)"><path d="M12 12h39v13c0 9 16 9 16 0V12h35v29H88c-9 0-9 16 0 16h14v28H67V73c0-9-16-9-16 0v12H12V57h12c9 0 9-16 0-16H12z" fill="currentColor" opacity=".92"/><path d="M117 12h31v29h-10c-9 0-9 16 0 16h10v28h-31V57h-10c-9 0-9-16 0-16h10z" fill="currentColor" opacity=".45"/></g></svg></span>
@@ -335,9 +337,11 @@ export function ModeSelect({
           <button type="button" data-view="quiz" disabled={launchingMode!==null} onClick={()=>startLaunch("quiz",()=>onAtlas("quiz"))}><span className="secondary-visual" aria-hidden="true">問</span><span><strong>地理ミッション</strong><small>学んだことを確かめる</small></span><span aria-hidden="true">→</span></button>
           <button type="button" data-view="capital-map" disabled={launchingMode!==null} onClick={()=>startLaunch("capital-map",()=>onAtlas("capital-map"))}><span className="secondary-visual" aria-hidden="true">都</span><span><strong>県庁所在地の地図</strong><small>市区名と位置を学ぶ</small></span><span aria-hidden="true">→</span></button>
           <button type="button" data-view="feature-map" disabled={launchingMode!==null} onClick={()=>startLaunch("feature-map",()=>onAtlas("feature-map"))}><span className="secondary-visual" aria-hidden="true">山</span><span><strong>地形・工業地域マップ</strong><small>山・川・平野・工業地域</small></span><span aria-hidden="true">→</span></button>
-          <button type="button" data-view="landmarks" disabled={launchingMode!==null} onClick={()=>startLaunch("landmarks",()=>onAtlas("landmarks"))}><span className="secondary-visual secondary-landmark-preview" aria-hidden="true"><JourneyArt id="landmark-saitama-nagatoro" variant="thumb" caption={false}/></span><span><strong>名所・文化をめぐる</strong><small>自然・歴史・産業をしらべる</small></span><span aria-hidden="true">→</span></button>
-          <button type="button" data-view="song" disabled={launchingMode!==null} onClick={()=>startLaunch("song",()=>onAtlas("song"))}><span className="secondary-visual" aria-hidden="true">歌</span><span><strong>歌でおぼえる</strong><small>音源と都道府県の地図</small></span><span aria-hidden="true">→</span></button>
+          <button type="button" data-view="landmarks" disabled={launchingMode!==null} onClick={()=>startLaunch("landmarks",()=>onAtlas("landmarks"))}><span className="secondary-visual secondary-landmark-preview" aria-hidden="true"><JourneyArt id="landmark-saitama-nagatoro" variant="thumb" caption={false}/></span><span><strong>名所・文化をめぐる</strong><small>全国141名所・探究パスポート</small></span><span aria-hidden="true">→</span></button>
+          <button type="button" data-view="song" disabled={launchingMode!==null} onClick={()=>startLaunch("song",()=>onAtlas("song"))}><span className="secondary-visual" aria-hidden="true">歌</span><span><strong>歌でおぼえる</strong><small>音楽に合わせて47県の地図</small></span><span aria-hidden="true">→</span></button>
           <button type="button" data-view="learning" disabled={launchingMode!==null} onClick={()=>startLaunch("learning",()=>onAtlas("learning"))}><span className="secondary-visual" aria-hidden="true">録</span><span><strong>学習のきろく</strong><small>地方・分野別の進み具合</small></span><span aria-hidden="true">→</span></button>
+          <button type="button" data-view="map-skills" disabled={launchingMode!==null} onClick={()=>startLaunch("map-skills",()=>onAtlas("map-skills"))}><span className="secondary-visual" aria-hidden="true">↑北</span><span><strong>地図探検ラボ</strong><small>方位・縮尺・距離を読み取る</small></span><span aria-hidden="true">→</span></button>
+          <button type="button" data-view="layered-atlas" disabled={launchingMode!==null} onClick={()=>startLaunch("layered-atlas",()=>onAtlas("layered-atlas"))}><span className="secondary-visual secondary-bars" aria-hidden="true"><i/><i/><i/></span><span><strong>重ねてくらべる日本地図</strong><small>地形・農業・工業を見くらべる</small></span><span aria-hidden="true">→</span></button>
         </div>
       </section>
       <section className="flagship-section" aria-labelledby="flagship-daily-title">

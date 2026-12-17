@@ -18,6 +18,14 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      - run: node --test scripts/test-art-coverage.mjs
+      - run: npm run audit:art-coverage
+      - name: Test local artwork importer isolation
+        run: |
+          python3 -m venv "$RUNNER_TEMP/art-import-qa"
+          "$RUNNER_TEMP/art-import-qa/bin/python" -m pip install Pillow==12.3.0
+          "$RUNNER_TEMP/art-import-qa/bin/python" scripts/test-import-journey-pack.py
+          "$RUNNER_TEMP/art-import-qa/bin/python" scripts/test-verify-landmark-batch.py
       - run: npm run build
       - run: npm run build:pages
       - name: Install isolated browser test tools
@@ -41,6 +49,8 @@ jobs:
           node scripts/audit-production.mjs
           node scripts/audit-feature-map.mjs
           node scripts/audit-song.mjs
+          node scripts/audit-map-skills.mjs
+          node scripts/audit-layered-atlas.mjs
           node scripts/audit-ui.mjs
           node scripts/audit-learning.mjs
           node scripts/audit-handwriting.mjs

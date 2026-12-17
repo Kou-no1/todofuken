@@ -1,0 +1,32 @@
+{
+  "id": "landmark-toyama-kurobe",
+  "status": "draft",
+  "origin": "generated",
+  "generatedAt": "2026-12-14",
+  "checkedAt": "2026-12-14",
+  "sourceTitle": "黒部ダム公式サイト 観光放水の案内（再照合待ち）",
+  "sourceUrl": "https://www.kurobe-dam.com/story/10056605_21753.html",
+  "alt": "山間の貯水池と湾曲したダムの壁、放水を描いた生成参考画",
+  "description": "山地と貯水池の関係を学ぶ参考画。",
+  "reviewNote": "題材の目視確認のみ。構造・放水設備・地形の正確性と公式資料の再照合は未確認。",
+  "rightsNote": "独自生成候補。公開・商用印刷未承認。",
+  "originalWidth": 1536,
+  "originalHeight": 1024,
+  "originalSha256": "6f3d37a97a253ac8c0ba808027d4f0d76791bc9fa88641c06ebcede131693543",
+  "version": "v0.1",
+  "originalPath": "landmark-toyama-kurobe/original.png",
+  "thumb": {
+    "path": "atlas-art/landmark-toyama-kurobe-thumb-222c7373b934.webp",
+    "width": 320,
+    "height": 213,
+    "bytes": 27982,
+    "sha256": "222c7373b93476d9e3c0751639740069a872dff5a381141bc3dc950901223b03"
+  },
+  "detail": {
+    "path": "atlas-art/landmark-toyama-kurobe-detail-e54949611bf5.webp",
+    "width": 960,
+    "height": 640,
+    "bytes": 229404,
+    "sha256": "e54949611bf5520ed4e5537413a6bed7066363b7ea36e10fe14e567ca26951e1"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "place-gifu",
+  "status": "draft",
+  "origin": "generated",
+  "generatedAt": "2026-12-14",
+  "checkedAt": "2026-12-14",
+  "sourceTitle": "白川郷観光協会（再照合待ち）",
+  "sourceUrl": "https://shirakawa-go.gr.jp/",
+  "alt": "雪の積もった合掌造り集落の生成参考画",
+  "description": "雪と屋根の形を考える参考画。",
+  "reviewNote": "題材の目視確認のみ。実景・建築の再照合未実施。",
+  "rightsNote": "独自生成候補。公開・商用印刷未承認。",
+  "originalWidth": 1536,
+  "originalHeight": 1024,
+  "originalSha256": "fd49d28e1b5896e57b1c28361da344a704baa007343681a14fd38f29f23f1d8a",
+  "version": "v0.1",
+  "originalPath": "place-gifu/original.png",
+  "thumb": {
+    "path": "atlas-art/place-gifu-thumb-7640b607c6ed.webp",
+    "width": 320,
+    "height": 213,
+    "bytes": 30392,
+    "sha256": "7640b607c6ed6d7c673510d797004b3cd2b505f403322c1893fd0d5018fa5ff5"
+  },
+  "detail": {
+    "path": "atlas-art/place-gifu-detail-b1daeeb02898.webp",
+    "width": 960,
+    "height": 640,
+    "bytes": 248920,
+    "sha256": "b1daeeb02898fc3f083a61011916e63f64d37d1588adbc675b661734cfe503cd"
+  }
+}

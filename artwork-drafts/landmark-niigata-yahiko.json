@@ -1,0 +1,32 @@
+{
+  "id": "landmark-niigata-yahiko",
+  "status": "draft",
+  "origin": "generated",
+  "generatedAt": "2026-12-13",
+  "checkedAt": "2026-12-13",
+  "sourceTitle": "彌彦神社 御由緒（既存台帳・再照合待ち）",
+  "sourceUrl": "https://yahiko-jinjya.or.jp/history/yuisyo/index.html",
+  "alt": "森林と山を背景にした木造神社の拝殿を描いた生成参考画",
+  "description": "山と神社の景観を学ぶ参考画。",
+  "reviewNote": "題材の目視確認のみ。建築形状・装飾・配置と公式資料の再照合は未実施。",
+  "rightsNote": "独自生成候補。公開・商用印刷未承認。",
+  "originalWidth": 1536,
+  "originalHeight": 1024,
+  "originalSha256": "6a7a5b844d43a8647c9688a915fcd3d5ea290eae45576570220769c8bfe32578",
+  "version": "v0.1",
+  "originalPath": "landmark-niigata-yahiko/original.png",
+  "thumb": {
+    "path": "atlas-art/landmark-niigata-yahiko-thumb-254d878b1076.webp",
+    "width": 320,
+    "height": 213,
+    "bytes": 27822,
+    "sha256": "254d878b1076710f7ad8ecd687e074a1060c0eb555432f6f0ca3471915736953"
+  },
+  "detail": {
+    "path": "atlas-art/landmark-niigata-yahiko-detail-e380903e593a.webp",
+    "width": 960,
+    "height": 640,
+    "bytes": 233356,
+    "sha256": "e380903e593aa8441328ef6d738b9cc4ed7f017e3bd84629df3a723433b99d59"
+  }
+}

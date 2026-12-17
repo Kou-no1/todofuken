@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "ids": [
+    "landmark-iwate-jodogahama",
+    "landmark-miyagi-matsushima",
+    "landmark-akita-kakunodate",
+    "landmark-yamagata-yamadera",
+    "landmark-fukushima-ouchijuku",
+    "landmark-ibaraki-tsukuba",
+    "landmark-tochigi-kegon",
+    "landmark-chiba-inubosaki",
+    "landmark-tokyo-tower",
+    "landmark-kanagawa-ashinoko",
+    "landmark-niigata-yahiko",
+    "landmark-toyama-kurobe",
+    "landmark-ishikawa-higashi",
+    "landmark-fukui-dinosaur",
+    "landmark-yamanashi-shosenkyo",
+    "landmark-nagano-matsumoto",
+    "place-gifu",
+    "landmark-shizuoka-ikawa",
+    "landmark-aichi-nagoya"
+  ],
+  "pack": {
+    "file": "todofuken_landmark_art_batch03_21.zip",
+    "bytes": 70068636,
+    "sha256": "cd79680007e11bb43b7b8d59c029d4ecd0cfbdb900e4b6aae6c2bca9e5802c6c"
+  },
+  "scope": "metadata-only; original and derivatives stored outside public repository"
+}

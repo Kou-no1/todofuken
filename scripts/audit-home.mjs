@@ -26,10 +26,32 @@ try{
   const layout=await home.evaluate(el=>({width:el.clientWidth,scroll:el.scrollWidth,bodyWidth:document.body.scrollWidth,viewport:innerWidth}));
   assert.ok(layout.scroll<=layout.width+1&&layout.bodyWidth<=layout.viewport+1,JSON.stringify(layout));
   await page.screenshot({path:`${out}/flagship-home-${width}x${height}.png`});
+  const curriculum=page.locator(".curriculum-navigator");
+  assert.equal(await curriculum.locator(".curriculum-stages button").count(),5);
+  assert.equal(await curriculum.locator('[data-stage="grade4"]').getAttribute("aria-pressed"),"true");
+  assert.equal(await curriculum.locator(".curriculum-units button").count(),4);
+  await curriculum.locator('[data-stage="grade3"]').click();
+  assert.equal(await curriculum.locator(".curriculum-units button").count(),3);
+  await curriculum.locator('[data-stage="grade5"]').click();
+  assert.equal(await curriculum.locator(".curriculum-units button").count(),4);
+  await curriculum.locator('[data-unit="g5-land"]').click();
+  await page.locator(".feature-map-study").waitFor();
+  await page.getByRole("button",{name:"← ホーム",exact:true}).click();await home.waitFor();
+  await curriculum.locator('[data-stage="unsure"]').click();
+  await curriculum.locator('[data-unit="u-paper"]').click();
+  await page.locator(".sample-visual-sheet").waitFor();
+  assert.equal(await page.locator(".sample-visual-sheet").getAttribute("data-answer"),"no");
+  await page.getByRole("button",{name:"解答・指導用",exact:true}).click();
+  assert.match(await page.locator(".sample-visual-sheet").textContent(),/山梨県・静岡県/);
+  await page.getByRole("button",{name:"児童用",exact:true}).click();
+  assert.equal(await page.locator(".sample-answer").count(),0);
+  await page.getByRole("button",{name:"← ホーム",exact:true}).click();await home.waitFor();
+  await curriculum.getByRole("button",{name:"自由に選ぶ ↓",exact:true}).click();
+  assert.equal(await page.locator("#flagship-explore-title").evaluate(el=>el===document.activeElement),true);
   await page.locator(".flagship-start").click();
   assert.equal(await page.locator("#flagship-puzzle-title").evaluate(el=>el===document.activeElement),true);
   assert.ok(await page.locator("#flagship-puzzle-title").evaluate(el=>el.getBoundingClientRect().top>=0&&el.getBoundingClientRect().top<innerHeight));
-  for(const [view,selector] of [["atlas",".atlas-pref-list"],["food",".regional-journey"],["gallery",".journey-gallery"],["compare",".regional-compare"],["themes",".atlas-topic-list"],["quiz",".atlas-quiz"],["capital-map",".capital-map-mode"],["geography-test",".geo-test"],["production",".production-study"],["feature-map",".feature-map-study"],["song",".song-practice"],["learning",".learning-dashboard"],["landmarks",".landmark-explorer"]]){
+  for(const [view,selector] of [["atlas",".atlas-pref-list"],["food",".regional-journey"],["gallery",".journey-gallery"],["compare",".regional-compare"],["themes",".atlas-topic-list"],["quiz",".atlas-quiz"],["capital-map",".capital-map-mode"],["geography-test",".geo-test"],["production",".production-study"],["feature-map",".feature-map-study"],["song",".song-practice"],["learning",".learning-dashboard"],["landmarks",".landmark-explorer"],["map-skills",".map-skills"],["layered-atlas",".layered-atlas"]]){
     await page.locator(`.flagship-home [data-view="${view}"]`).click();
     await page.locator(selector).waitFor();
     if(view==="food")assert.match(await page.locator(".regional-passport-count").textContent(),/4 \/ 141/);

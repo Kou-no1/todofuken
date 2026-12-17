@@ -1,0 +1,32 @@
+{
+  "id": "landmark-chiba-inubosaki",
+  "status": "draft",
+  "origin": "generated",
+  "generatedAt": "2026-12-13",
+  "checkedAt": "2026-12-13",
+  "sourceTitle": "銚子市 犬吠埼灯台・旧霧笛舎・旧倉庫",
+  "sourceUrl": "https://www.city.choshi.chiba.jp/edu/sg-guide/page210157.html",
+  "alt": "太平洋の岩場に面した岬と、その上に立つ白い円筒状の灯台を描いた生成参考画",
+  "description": "岬の地形と灯台の役割を考えるための参考イラスト。",
+  "reviewNote": "銚子市・海上保安庁・文化庁の公式資料で白い煉瓦造のほぼ円筒形の灯塔と岬の特徴を確認。生成参考画の灯室・窓・付属建物・海岸形状は正確な実景再現ではない。専門監修・公開採用・印刷試験は未実施。",
+  "rightsNote": "GPT Imagesによる独自生成の制作候補。公式写真の転載なし。公開採用・商用印刷・再配布は未承認。",
+  "originalWidth": 1536,
+  "originalHeight": 1024,
+  "originalSha256": "7e995347b510a9b2fc23f137e9a56b59d0024a1b8990acfac8a27d209665f10c",
+  "version": "v0.1",
+  "originalPath": "landmark-chiba-inubosaki/original.png",
+  "thumb": {
+    "path": "atlas-art/landmark-chiba-inubosaki-thumb-6942a123617a.webp",
+    "width": 320,
+    "height": 213,
+    "bytes": 22900,
+    "sha256": "6942a123617a485e139645de40c19441682c0eb28ac0a34b1e2c5313fe9957a6"
+  },
+  "detail": {
+    "path": "atlas-art/landmark-chiba-inubosaki-detail-d83394759c8e.webp",
+    "width": 960,
+    "height": 640,
+    "bytes": 177330,
+    "sha256": "d83394759c8e746f35ddcfb41edabf58779bc5acc79789c15b63d825ca5de553"
+  }
+}

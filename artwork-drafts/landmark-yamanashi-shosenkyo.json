@@ -1,0 +1,32 @@
+{
+  "id": "landmark-yamanashi-shosenkyo",
+  "status": "draft",
+  "origin": "generated",
+  "generatedAt": "2026-12-14",
+  "checkedAt": "2026-12-14",
+  "sourceTitle": "甲府市 御岳昇仙峡（再照合待ち）",
+  "sourceUrl": "https://www.city.kofu.lg.jp/k096/p005555.html",
+  "alt": "白い岩壁と渓流を描いた生成参考画",
+  "description": "渓谷の地形を学ぶ参考画。",
+  "reviewNote": "題材の目視確認のみ。岩の形状・配置は実景の再現ではなく、公式資料との再照合が必要。",
+  "rightsNote": "独自生成候補。公開・商用印刷未承認。",
+  "originalWidth": 1536,
+  "originalHeight": 1024,
+  "originalSha256": "3090519069f26b189c336ca97063dbf2fd405321cecd32b62b55b6c55af2aa74",
+  "version": "v0.1",
+  "originalPath": "landmark-yamanashi-shosenkyo/original.png",
+  "thumb": {
+    "path": "atlas-art/landmark-yamanashi-shosenkyo-thumb-7efa13d0884c.webp",
+    "width": 320,
+    "height": 213,
+    "bytes": 32536,
+    "sha256": "7efa13d0884ca6593e1938c2c1c18e7d7d74391d24d3fc8001523e45f438542c"
+  },
+  "detail": {
+    "path": "atlas-art/landmark-yamanashi-shosenkyo-detail-74dd094f9386.webp",
+    "width": 960,
+    "height": 640,
+    "bytes": 278328,
+    "sha256": "74dd094f938677f0c56aa975023d04b83819340b52ea957512cbabd8ef3aefad"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "landmark-miyagi-matsushima",
+  "status": "draft",
+  "origin": "generated",
+  "generatedAt": "2026-12-13",
+  "checkedAt": "2026-12-13",
+  "sourceTitle": "松島観光協会 日本三景 松島の魅力",
+  "sourceUrl": "https://www.matsushima-kanko.com/miryoku/index.php",
+  "alt": "高台から見渡す青い松島湾に、松の茂る大小の島々が浮かぶ生成参考画",
+  "description": "湾に点在する島々と松林、海岸の岩の特徴を観察するための生成イラスト。",
+  "reviewNote": "観光協会公式資料に記載された松島湾の島々を高台から望む景観の特徴と目視照合。島の数・形・配置、個々の岩や植生の正確な実景再現ではない。専門監修・公開採用・商用印刷・試し刷りは未実施。",
+  "rightsNote": "GPT Imagesによる独自生成の制作候補。公式写真の転載なし。公開採用・商用印刷・再配布は未承認。",
+  "originalWidth": 1536,
+  "originalHeight": 1024,
+  "originalSha256": "3d8a7680fb60027815fa968d2e7c88af78b1c5188ca56b1bf6676d1f0ab163c8",
+  "version": "v0.1",
+  "originalPath": "landmark-miyagi-matsushima/original.png",
+  "thumb": {
+    "path": "atlas-art/landmark-miyagi-matsushima-thumb-d9b31143ae5f.webp",
+    "width": 320,
+    "height": 213,
+    "bytes": 26168,
+    "sha256": "d9b31143ae5f538d503b2baddf6ad3a73561edd31edfeacab959b35cfc769def"
+  },
+  "detail": {
+    "path": "atlas-art/landmark-miyagi-matsushima-detail-0890197c5c1e.webp",
+    "width": 960,
+    "height": 640,
+    "bytes": 205254,
+    "sha256": "0890197c5c1e58001923b199d575da11b2a2cef01820d78559d4f0d03e07ec91"
+  }
+}

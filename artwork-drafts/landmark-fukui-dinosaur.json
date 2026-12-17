@@ -1,0 +1,32 @@
+{
+  "id": "landmark-fukui-dinosaur",
+  "status": "draft",
+  "origin": "generated",
+  "generatedAt": "2026-12-14",
+  "checkedAt": "2026-12-14",
+  "sourceTitle": "福井県立恐竜博物館 常設展示（再照合待ち）",
+  "sourceUrl": "https://www.dinosaur.pref.fukui.jp/exhibitions/",
+  "alt": "銀色のドーム型博物館と恐竜模型を描いた生成参考画",
+  "description": "恐竜博物館を題材にした参考画。",
+  "reviewNote": "題材の目視確認のみ。屋外展示の実在・配置、建築形状、骨格の正確性は未確認。公開前に再照合が必要。",
+  "rightsNote": "独自生成候補。公開・商用印刷未承認。",
+  "originalWidth": 1536,
+  "originalHeight": 1024,
+  "originalSha256": "ba4ec72d77d84a2018388045eb7be8086992547f295e08d02bfc5108a36f33df",
+  "version": "v0.1",
+  "originalPath": "landmark-fukui-dinosaur/original.png",
+  "thumb": {
+    "path": "atlas-art/landmark-fukui-dinosaur-thumb-687edaf441c8.webp",
+    "width": 320,
+    "height": 213,
+    "bytes": 24990,
+    "sha256": "687edaf441c81dc6f050224be843225133c3485411502039aa9a027ed25a1dc6"
+  },
+  "detail": {
+    "path": "atlas-art/landmark-fukui-dinosaur-detail-cf3e235acf20.webp",
+    "width": 960,
+    "height": 640,
+    "bytes": 210206,
+    "sha256": "cf3e235acf20ba0dbc9e875df78218c58cd1c9295f3be2ed8d0bc409e2058a97"
+  }
+}

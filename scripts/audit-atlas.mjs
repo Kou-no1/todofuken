@@ -131,12 +131,20 @@ try {
     const record=await page.evaluate(()=>JSON.parse(localStorage.getItem("pref-puzzle:atlas:v1")));
     assert.deepEqual(record.visited,["tokyo","osaka"]);
     assert.equal(await page.evaluate(()=>localStorage.getItem("pref-puzzle:learning:v1")),"legacy");
-    if(width===1024) await page.pdf({path:`${out}/atlas-free-sample.pdf`,format:"A4",printBackground:true});
+    assert.equal(await page.locator(".sample-map path").count(),51);
+    assert.equal(await page.locator(".sample-answer").count(),0);
+    if(width===1024){
+      await page.pdf({path:`${out}/atlas-free-sample.pdf`,format:"A4",printBackground:true});
+      await page.getByRole("button",{name:"解答・指導用",exact:true}).click();
+      assert.equal(await page.locator(".sample-answer").count(),4);
+      await page.pdf({path:`${out}/atlas-free-answer.pdf`,format:"A4",printBackground:true});
+      await page.getByRole("button",{name:"児童用",exact:true}).click();
+    }
     await page.getByRole("button",{name:"← ホーム",exact:true}).click();
     assert.equal(await page.locator(".mode-card").count(),6);
     await page.locator(".atlas-adult-entry").click();
     assert.equal(await page.locator(".atlas-guide").count(),1);
-    assert.equal(await page.locator(".learning-pack-steps button").count(),6);
+    assert.deepEqual(await page.locator(".learning-pack-steps button").evaluateAll(els=>els.map(el=>el.getAttribute("data-pack-view"))),["atlas","gallery","capital-map","feature-map","production","geography-test","map-skills","layered-atlas"]);
     await page.locator('[data-pack-view="feature-map"]').click();
     await page.locator(".feature-map-study").waitFor();
     await page.locator(".atlas-footer button").click();

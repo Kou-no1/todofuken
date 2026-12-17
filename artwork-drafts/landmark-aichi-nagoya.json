@@ -1,0 +1,32 @@
+{
+  "id": "landmark-aichi-nagoya",
+  "status": "draft",
+  "origin": "generated",
+  "generatedAt": "2026-12-14",
+  "checkedAt": "2026-12-14",
+  "sourceTitle": "名古屋城公式 天守（再照合待ち）",
+  "sourceUrl": "https://www.nagoyajo.city.nagoya.jp/learn/construction/tenshu/",
+  "alt": "緑色の屋根と金の鯱を持つ城の生成参考画",
+  "description": "城の外観を学ぶ参考画。",
+  "reviewNote": "題材の目視確認のみ。天守の形状・階数・金鯱の正確性は未確認。",
+  "rightsNote": "独自生成候補。公開・商用印刷未承認。",
+  "originalWidth": 1536,
+  "originalHeight": 1024,
+  "originalSha256": "111b66e2dd9ceda5bf09b6ae6d40eef70c222f4d711e17ea72258e5b4aa647ab",
+  "version": "v0.1",
+  "originalPath": "landmark-aichi-nagoya/original.png",
+  "thumb": {
+    "path": "atlas-art/landmark-aichi-nagoya-thumb-649e0dde7ff8.webp",
+    "width": 320,
+    "height": 213,
+    "bytes": 29412,
+    "sha256": "649e0dde7ff8fd941bb913dbdb45b268db48ed355906639f3a5314ab8c16c120"
+  },
+  "detail": {
+    "path": "atlas-art/landmark-aichi-nagoya-detail-c215a4a7a0fa.webp",
+    "width": 960,
+    "height": 640,
+    "bytes": 235706,
+    "sha256": "c215a4a7a0faaefcf48704e232c1ff4ce05810ae13c9e84f75b9ae62864e428b"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "landmark-fukushima-ouchijuku",
+  "status": "draft",
+  "origin": "generated",
+  "generatedAt": "2026-12-13",
+  "checkedAt": "2026-12-13",
+  "sourceTitle": "文化庁 国指定文化財等データベース 下郷町大内宿",
+  "sourceUrl": "https://kunishitei.bunka.go.jp/heritage/detail/103/4",
+  "alt": "山に囲まれた旧街道と両側に並ぶ茅葺き屋根の民家、水路を描いた生成参考画",
+  "description": "大内宿の宿場町の町並み、茅葺き屋根と街道・水路の関係を観察するための参考イラスト。",
+  "reviewNote": "文化庁国指定文化財等データベースと下郷町の説明を確認。街道の両側に並ぶ茅葺き屋根の民家と山間の景観・水路という主要特徴を目視照合。寄棟屋根・妻面の向きや個々の建物の厳密な配置・実景の再現ではない。建築の専門監修・公開採用・印刷試験は未実施。",
+  "rightsNote": "GPT Imagesによる独自生成の制作候補。公式写真の転載なし。公開採用・商用印刷・再配布は未承認。",
+  "originalWidth": 1536,
+  "originalHeight": 1024,
+  "originalSha256": "b096a141cf937146a323712b030e0530453b3e0a1ac1e302519e1c2e8235aa03",
+  "version": "v0.1",
+  "originalPath": "landmark-fukushima-ouchijuku/original.png",
+  "thumb": {
+    "path": "atlas-art/landmark-fukushima-ouchijuku-thumb-e97d2c71d4ba.webp",
+    "width": 320,
+    "height": 213,
+    "bytes": 27248,
+    "sha256": "e97d2c71d4bab50c73b20868c50aaa93a45f096c4ee8c158872ae023948422bb"
+  },
+  "detail": {
+    "path": "atlas-art/landmark-fukushima-ouchijuku-detail-e2005f5d91e2.webp",
+    "width": 960,
+    "height": 640,
+    "bytes": 235132,
+    "sha256": "e2005f5d91e247c558342401b4ed5280e75db297b530f4b05d41e69e1dd1b56b"
+  }
+}

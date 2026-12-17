@@ -1,0 +1,32 @@
+{
+  "id": "landmark-ishikawa-higashi",
+  "status": "draft",
+  "origin": "generated",
+  "generatedAt": "2026-12-14",
+  "checkedAt": "2026-12-14",
+  "sourceTitle": "石川県観光公式サイト ひがし茶屋街（再照合待ち）",
+  "sourceUrl": "https://www.hot-ishikawa.jp/spot/detail_6320.html",
+  "alt": "木造茶屋と格子戸が並ぶ街並みの生成参考画",
+  "description": "歴史的な街並みを観察する参考画。",
+  "reviewNote": "題材の目視確認のみ。実景・建築の正確性と公式資料の再照合は未確認。",
+  "rightsNote": "独自生成候補。公開・商用印刷未承認。",
+  "originalWidth": 1536,
+  "originalHeight": 1024,
+  "originalSha256": "d476efcb46472bc7b2c2b550eaeaf091c10d1abf4a34d827dd6651f05b574c2a",
+  "version": "v0.1",
+  "originalPath": "landmark-ishikawa-higashi/original.png",
+  "thumb": {
+    "path": "atlas-art/landmark-ishikawa-higashi-thumb-f85c1cbad206.webp",
+    "width": 320,
+    "height": 213,
+    "bytes": 26870,
+    "sha256": "f85c1cbad206c6357389daa68b76d9f8d1ffd177953378ddbb555dc3148f86ba"
+  },
+  "detail": {
+    "path": "atlas-art/landmark-ishikawa-higashi-detail-ced55f30ff5a.webp",
+    "width": 960,
+    "height": 640,
+    "bytes": 220128,
+    "sha256": "ced55f30ff5a7180ae3d25e2f1df6167c596ec890bdaadd6a14413d315bc2282"
+  }
+}
