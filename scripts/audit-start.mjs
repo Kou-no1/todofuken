@@ -36,6 +36,9 @@ try {
         &&root.scrollWidth<=root.clientWidth&&root.scrollTop===0};
   });
   assert.ok(metric.fits&&metric.screens===1,JSON.stringify({width,height,old,metric}));
+  const demo = page.locator(".start-demo-piece");
+  assert.equal(await demo.isVisible(), !old);
+  assert.equal(await demo.evaluate(el=>getComputedStyle(el).animationName), "none");
   await page.screenshot({path:out+"/"+width+"x"+height+(old?"-saved":"-new")+".png"});
   await page.evaluate(()=>{
     document.addEventListener("pointerup",()=>{

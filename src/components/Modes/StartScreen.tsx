@@ -127,7 +127,7 @@ export function StartScreen({onMore,onTeacher,onResume,onPuzzle}:Props) {
           <svg viewBox={`${box.x-5} ${box.y-5} ${box.width+10} ${box.height+10}`} aria-hidden="true"><path d={pref.path}/></svg>
           <span>{pref.name}</span>
           {!selected && !moving && <span className="map-hand" aria-hidden="true" style={{"--dx":offset.x+"px","--dy":offset.y+"px"} as React.CSSProperties}>
-            <svg className="demo-piece" viewBox={`${box.x} ${box.y} ${box.width} ${box.height}`}><path d={pref.path}/></svg>
+            <svg className="start-demo-piece" viewBox={`${box.x} ${box.y} ${box.width} ${box.height}`}><path d={pref.path}/></svg>
             <svg viewBox="0 0 56 64"><path d="M15 37V10a5 5 0 0 1 10 0v15c1-8 11-7 11 1 2-6 10-4 10 3 5-3 9 2 8 9l-4 17-27 5L5 40c-6-8 0-13 10-3Z" fill="white" stroke="#163d55" strokeWidth="3" strokeLinejoin="round"/></svg>
           </span>}
         </button>

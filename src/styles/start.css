@@ -73,8 +73,8 @@
 .revealed:has(figure+figure) img{aspect-ratio:1.2}
 @media(prefers-reduced-motion:reduce){.map-hand:before{content:"↗";position:absolute;top:-30px;left:60%;font-size:28px}}
 
-.demo-piece{position:absolute;top:-15px;left:-42px;width:84px;height:52px;fill:#ffad56;stroke:#aa481f;stroke-width:2;z-index:-1}
-@media(prefers-reduced-motion:reduce){.demo-piece{display:none}}
+.start-demo-piece{position:absolute;top:-15px;left:-42px;width:84px;height:52px;fill:#ffad56;stroke:#aa481f;stroke-width:2;z-index:-1}
+@media(prefers-reduced-motion:reduce){.start-demo-piece{display:none}}
 .first-piece:focus-visible,.first-target:focus-visible{outline-offset:2px}
 
 #teacher-heading,#print-sample-title,.atlas-guide [data-unit]{scroll-margin-block:82px}
