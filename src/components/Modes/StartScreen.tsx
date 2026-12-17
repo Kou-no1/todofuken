@@ -1,8 +1,9 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { prefectureById, prefectures } from "../../data/prefectures";
 import { mediaFor, mediaUrl } from "../../data/journeyMedia";
 import { detectSavedLearning } from "../../utils/learningBackup";
-import { writeStoredValue } from "../../utils/storage";
+import { ONBOARDING_SEEN_KEY, directionToTarget } from "../../utils/startScreen";
+import { readStoredValue, writeStoredValue } from "../../utils/storage";
 import { playTone, getStoredSoundSetting, SOUND_STORAGE_KEY } from "./PrefecturePuzzleMode";
 import "../../styles/start.css";
 
@@ -11,6 +12,16 @@ const pair = [
   {id:"gunma", place:"草津温泉・湯畑", art:"landmark-gunma-kusatsu"}
 ];
 const predictions = ["名前だけ", "山や川・産業の絵", "何も出ない"];
+// Enable only after approval of the mountain, river and industry illustrations.
+const predictionReady = false;
+function Prediction() {
+  const [guess,setGuess] = useState<number>();
+  return <div className="prediction" role="group" aria-label="予想">
+          <p>はめた土地から、何が出てくる？</p>
+          {predictions.map((text,i)=><button key={text} aria-pressed={guess===i} onClick={()=>setGuess(i)}>{text}</button>)}
+        </div>;
+}
+
 const colors = ["#7cc79d","#a3d880","#69c6bc","#f6cc6e","#9acb85","#77bccd"];
 const regions = [...new Set(prefectures.map(p=>p.regionId))];
 
@@ -33,7 +44,14 @@ export function StartScreen({onMore,onTeacher,onResume,onPuzzle}:Props) {
   const [placed,setPlaced] = useState(false);
   const [selected,setSelected] = useState(false);
   const [retry,setRetry] = useState(false);
-  const [guess,setGuess] = useState<number>();
+  const [showHand,setShowHand] = useState(()=>readStoredValue(ONBOARDING_SEEN_KEY)!=="1");
+  const [hint,setHint] = useState<ReturnType<typeof directionToTarget>>();
+  const [arrow,setArrow] = useState<{x:number;y:number;tx:number;ty:number}>();
+  useEffect(()=>{
+    if(!arrow) return;
+    const timer = window.setTimeout(()=>setArrow(undefined),1000);
+    return ()=>window.clearTimeout(timer);
+  },[arrow]);
   const [moving,setMoving] = useState(false);
   const piece = useRef<HTMLButtonElement>(null);
   const target = useRef<HTMLButtonElement>(null);
@@ -43,7 +61,7 @@ export function StartScreen({onMore,onTeacher,onResume,onPuzzle}:Props) {
   const item = pair[index];
   const pref = prefectureById.get(item.id)!;
   const box = pref.bbox;
-  const resume = saved==="has" && index===0 && !selected && !placed;
+  const resume = saved==="has" && index===0 && !placed;
   const [offset,setOffset] = useState({x:0,y:0});
 
   useLayoutEffect(()=>{
@@ -62,6 +80,9 @@ export function StartScreen({onMore,onTeacher,onResume,onPuzzle}:Props) {
   function success(){
     if(locked.current) return;
     locked.current=true;
+    if(index===0 && readStoredValue(ONBOARDING_SEEN_KEY)!=="1") writeStoredValue(ONBOARDING_SEEN_KEY,"1");
+    setArrow(undefined);
+    setHint(undefined);
     setPlaced(true);
     setSelected(false);
     if(sound) playTone("correct",true);
@@ -79,6 +100,15 @@ export function StartScreen({onMore,onTeacher,onResume,onPuzzle}:Props) {
     piece.current?.focus();
   }
 
+  function miss(x:number,y:number) {
+    const rect=target.current!.getBoundingClientRect();
+    const tx=rect.left+rect.width/2, ty=rect.top+rect.height/2;
+    setHint(directionToTarget(tx-x,ty-y));
+    setArrow({x,y,tx,ty});
+    setRetry(true);
+    setSelected(true);
+  }
+
   function fits(x:number,y:number){
     const path=outline.current!, matrix=path.getScreenCTM();
     if(!matrix) return false;
@@ -88,6 +118,13 @@ export function StartScreen({onMore,onTeacher,onResume,onPuzzle}:Props) {
   }
 
   return <main className="first-map" onKeyDown={event=>{if(event.key==="Escape" && (moving || selected)) cancel();}}>
+    {arrow && <svg aria-hidden="true" className="miss-arrow">
+      <defs><marker id="miss-tip" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto">
+        <path d="M0 0 L4 2.5 L0 5 Z" fill="#823719"/>
+      </marker></defs>
+      <line x1={arrow.x} y1={arrow.y} x2={arrow.tx} y2={arrow.ty}
+        stroke="#823719" strokeWidth="4" strokeDasharray="3 7" strokeLinecap="round" markerEnd="url(#miss-tip)"/>
+    </svg>}
     <header className="first-bar">
       <span className="seed-mark" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 40 40"><path d="M20 34Q20 19 7 13M20 33Q20 19 32 8" fill="none" stroke="#137468" strokeWidth="4"/><path fill="#46a976" d="M20 23Q1 26 2 8Q20 8 20 23"/><path fill="#9bc638" d="M21 18Q20 1 38 2Q38 18 21 18"/></svg><b>まなびたね</b></span>
       <button className="start-more" onClick={onMore}>もっと遊ぶ</button>
@@ -101,11 +138,12 @@ export function StartScreen({onMore,onTeacher,onResume,onPuzzle}:Props) {
       <div className="start-copy"><h1>地図をよむと、<br/>見えないけしきが見えてくる。</h1></div>
       {!placed && <section className="piece-dock">
         {resume && <button className="continue-play" onClick={onResume}>つづきから</button>}
-        <strong aria-live="polite">{index===0 && "1つ はめてみよう"}</strong>
+        <strong aria-live="polite">{hint ? `もう少し ${hint}！` : index===0 && "1つ はめてみよう"}</strong>
         <button ref={piece} key={item.id} className="first-piece" aria-pressed={selected}
-          autoFocus={index===1} aria-label={pref.name} onClick={e=>{if(e.detail===0){setSelected(true);target.current?.focus();}}}
+          autoFocus={index===1} aria-label={pref.name} onClick={e=>{if(e.detail===0){setShowHand(false);setSelected(true);target.current?.focus();}}}
           onPointerDown={e=>{
             if(!e.isPrimary||e.button!==0||locked.current)return;
+            setShowHand(false);
             pointer.current={id:e.pointerId,x:e.clientX,y:e.clientY};
             e.currentTarget.setPointerCapture(e.pointerId);
             setMoving(true);
@@ -122,19 +160,16 @@ export function StartScreen({onMore,onTeacher,onResume,onPuzzle}:Props) {
             endDrag();
             if(Math.hypot(e.clientX-start.x,e.clientY-start.y)<8){setSelected(true);return;}
             if(fits(e.clientX,e.clientY))success();
-            else {setRetry(true);setSelected(true);}
+            else miss(e.clientX,e.clientY);
           }}>
           <svg viewBox={`${box.x-5} ${box.y-5} ${box.width+10} ${box.height+10}`} aria-hidden="true"><path d={pref.path}/></svg>
           <span>{pref.name}</span>
-          {!selected && !moving && <span className="map-hand" aria-hidden="true" style={{"--dx":offset.x+"px","--dy":offset.y+"px"} as React.CSSProperties}>
+          {index===0 && showHand && !selected && !moving && <span className="map-hand" aria-hidden="true" style={{"--dx":offset.x+"px","--dy":offset.y+"px"} as React.CSSProperties}>
             <svg className="start-demo-piece" viewBox={`${box.x} ${box.y} ${box.width} ${box.height}`}><path d={pref.path}/></svg>
             <svg viewBox="0 0 56 64"><path d="M15 37V10a5 5 0 0 1 10 0v15c1-8 11-7 11 1 2-6 10-4 10 3 5-3 9 2 8 9l-4 17-27 5L5 40c-6-8 0-13 10-3Z" fill="white" stroke="#163d55" strokeWidth="3" strokeLinejoin="round"/></svg>
           </span>}
         </button>
-        {index===0 && <div className="prediction" role="group" aria-label="予想">
-          <p>はめた土地から、何が出てくる？</p>
-          {predictions.map((text,i)=><button key={text} aria-pressed={guess===i} onClick={()=>setGuess(i)}>{text}</button>)}
-        </div>}
+        {predictionReady && index===0 && <Prediction/>}
       </section>}
       <div className="sea-chart">
         <svg className="islands" viewBox="0 0 1160 960" aria-hidden="true">
@@ -157,8 +192,9 @@ export function StartScreen({onMore,onTeacher,onResume,onPuzzle}:Props) {
           setIndex(1);setPlaced(false);setRetry(false);locked.current=false;
         }}>群馬県 →</button> : <>
           <h2>場所によって けしきがちがう！</h2>
+          <h3>わかった！</h3>
           <p>場所がちがうと、山や川、さかんな仕事もちがう。</p>
-          <details><summary>わかった！</summary>
+          <details><summary aria-label="理由">？</summary>
             <p>日本は、北と南、海と山で、くらし方がちがう。</p>
             <p>地図のどこにあるかを見ると、その土地のとくちょうが見えてくる。</p>
             <p>ピースをそろえると、産業カードが集まるよ。</p>

@@ -5,6 +5,8 @@ import { openBrowser } from "./browser-helpers.mjs";
 const base = process.env.APP_URL ?? "http://127.0.0.1:5174/";
 const out = "artifacts/qa/b51";
 const sizes = [[390,844],[390,664],[768,1024],[1280,800],[1366,768]];
+const seen = "todofuken:onboarding:v1:seen";
+const setting = "pref-puzzle:start-screen:v1";
 const best = "pref-puzzle:best:prefecture-learn-region:kanto";
 const value = JSON.stringify({mode:"prefecture-learn-region", regionId:"kanto", bestTimeSeconds:86,
   bestMistakes:1, achievedAt:"2026-12-10T00:00:00Z"});
@@ -17,7 +19,10 @@ try {
     reducedMotion:old?"reduce":"no-preference"});
   page.on("pageerror",e=>errors.push(e.message));
   page.on("console",m=>{if(m.type()==="error") errors.push(m.text());});
-  if(old) await page.addInitScript(([key,data])=>localStorage.setItem(key,data),[best,value]);
+  if(old) await page.addInitScript(([key,data,seen])=>{
+    localStorage.setItem(key,data);
+    localStorage.setItem(seen,"1");
+  },[best,value,seen]);
   await page.goto(base);
   const piece=page.locator(".first-piece"),target=page.locator(".first-target");
   await piece.waitFor();
@@ -36,18 +41,26 @@ try {
         &&root.scrollWidth<=root.clientWidth&&root.scrollTop===0};
   });
   assert.ok(metric.fits&&metric.screens===1,JSON.stringify({width,height,old,metric}));
-  const demo = page.locator(".start-demo-piece");
-  assert.equal(await demo.isVisible(), !old);
-  assert.equal(await demo.evaluate(el=>getComputedStyle(el).animationName), "none");
+  assert.equal(metric.controls,old?6:5);
+  assert.equal(await page.locator(".prediction").count(),0);
+  assert.doesNotMatch(await page.locator(".first-map").innerText(),/はめた土地から|名前だけ|何も出ない/);
+  const hand = page.locator(".map-hand");
+  assert.equal(await hand.count(),old?0:1);
+  if(!old){
+    assert.equal(await hand.evaluate(el=>getComputedStyle(el).animationIterationCount),"3");
+    await hand.evaluate(el=>{const a=el.getAnimations()[0];a.pause();a.currentTime=500;});
+  }
   await page.screenshot({path:out+"/"+width+"x"+height+(old?"-saved":"-new")+".png"});
-  await page.evaluate(()=>{
-    document.addEventListener("pointerup",()=>{
+  await page.evaluate(old=>{
+    document.addEventListener("pointerup",event=>{
+      if(old && !event.target.closest(".first-target"))return;
       const start=performance.now();
-      requestAnimationFrame(()=>{
+      requestAnimationFrame(function observe(){
         if(document.querySelector(".revealed")) window.responseMs=performance.now()-start;
+        else if(performance.now()-start<200) requestAnimationFrame(observe);
       });
     },true);
-  });
+  },old);
   if(old){
     await piece.tap();
     await target.tap();
@@ -64,19 +77,63 @@ try {
   assert.equal(await page.locator(".map-hand").count(),0);
   assert.doesNotMatch(await page.locator(".first-map").innerText(),/1つ はめてみよう|場所によって/);
   await page.getByText("群馬県 →").click();
+  assert.equal(await hand.count(),0);
+  assert.equal(await page.evaluate(k=>localStorage.getItem(k),seen),"1");
   await piece.focus();await page.keyboard.press("Enter");await page.keyboard.press("Enter");
   await page.getByText("場所によって けしきがちがう！").waitFor();
   assert.equal(await page.evaluate(k=>localStorage.getItem(k),best),old?value:null);
+  assert.equal(await page.locator(".reveal-copy h3").innerText(),"わかった！");
+  assert.equal(await page.locator(".reveal-copy h3 + p").innerText(),"場所がちがうと、山や川、さかんな仕事もちがう。");
+  const reason=page.locator(".reveal-copy h3 + p + details summary");
+  assert.equal(await reason.getAttribute("aria-label"),"理由");
+  assert.equal(await reason.innerText(),"？");
+  await reason.click();
+  assert.equal(await page.locator("details[open] p:visible").count(),3);
+  await reason.click();
+  assert.equal(await page.locator("details[open]").count(),0);
   records.push({width,height,old,...metric,ms});
   console.log(records.at(-1));
+  await page.reload();
+  await piece.waitFor();
+  assert.equal(await hand.count(),0);
   if(old){
-    await page.reload();
     await page.locator(".continue-play").click();
     await page.waitForSelector(".puzzle-piece");
     assert.equal(await page.locator(".puzzle-piece").count(),7);
   }
   await page.close();
  }
+ // Exercise all octants independently of the implementation on an unseen, reduced-motion device.
+ const retry=await browser.newPage({viewport:{width:390,height:844},reducedMotion:"reduce"});
+ retry.on("pageerror",e=>errors.push(e.message));
+ retry.on("console",m=>{if(m.type()==="error") errors.push(m.text());});
+ await retry.addInitScript(()=>{Storage.prototype.setItem=()=>{throw new DOMException("blocked","SecurityError")};});
+ await retry.goto(base);
+ const piece=retry.locator(".first-piece"), goal=retry.locator(".first-target");
+ await piece.waitFor();
+ assert.equal(await retry.locator(".map-hand").evaluate(e=>getComputedStyle(e).animationName),"none");
+ const arrow=retry.locator(".miss-arrow line");
+ for(const [x,y,name] of [[0,-1,"北"],[1,-1,"北東"],[1,0,"東"],[1,1,"南東"],[0,1,"南"],[-1,1,"南西"],[-1,0,"西"],[-1,-1,"北西"]]){
+   const a=await piece.boundingBox(), b=await goal.boundingBox();
+   const tx=b.x+b.width/2,ty=b.y+b.height/2;
+   await retry.mouse.move(a.x+a.width/2,a.y+a.height/2);
+   await retry.mouse.down();
+   await retry.mouse.move(tx-x*85,ty-y*85,{steps:3});
+   await retry.mouse.up();
+   await retry.waitForFunction(dir=>document.querySelector(".piece-dock strong").textContent==="もう少し "+dir+"！",name,{timeout:1500});
+   const hint=await retry.locator(".piece-dock strong").innerText();
+   assert.match(hint,/^もう少し (北|北東|東|南東|南|南西|西|北西)！$/);
+   assert.equal(hint,"もう少し "+name+"！");
+   const coords=await arrow.evaluate(el=>["x1","y1","x2","y2"].map(k=>Number(el.getAttribute(k))));
+   [tx-x*85,ty-y*85,tx,ty].forEach((v,i)=>assert.ok(Math.abs(v-coords[i])<2));
+   if(name!=="北西") await arrow.waitFor({state:"detached",timeout:2000});
+ }
+ await goal.click();
+ await retry.locator(".revealed").waitFor();
+ assert.equal(await arrow.count(),0);
+ assert.equal(await retry.locator(".map-hand").count(),0);
+ await retry.reload();await retry.locator(".map-hand").waitFor();
+ await retry.close();
  assert.deepEqual(errors,[]);
  await fs.writeFile(out+"/measurements.json",JSON.stringify(records,null,2));
  const page=await browser.newPage({viewport:{width:390,height:664}});
@@ -107,7 +164,13 @@ try {
  assert.equal(await page.evaluate(()=>document.activeElement.id),"flagship-explore-title");
  await page.locator(".atlas-adult-entry").click();
  await page.locator(".start-settings button").last().click();
+ assert.equal(await page.evaluate(k=>localStorage.getItem(k),setting),"home");
  await page.reload();await page.locator(".flagship-home").waitFor();
+ const buttons=page.locator(".flagship-home .start-settings button");
+ assert.equal(await buttons.last().getAttribute("aria-pressed"),"true");
+ await buttons.first().click();
+ assert.equal(await page.evaluate(k=>localStorage.getItem(k),setting),"puzzle");
+ await buttons.last().click();
  await page.goto(base+"?stage=4");await page.locator(".first-piece").waitFor();
  assert.equal(new URL(page.url()).searchParams.get("stage"),"4");
  console.log("Curriculum 5/17, paper and free focus, entry priority OK");

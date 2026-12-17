@@ -1,3 +1,5 @@
+import { StartSettings } from "./StartSettings";
+import { ONBOARDING_SEEN_KEY } from "../../utils/startScreen";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { ReactNode, RefObject } from "react";
 import { loadBestTime } from "../../hooks/useBestTime";
@@ -42,7 +44,6 @@ type ModeSelectProps = {
   onStartScreen: () => void;
 };
 
-const ONBOARDING_SEEN_KEY = "todofuken:onboarding:v1:seen";
 
 type OnboardingOverlayProps = {
   onClose: () => void;
@@ -432,6 +433,7 @@ export function ModeSelect({
         />
         </div>
       </section>
+      <StartSettings teacher={false}/>
       <footer className="home-footer">
         <span className="home-footer-tagline">「あったらいいな」をつくってる</span>
         <span className="home-footer-credit">

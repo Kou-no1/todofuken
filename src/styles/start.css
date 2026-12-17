@@ -22,7 +22,7 @@
 .first-piece>svg{width:55%;height:clamp(84px,15dvh,155px);filter:drop-shadow(0 5px 0 #ba542a);fill:#ff9150;stroke:#a64420;stroke-width:2px}
 .first-piece>svg path{vector-effect:non-scaling-stroke}
 .first-piece[aria-pressed=true]{background:#ffedba}
-.map-hand{width:46px;position:absolute;left:43%;top:44%;pointer-events:none;animation:show-move 3.4s ease-in-out infinite;filter:drop-shadow(0 3px 2px #0d436139)}
+.map-hand{width:46px;position:absolute;left:43%;top:44%;pointer-events:none;animation:show-move 3.4s ease-in-out 3 forwards;filter:drop-shadow(0 3px 2px #0d436139)}
 @keyframes show-move{0%,90%,100%{opacity:0}12%,28%{opacity:1;transform:translate(0,0)}22%{transform:scale(.82)}68%,80%{opacity:1;transform:translate(var(--dx),var(--dy))}}
 .first-map .continue-play{width:92%;background:#12616a;color:white;border:0;box-shadow:0 4px #083f4a;font-size:20px}
 .prediction{width:100%;border-top:2px dashed #ccd9d5;padding-top:10px;display:flex;flex-wrap:wrap;justify-content:center;gap:5px}
@@ -32,7 +32,7 @@
 .local-scene{background:white;border-radius:24px;overflow:hidden;margin:0;box-shadow:0 9px 26px #184d6150;border:5px solid white}
 .local-scene img{display:block;width:100%;max-height:34dvh;object-fit:cover;border-radius:18px}
 .local-scene figcaption{padding:6px}
-.reveal-copy h2,.reveal-copy p{margin:0}
+.reveal-copy h2,.reveal-copy h3,.reveal-copy p{margin:0}
 .reveal-copy p{font-size:16px}
 .reveal-copy summary{display:flex;align-items:center;justify-content:center}
 .start-settings button{margin:4px}
@@ -67,7 +67,7 @@
 @media(max-height:580px){.first-stage{min-height:560px}}
 @media(prefers-reduced-motion:reduce){.first-map .first-target,.map-hand{animation:none}}
 
-.first-map{font-family:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Yu Gothic","Noto Sans CJK JP",sans-serif}
+.first-map{font-family:system-ui,sans-serif}
 .revealed:has(figure+figure){width:96%;left:2%;display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .revealed:has(figure+figure) figcaption{font-size:clamp(12px,1.2vw,16px)}
 .revealed:has(figure+figure) img{aspect-ratio:1.2}
@@ -79,3 +79,10 @@
 
 #teacher-heading,#print-sample-title,.atlas-guide [data-unit]{scroll-margin-block:82px}
 .first-map .first-target{touch-action:manipulation}
+
+.miss-arrow{position:fixed;inset:0;width:100%;height:100%;z-index:10;pointer-events:none;filter:drop-shadow(0 1px 1px white)}
+.piece-dock strong{white-space:nowrap}
+.reveal-copy summary{width:48px;margin:auto;list-style:none}
+.reveal-copy summary::-webkit-details-marker{display:none}
+.flagship-home .start-settings{text-align:center;margin:24px auto}
+.start-settings button[aria-pressed=true]{background:#12616a;color:white}

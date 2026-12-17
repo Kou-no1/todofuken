@@ -1,6 +1,6 @@
 import {describe,it,expect} from "vitest";
 import {detectSavedLearning} from "../utils/learningBackup";
-import {stageRequest, START_KEY} from "../utils/startScreen";
+import {directionToTarget, parseStartOption, stageRequest, START_KEY} from "../utils/startScreen";
 
 function fixture(records:Record<string,string>) {
   return {length:Object.keys(records).length, key:(i:number)=>Object.keys(records)[i],
@@ -23,5 +23,18 @@ describe("entry",()=>{
     const r=fixture({"pref-puzzle:landmarks:v1":'{"schemaVersion":1,"completed":["old-id"]}'});
     expect(detectSavedLearning(r)).toBe("has");
     expect(detectSavedLearning({...r,getItem:()=>{throw Error("denied")}})).toBe("unavailable");
+  });
+});
+
+describe("screen directions and settings",()=>{
+  it.each([
+    [0,-50,"北"], [52,-48,"北東"], [50,3,"東"], [49,50,"南東"],
+    [2,50,"南"], [-50,48,"南西"], [-50,-1,"西"], [-50,-48,"北西"]
+  ] as const)("rounds (%i,%i) to %s",(dx,dy,expected)=>{
+    expect(directionToTarget(dx,dy)).toBe(expected);
+  });
+  it("reads both generations of start-screen values",()=>{
+    for(const v of ["パズル","puzzle",null,"invalid"]) expect(parseStartOption(v)).toBe("puzzle");
+    for(const v of ["もっと遊ぶ","home"]) expect(parseStartOption(v)).toBe("home");
   });
 });
