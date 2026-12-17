@@ -1,0 +1,61 @@
+name: Deploy allowlisted Pages files
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+concurrency:
+  group: todofuken-pages
+  cancel-in-progress: false
+
+jobs:
+  package:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Stage committed public build
+        run: |
+          mkdir _site
+          cp -a index.html sw.js manifest.webmanifest icons docs _site/
+      - name: Reject unexpected paths, links and missing precache assets
+        run: |
+          python3 - <<'PY'
+          import json, re
+          from pathlib import Path
+          root = Path('_site')
+          allowed = re.compile(r'index\.html|sw\.js|manifest\.webmanifest|icons/[^/]+\.png|docs/(?:index\.html|sw\.js|manifest\.webmanifest|fonts/OFL-KleeOne\.txt|(?:[^/]+/)*[^/]+\.(?:js|css|png|webp|woff2))')
+          for path in root.rglob('*'):
+              rel = path.relative_to(root)
+              if path.is_symlink() or any(p.startswith('.') for p in rel.parts):
+                  raise SystemExit(f'Unsafe path: {rel}')
+              if path.is_dir() and rel.parts[0] in ('icons', 'docs'):
+                  continue
+              if not path.is_file() or path.stat().st_nlink != 1 or not allowed.fullmatch(str(rel)):
+                  raise SystemExit(f'Unexpected path: {rel}')
+          sw = (root / 'sw.js').read_text()
+          assets = json.loads(re.search(r'const PRECACHE_ASSETS = (\[.*?\]);', sw, re.S)[1])
+          for asset in assets + ['docs/index.html', 'manifest.webmanifest']:
+              if asset != './' and not (root / asset).is_file():
+                  raise SystemExit(f'Missing asset: {asset}')
+          PY
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment
