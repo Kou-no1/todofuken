@@ -31,6 +31,7 @@ class ImportPack(unittest.TestCase):
             (root/"src/data").mkdir(parents=True)
             shutil.copy2(HERE/"import-journey-pack.py",root/"scripts")
             shutil.copy2(HERE/"verify-journey-art.mjs",root/"scripts")
+            shutil.copy2(HERE.parent/"src/data/treasureArt.json",root/"src/data")
             shutil.copy2(HERE.parent/"package.json",root/"package.json")
             # The real importer insists on 47 stable IDs. Use the actual prefecture source.
             shutil.copy2(HERE.parent/"src/data/prefectures.ts",root/"src/data")
