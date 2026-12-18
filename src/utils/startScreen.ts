@@ -35,11 +35,12 @@ export const LEVEL_KEY = "pref-puzzle:start-level:v1";
 export const levels = [
   {mode:"learn", label:"見習い"},
   {mode:"time-attack-color", label:"一人前"},
-  {mode:"time-attack", label:"名人"},
+  {mode:"master", label:"名人"},
 ] as const;
 export type StartLevel = typeof levels[number]["mode"];
 export function startLevel(): StartLevel {
   const saved = readStoredValue(LEVEL_KEY);
+  if (saved === "time-attack") return "master"; // PR #12 の旧設定
   return levels.find(level=>level.mode===saved)?.mode ?? "learn";
 }
 

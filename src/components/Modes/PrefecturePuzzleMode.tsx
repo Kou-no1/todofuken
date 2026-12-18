@@ -78,6 +78,7 @@ function getPuzzleGameMode(playMode: PuzzlePlayMode, regionId?: string): GameMod
     return "prefecture-national-color";
   }
 
+  if (playMode === "master") return "prefecture-national-master";
   return regionId ? "prefecture-region" : "prefecture-national";
 }
 
@@ -92,7 +93,8 @@ function getModeText(playMode: PuzzlePlayMode, regionId?: string) {
     return "全国 カラーモード（一人前）";
   }
 
-  return regionId ? `${scope} タイムアタック` : "全国 ハードモード（名人）";
+  if (playMode === "master") return "全国 ハードモード（名人）";
+  return regionId ? `${scope} タイムアタック` : "全国 ハードモード";
 }
 
 export function playTone(kind: "correct" | "wrong", soundOn: boolean) {
@@ -145,8 +147,8 @@ export function PrefecturePuzzleMode({
   const isReview = challenge?.kind === "review";
   const isLearningMode = playMode === "learn";
   const isColorTimeAttack = playMode === "time-attack-color" && !regionId;
-  const isMaster = playMode === "time-attack" && !regionId;
-  const showRegionColors = !isMaster;
+  const isMaster = playMode === "master";
+  const showRegionColors = !isMaster && (playMode !== "time-attack" || Boolean(regionId));
   const scopePrefectures = useMemo(() => challenge
     ? [...new Set(challenge.prefectureIds)]
         .map((id) => prefectureById.get(id))
