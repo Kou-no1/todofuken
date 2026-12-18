@@ -20,7 +20,11 @@ describe("discovery gallery",()=>{
   it("registers only approved, local, valid artwork and keeps text fallback",()=>{
     expect(validateJourneyMedia(journeyMedia)).toEqual([]);
     expect(journeyMedia.every(m=>isKnownMediaId(m.id))).toBe(true);
-    expect(journeyMedia).toHaveLength(14);
+    expect(journeyMedia).toHaveLength(20);
+    const art=journeyMedia.filter(m=>m.id.startsWith("treasure-"));
+    expect(art.map(m=>m.id)).toEqual(["treasure-hokkaido","treasure-gunma","treasure-post","treasure-school","treasure-orchard","treasure-shrine"]);
+    expect(art.every(m=>m.detail.bytes+m.thumb.bytes<=300000)).toBe(true);
+    expect(art.reduce((n,m)=>n+m.detail.bytes+m.thumb.bytes,0)).toBeLessThan(1000000);
     expect(journeyMedia.filter(m=>m.id.startsWith("landmark-"))).toHaveLength(8);
     expect(journeyMedia.filter(m=>m.id.startsWith("food-"))).toHaveLength(4);
     expect(journeyMedia.filter(m=>m.id.startsWith("specialty-"))).toHaveLength(2);

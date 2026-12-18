@@ -41,10 +41,17 @@ try {
         &&root.scrollWidth<=root.clientWidth&&root.scrollTop===0};
   });
   assert.ok(metric.fits&&metric.screens===1,JSON.stringify({width,height,old,metric}));
-  assert.equal(metric.controls,old?6:5);
-  assert.equal(metric.chars,48+(width>=1280?5:0)+(old?5:0));
-  assert.equal(await page.locator(".prediction").count(),0);
-  assert.doesNotMatch(await page.locator(".first-map").innerText(),/はめた土地から|名前だけ|何も出ない/);
+  const question="はめた土地から、何が出てくる？";
+  const choices=["名前だけ","山や川・産業の絵","何も出ない"];
+  assert.equal(metric.controls,old?6:8);
+  assert.equal(metric.chars,48+(width>=1280?5:0)+(old?5:[...question+choices.join("")].length));
+  assert.equal(await page.locator(".prediction").count(),Number(!old));
+  if(!old){
+    assert.equal(await page.locator(".prediction p").textContent(),question);
+    assert.deepEqual(await page.locator(".prediction button").allTextContents(),choices);
+    await page.locator(".prediction button").nth(1).tap();
+    assert.equal(await page.locator(".prediction button[aria-pressed=true]").textContent(),choices[1]);
+  }
   const hand = page.locator(".map-hand");
   assert.equal(await hand.count(),old?0:1);
   if(!old){
@@ -96,6 +103,7 @@ try {
   console.log(records.at(-1));
   await page.reload();
   await piece.waitFor();
+  assert.equal(await page.locator(".prediction").count(),0);
   assert.equal(await hand.count(),0);
   if(old){
     await page.locator(".continue-play").click();

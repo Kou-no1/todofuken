@@ -7,7 +7,7 @@ if (!output || !["docs", "dist"].includes(output)) throw new Error("Expected doc
 const files = await fs.readdir(output, { recursive: true });
 const assets = files.filter(name => /\.(js|css|png|webp|jpg|jpeg|woff2|mp4|webmanifest)$/.test(name) && name !== "sw.js").sort();
 // Only the two first-stage scenes are essential for first play offline.
-const scenes = ["landmark-hokkaido-otaru", "landmark-gunma-kusatsu"];
+const {scenes} = JSON.parse(await fs.readFile("src/data/treasureArt.json","utf8"));
 const media = JSON.parse(await fs.readFile("src/data/journeyMedia.json","utf8"));
 const required = scenes.map(id => media.find(item => item.id === id && item.status === "approved")?.detail.path);
 const coreAssets = assets.filter(name=>{

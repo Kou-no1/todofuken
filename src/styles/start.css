@@ -27,10 +27,10 @@
 .first-map .continue-play{width:92%;background:#12616a;color:white;border:0;box-shadow:0 4px #083f4a;font-size:20px}
 .prediction{width:100%;border-top:2px dashed #ccd9d5;padding-top:10px;display:flex;flex-wrap:wrap;justify-content:center;gap:5px}
 .prediction p{width:100%;margin:0 0 5px}
-.prediction button{font-size:clamp(13px,1.12vw,16px);padding:5px 8px;border-radius:14px}
+.first-map .prediction button{font-size:clamp(13px,1.12vw,16px);padding:5px 8px;border-radius:14px}
 .revealed{position:absolute;top:28%;left:11%;width:73%}
 .local-scene{background:white;border-radius:24px;overflow:hidden;margin:0;box-shadow:0 9px 26px #184d6150;border:5px solid white}
-.local-scene img{display:block;width:100%;max-height:34dvh;object-fit:cover;border-radius:18px}
+.local-scene img{display:block;width:100%;max-height:34dvh;object-fit:contain;border-radius:18px}
 .local-scene figcaption{padding:6px}
 .reveal-copy h2,.reveal-copy h3,.reveal-copy p{margin:0}
 .reveal-copy p{font-size:16px}
@@ -53,7 +53,7 @@
  .map-hand{width:36px}
  .prediction{padding-top:6px;gap:4px;font-size:14px}
  .prediction p{margin:0}
- .prediction button{font-size:clamp(12px,3.35vw,16px);padding:4px 6px}
+ .first-map .prediction button{font-size:clamp(12px,3.35vw,16px);padding:4px 6px}
  .reveal-copy h2{font-size:19px}
  .revealed{top:10%;width:84%;left:8%}
  .local-scene img{max-height:23dvh}
@@ -70,7 +70,7 @@
 .first-map{font-family:system-ui,sans-serif}
 .revealed:has(figure+figure){width:96%;left:2%;display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .revealed:has(figure+figure) figcaption{font-size:clamp(12px,1.2vw,16px)}
-.revealed:has(figure+figure) img{aspect-ratio:1.2}
+.revealed:has(figure+figure) img{aspect-ratio:1.5}
 @media(prefers-reduced-motion:reduce){.map-hand:before{content:"↗";position:absolute;top:-30px;left:60%;font-size:28px}}
 
 .start-demo-piece{position:absolute;top:-15px;left:-42px;width:84px;height:52px;fill:#ffad56;stroke:#aa481f;stroke-width:2;z-index:-1}

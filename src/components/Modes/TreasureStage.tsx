@@ -1,8 +1,17 @@
 import { useEffect, useLayoutEffect, useReducer, useRef, useState } from "react";
+import treasure from "../../data/treasureArt.json";
+import { mediaFor, mediaUrl } from "../../data/journeyMedia";
 import { compass } from "../../data/mapSkills";
 import { lengths, memo, scales, scaleNames, script, station, stops, twice } from "../../data/treasureStages";
 import { advance, meters, startStage } from "../../utils/treasureStage";
 import "../../styles/treasure.css";
+
+function StopPicture({index,visible}:{index:number;visible:boolean}){
+  const art=mediaFor(treasure.stops[index]);
+  const [failed,setFailed]=useState(false);
+  if(!art||art.status!=="approved"||failed)return visible?<span>{stops[index].name}</span>:null;
+  return <img hidden={!visible} src={mediaUrl(art.detail.path)} alt={art.alt} onError={()=>setFailed(true)}/>;
+}
 
 function Sign({index}:{index:number}){
   // Map symbols, separate from the pending illustrations.
@@ -73,8 +82,8 @@ export function TreasureStage({entry,onNext,onPuzzle}:{entry:number;onNext:(stag
         <span className="north" key={s.attempt} data-wrong={!!s.hint}>N</span>
         <span className="station" style={grid(station[stage])}>駅</span>
         {stage===2&&stops.map((v,i)=>i<step?
-          <span key={i} style={grid(v)} className="visited" aria-label={v.name}>イメージ</span>:
-          <button key={i} style={grid(v)} aria-label={v.name} data-stop={i} onClick={()=>move({stop:i})}><Sign index={i}/></button>)}
+          <span key={i} style={grid(v)} className="visited"><StopPicture index={i} visible/></span>:
+          <button key={i} style={grid(v)} aria-label={v.name} data-stop={i} onClick={()=>move({stop:i})}><Sign index={i}/><StopPicture index={i} visible={false}/></button>)}
         {stage===3&&<>
           {trail.slice(1).map((p,i)=><span className="tracks" key={i} style={grid(p)}>👣</span>)}
           {!done&&compass.filter(d=>step||!d.dx||!d.dy).map(d=>
