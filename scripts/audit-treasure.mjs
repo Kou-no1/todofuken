@@ -43,6 +43,8 @@ try {
   for(let i=0;i<2;i++){
     await press(".first-piece");await press(".first-target");
     await fits("piece"+i);
+    await p.waitForFunction(n=>Array.from(document.querySelectorAll(".local-scene img")).filter(img=>img.naturalWidth>0).length===n,i+1);
+    if(!old)await p.screenshot({path:out+"/scene"+i+"-"+id+".png"});
     if(i===1){
       await press(".reveal-copy summary");
       await fits("reasons");
@@ -113,6 +115,8 @@ try {
     assert.equal(await L(".badge").count(),Number(i===3));
     await press('[data-stop="'+i+'"]');
     await fits("stop"+i);
+    await p.waitForFunction(n=>Array.from(document.querySelectorAll(".visited img")).filter(img=>img.naturalWidth>0).length===n,i+1);
+    if(i===3&&!old)await p.screenshot({path:out+"/stops-"+id+".png"});
     if(i===2&&!old)await p.screenshot({path:out+"/symbols-"+id+".png"});
   }
   await finish(2);

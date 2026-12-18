@@ -1,3 +1,4 @@
+import treasure from "./treasureArt.json";
 import raw from "./journeyMedia.json";
 import { journeyById } from "./journeyCatalog";
 import { productionById } from "./productionStudy";
@@ -8,7 +9,7 @@ export type JourneyMedia = {
   alt:string; description?:string; sourceTitle?:string; approvalScope?:string; reviewNote:string; rightsNote:string; originalWidth:number; originalHeight:number; originalSha256:string;
   thumb:JourneyImageVariant; detail:JourneyImageVariant;
 };
-export function isKnownMediaId(id:string){return journeyById.has(id)||landmarkById.has(id)||(id.startsWith("specialty-")&&productionById.has(id.slice("specialty-".length)));}
+export function isKnownMediaId(id:string){return treasure.scenes.includes(id)||treasure.stops.includes(id)||journeyById.has(id)||landmarkById.has(id)||(id.startsWith("specialty-")&&productionById.has(id.slice("specialty-".length)));}
 export function validateJourneyMedia(items:readonly JourneyMedia[],requireApproved=false):string[]{
   const errors:string[]=[];const seen=new Set<string>();
   const date=/^\d{4}-\d{2}-\d{2}$/;

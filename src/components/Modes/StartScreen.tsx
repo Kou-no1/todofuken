@@ -1,3 +1,4 @@
+import treasure from "../../data/treasureArt.json";
 import { TreasureStage } from "./TreasureStage";
 import { stageRequest } from "../../utils/startScreen";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
@@ -10,12 +11,11 @@ import { playTone, getStoredSoundSetting, SOUND_STORAGE_KEY } from "./Prefecture
 import "../../styles/start.css";
 
 const pair = [
-  {id:"hokkaido", place:"小樽運河", art:"landmark-hokkaido-otaru"},
-  {id:"gunma", place:"草津温泉・湯畑", art:"landmark-gunma-kusatsu"}
+  {id:"hokkaido", place:"十勝の酪農", art:treasure.scenes[0]},
+  {id:"gunma", place:"嬬恋のキャベツ畑", art:treasure.scenes[1]}
 ];
 const predictions = ["名前だけ", "山や川・産業の絵", "何も出ない"];
-// Enable only after approval of the mountain, river and industry illustrations.
-const predictionReady = false;
+const predictionReady = pair.every(item=>mediaFor(item.art)?.status==="approved");
 function Prediction() {
   const [guess,setGuess] = useState<number>();
   return <div className="prediction" role="group" aria-label="予想">
@@ -47,7 +47,8 @@ export function StartScreen({onMore,onTeacher,onResume,onPuzzle}:Props) {
   const [placed,setPlaced] = useState(false);
   const [selected,setSelected] = useState(false);
   const [retry,setRetry] = useState(false);
-  const [showHand,setShowHand] = useState(()=>readStoredValue(ONBOARDING_SEEN_KEY)!=="1");
+  const [firstVisit] = useState(()=>readStoredValue(ONBOARDING_SEEN_KEY)!=="1");
+  const [showHand,setShowHand] = useState(firstVisit);
   const [hint,setHint] = useState<ReturnType<typeof directionToTarget>>();
   const [arrow,setArrow] = useState<{x:number;y:number;tx:number;ty:number}>();
   useEffect(()=>{
@@ -172,7 +173,7 @@ export function StartScreen({onMore,onTeacher,onResume,onPuzzle}:Props) {
             <svg viewBox="0 0 56 64"><path d="M15 37V10a5 5 0 0 1 10 0v15c1-8 11-7 11 1 2-6 10-4 10 3 5-3 9 2 8 9l-4 17-27 5L5 40c-6-8 0-13 10-3Z" fill="white" stroke="#163d55" strokeWidth="3" strokeLinejoin="round"/></svg>
           </span>}
         </button>
-        {predictionReady && index===0 && <Prediction/>}
+        {predictionReady && firstVisit && !resume && index===0 && <Prediction/>}
       </section>}
       <div className="sea-chart">
         <svg className="islands" viewBox="0 0 1160 960" aria-hidden="true">

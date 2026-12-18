@@ -43,15 +43,28 @@ try {
   assert.ok(cached.some(url => /assets\/.*\.css$/.test(url)));
   assert.ok(cached.some(url => /assets\/.*\.woff2$/.test(url)));
   assert.deepEqual(cached.filter(url=>/\.(webm|mp4)$/.test(url)),["http://127.0.0.1:4175/todofuken/docs/play-guide.mp4"]);
+  const scenes = cached.filter(url=>url.includes("/atlas-art/treasure-"));
+  assert.equal(scenes.length,2);
+  for (const id of ["hokkaido","gunma"]) assert.ok(scenes.some(url=>url.includes("treasure-"+id+"-detail-")));
   for (const [i,selector] of [".first-piece",'[data-hunt="2"]','[data-hunt="3"]','[data-hunt="4"]','.ruler'].entries()) {
     const entry = await context.newPage();
     const query = "?stage="+(i+1)+"&source=class";
     await entry.goto("http://127.0.0.1:4175/todofuken/"+query);
     await entry.locator(selector).waitFor();
     assert.equal(entry.url(),"http://127.0.0.1:4175/todofuken/docs/index.html"+query);
+    if(i===1) await entry.waitForFunction(async()=>{
+      const cache = await caches.open((await caches.keys()).find(key=>key.startsWith("todofuken-pwa-")));
+      return (await cache.keys()).filter(req=>/treasure-(post|school|orchard|shrine)-detail-/.test(req.url)).length===4;
+    });
     await entry.close();
   }
   await context.setOffline(true);
+  const stops = await context.newPage();
+  await stops.goto("http://127.0.0.1:4175/todofuken/?stage=2");
+  for(let i=0;i<4;i++) await stops.locator('[data-stop="'+i+'"]').click();
+  await stops.waitForFunction(()=>Array.from(document.querySelectorAll(".visited img")).filter(img=>img.naturalWidth>0).length===4);
+  await stops.close();
+  console.log("Two precached scenes and four offline stops passed");
   const offline = await context.newPage();
   const errors = [];
   offline.on("pageerror", e => errors.push(e.message));

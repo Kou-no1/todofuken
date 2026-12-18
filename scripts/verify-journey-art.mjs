@@ -6,6 +6,8 @@ const prefSource=await fs.readFile("src/data/prefectures.ts","utf8");
 const prefIds=new Set([...prefSource.matchAll(/"id": "([^"]+)"/g)].map(m=>m[1]));
 if(prefIds.size!==47||!Array.isArray(entries))throw Error("Invalid catalogue");
 const extraIds=new Set(JSON.parse(await fs.readFile("src/data/landmarkEntries.json","utf8")).map(r=>r.id));
+const treasure=JSON.parse(await fs.readFile("src/data/treasureArt.json","utf8"));
+for(const id of [...treasure.scenes,...treasure.stops]) extraIds.add(id);
 const files=new Set();const ids=new Set();
 const requireApproved=process.argv.includes("--require-approved");
 for(const e of entries){
