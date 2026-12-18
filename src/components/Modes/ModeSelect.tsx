@@ -295,6 +295,7 @@ export function ModeSelect({
           <div className="flagship-stat"><span>3つ集めた県</span><strong>{discovery.complete}<small> / 47</small></strong><progress value={discovery.complete} max={47} aria-label="3種類のスタンプを獲得した都道府県数"/></div>
         </div>
       </section>
+      <PlayGuide/>
       <section className="flagship-section" aria-labelledby="flagship-explore-title">
         <div className="flagship-section-title"><p>EXPLORE JAPAN</p><h2 id="flagship-explore-title" tabIndex={-1}>何を学ぶ？</h2><span>大きなカードを押すと、すぐに始められるよ。</span></div>
         <div className="flagship-destinations">
@@ -444,4 +445,18 @@ export function ModeSelect({
       </div>
     </main>
   );
+}
+
+function PlayGuide(){
+  const dialog=useRef<HTMLDialogElement>(null);
+  const video=useRef<HTMLVideoElement>(null);
+  return <>
+    <button className="play-guide" onClick={()=>dialog.current?.showModal()}>▶ 遊び方の動画</button>
+    <dialog ref={dialog} aria-label="遊び方の動画" className="play-dialog" onClose={()=>video.current?.pause()}>
+      <video ref={video} controls playsInline preload="none">
+        <source type="video/mp4" src={import.meta.env.BASE_URL+"play-guide.mp4"}/>
+      </video>
+      <button className="play-guide" onClick={()=>dialog.current?.close()}>閉じる</button>
+    </dialog>
+  </>;
 }

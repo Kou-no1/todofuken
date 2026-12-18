@@ -5,7 +5,7 @@ import { createHash } from "node:crypto";
 const output = process.argv[2];
 if (!output || !["docs", "dist"].includes(output)) throw new Error("Expected docs or dist output");
 const files = await fs.readdir(output, { recursive: true });
-const assets = files.filter(name => /\.(js|css|png|webp|jpg|jpeg|woff2|webmanifest)$/.test(name) && name !== "sw.js").sort();
+const assets = files.filter(name => /\.(js|css|png|webp|jpg|jpeg|woff2|mp4|webmanifest)$/.test(name) && name !== "sw.js").sort();
 // Only the two first-stage scenes are essential for first play offline.
 const scenes = ["landmark-hokkaido-otaru", "landmark-gunma-kusatsu"];
 const media = JSON.parse(await fs.readFile("src/data/journeyMedia.json","utf8"));

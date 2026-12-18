@@ -70,3 +70,4 @@ try{
 
 // Also verify the default screen before entering the full catalogue.
 await import("./audit-start.mjs");
+await import("./audit-treasure.mjs");

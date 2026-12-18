@@ -26,7 +26,6 @@ export function stageRequest(search: string) {
   return stages.length === 1 && /^[1-5]$/.test(stages[0]) ? Number(stages[0]) : null;
 }
 
-// PR2 will open the requested stage. Preserve the original URL in PR1.
 export function initialScreen(): "start" | "home" {
   return stageRequest(location.search) || startSetting() === "puzzle" ? "start" : "home";
 }

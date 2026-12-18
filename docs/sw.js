@@ -1,13 +1,13 @@
 // Replaced with the current build's files by scripts/build-pwa.mjs.
-const CACHE_NAME = "todofuken-pwa-bee0e98afb748b81";
+const CACHE_NAME = "todofuken-pwa-fac5eac64fc14819";
 const APP_ENTRY = "./docs/index.html";
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",
   "./docs/index.html",
   "./docs/assets/handwriting-guide-BrHsozLV.woff2",
-  "./docs/assets/index-Bj-LhhkR.css",
-  "./docs/assets/index-Dk7EOrPT.js",
+  "./docs/assets/index-COQ6DRmx.css",
+  "./docs/assets/index-kG_l-AjM.js",
   "./docs/atlas-art/landmark-gunma-kusatsu-detail-f88af773b050.webp",
   "./docs/atlas-art/landmark-hokkaido-otaru-detail-a8ab9bd2ccbd.webp",
   "./docs/icons/apple-touch-icon.png",
@@ -17,7 +17,8 @@ const PRECACHE_ASSETS = [
   "./docs/icons/icon-512.png",
   "./docs/icons/maskable-192.png",
   "./docs/icons/maskable-512.png",
-  "./docs/manifest.webmanifest"
+  "./docs/manifest.webmanifest",
+  "./docs/play-guide.mp4"
 ];
 const CACHE_PREFIX = "todofuken-pwa-";
 const getScopeUrl = (asset) => new URL(asset, self.registration.scope).href;
@@ -49,11 +50,23 @@ self.addEventListener("fetch", (event) => {
     const isNavigation = request.mode === "navigate";
     if (!isNavigation) {
       const cached = await cache.match(request);
+      // Safari requests byte ranges even for a small offline video.
+      const range = request.headers.get("Range")?.match(/^bytes=(\d+)-(\d*)$/);
+      if (cached && range && url.pathname.endsWith("/play-guide.mp4")) {
+        const data = await cached.blob();
+        const start = Number(range[1]);
+        const end = Math.min(range[2] ? Number(range[2]) : data.size - 1, data.size - 1);
+        if (start > end) return new Response(null, {status:416, headers:{"Content-Range":"bytes */"+data.size}});
+        return new Response(data.slice(start,end+1), {status:206, headers:{
+          "Content-Type":"video/mp4", "Accept-Ranges":"bytes", "Content-Length":String(end-start+1),
+          "Content-Range":"bytes "+start+"-"+end+"/"+data.size
+        }});
+      }
       if (cached) return cached;
     }
     try {
       const response = await fetch(request);
-      if (response.ok) event.waitUntil(cache.put(request, response.clone()));
+      if (response.ok && response.status !== 206) event.waitUntil(cache.put(request, response.clone()));
       return response;
     } catch (error) {
       const cached = await cache.match(request, { ignoreSearch: isNavigation });

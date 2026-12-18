@@ -42,6 +42,7 @@ try {
   });
   assert.ok(metric.fits&&metric.screens===1,JSON.stringify({width,height,old,metric}));
   assert.equal(metric.controls,old?6:5);
+  assert.equal(metric.chars,48+(width>=1280?5:0)+(old?5:0));
   assert.equal(await page.locator(".prediction").count(),0);
   assert.doesNotMatch(await page.locator(".first-map").innerText(),/はめた土地から|名前だけ|何も出ない/);
   const hand = page.locator(".map-hand");
@@ -171,7 +172,7 @@ try {
  await buttons.first().click();
  assert.equal(await page.evaluate(k=>localStorage.getItem(k),setting),"puzzle");
  await buttons.last().click();
- await page.goto(base+"?stage=4");await page.locator(".first-piece").waitFor();
+ await page.goto(base+"?stage=4");await page.locator("[data-hunt='4']").waitFor();
  assert.equal(new URL(page.url()).searchParams.get("stage"),"4");
  console.log("Curriculum 5/17, paper and free focus, entry priority OK");
 } finally {await browser.close();}

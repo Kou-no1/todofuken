@@ -1,0 +1,97 @@
+.hunt{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;justify-items:center;gap:24px;width:min(1100px,95%);margin:auto;padding:10px 0;color:#143e4d}
+.hunt-map{display:grid;justify-items:center;gap:12px;width:100%}
+.hunt h2,.hunt h3,.hunt p{margin:0;line-height:1.4}
+.hunt h2{font-size:clamp(18px,2vw,26px)}
+.hunt h2 span{display:inline-grid;place-items:center;color:white;background:#115f63;width:1.5em;height:1.5em;border-radius:50%}
+.map-grid{position:relative;display:grid;grid-template:repeat(5,1fr)/repeat(5,1fr);place-items:center;width:clamp(250px,min(58dvh,42vw),510px);aspect-ratio:1;isolation:isolate}
+.land{position:absolute;inset:0;width:100%;z-index:-1;border-radius:6%;box-shadow:0 0 0 5px white,0 8px 0 #468d9844}
+.map-note,.stage-exits,.scale-buttons,.lengths,.forecast>div{display:flex;gap:7px;justify-content:center}
+.map-note span{display:grid;place-items:center;width:44px;border-radius:12px;background:#fffc;color:#284755}
+.map-note .passed{color:#247564;background:#d1f6dc}
+.map-note [aria-current]{outline:3px solid #bd630b;background:#ffeb9f}
+.first-map .hunt button,.stage-exits button{padding:4px 8px;font-weight:700;line-height:1.25;box-shadow:0 3px 0 #113c4c21}
+.first-map .hunt button:active{transform:translateY(2px)}
+.map-grid button,.station,.tracks,.visited{display:grid;place-items:center;width:75%;min-width:48px;height:75%;min-height:48px;border-radius:22%}
+.first-map .map-grid button{padding:0;border:2px solid #35656a;font-size:clamp(16px,1.7vw,23px)}
+.map-grid button svg{width:80%;height:80%}
+.station,.tracks,.visited{background:#105d69;color:white;font-size:22px}
+.visited{font-size:clamp(11px,1.2vw,14px);background:#ffe894;color:#694415}
+.tracks{background:#fff4b6;box-shadow:0 0 0 2px #c28518}
+.north{position:absolute;left:6%;top:1%;display:grid;justify-items:center;font:900 15px system-ui;color:#154653}
+.north:after{content:"";background:linear-gradient(#d94729 50%,#215465 50%);width:18px;height:36px;clip-path:polygon(50% 0,100% 60%,50% 100%,0 60%)}
+@media(prefers-reduced-motion:no-preference){.north[data-wrong=true]:after{animation:needle .36s ease-out}}
+@keyframes needle{25%{transform:rotate(23deg)}70%{transform:rotate(-19deg)}}
+.cm-arrow{position:absolute;top:20%;left:10%;width:20%;text-align:center;font-size:clamp(16px,1.6vw,23px);color:#802f1c;border-bottom:4px solid;padding-bottom:3px}
+.cm-arrow:after{content:"";position:absolute;right:0;bottom:-8px;width:9px;height:9px;border:solid;border-width:4px 4px 0 0;transform:rotate(45deg)}
+.hunt-panel{width:100%;display:grid;gap:14px;background:#fffdf7;border:3px solid white;box-shadow:0 8px 0 #2b778c45;border-radius:26px;text-align:center;padding:20px;font-size:clamp(16px,1.4vw,20px)}
+.hunt-panel>div:empty{display:none}
+.hunt-panel button{flex:1}
+.first-map .hunt button[aria-pressed=true]{background:#115f63;color:white;border-color:#115f63}
+.measure{padding:0 4px}
+.meter-label,.ticks{display:flex;align-items:center;justify-content:space-between}
+.meter-label b{font-size:1.4em;color:#105d69}
+.ruler{height:26px;display:flex;position:relative;background:#dfecec;box-shadow:0 0 0 2px #155565;margin:6px 0}
+.meter-fill{transition-property:none;position:absolute;left:0;height:100%;background:#088c92}
+.ruler i{flex:1;z-index:1;background:linear-gradient(to left,#fff 1.5px,transparent 1.5px)}
+.ruler i:nth-child(5n+1){box-shadow:inset -2px 0 #154c5c}
+.ticks{font-size:.8em}
+.discovery{color:#823d09}
+.badge{background:#ffeb9b;border-radius:13px;padding:8px 3px;line-height:1.35}
+.badge b{display:block}
+.forecast{border-top:2px dashed #b0ceca;padding-top:10px}
+.forecast p{margin-bottom:8px}
+.first-map .forecast button{font-size:15px;padding:4px}
+.learned{display:grid;gap:10px;justify-items:center}
+.learned summary{display:grid;place-items:center;cursor:pointer;background:#176471;color:white;border-radius:50%;margin:auto;width:48px;height:48px;list-style:none}
+.learned summary::-webkit-details-marker{display:none}
+.learned details p{text-align:left;font-size:.92em}
+.stage-exits{width:100%}
+.stage-exits button{flex:1}
+.stage-links{overflow-wrap:anywhere}
+.stage-links>div{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.stage-links a{display:flex;align-items:center;min-height:48px}
+.stage-links button{min-height:48px;min-width:76px}
+@media(max-width:850px),(orientation:portrait){
+ .hunt{display:flex;flex-direction:column;width:min(96%,560px);gap:13px;padding:8px 0 14px}
+ .map-grid{width:clamp(250px,min(83vw,44dvh),450px)}
+ .hunt-panel{padding:12px;gap:9px}
+ .hunt-map{gap:9px}
+}
+@media(max-width:520px){
+ .hunt{gap:10px}
+ .hunt-map{gap:7px}
+ .hunt-panel{padding:7px;gap:7px;font-size:15px}
+ .map-grid{width:clamp(250px,41dvh,335px)}
+ .hunt[data-hunt="4"] .map-grid{width:clamp(210px,36dvh,335px)}
+ .first-map .forecast button{font-size:13px;padding:2px}
+ .first-map .scale-buttons button{font-size:14px;padding:2px 8px;text-wrap:balance}
+ .forecast{padding-top:4px}
+ .forecast p{margin-bottom:4px;font-size:14px}
+ .ruler{height:17px;margin:3px 0}
+ .badge{padding:3px}
+ .badge b{display:inline;margin-left:5px}
+ .learned{gap:5px}
+ .hunt:has(.learned details[open]) .map-grid{display:none}
+ .north{font-size:13px}
+ .north:after{height:24px}
+}
+@media(max-height:710px) and (max-width:520px){
+ .hunt[data-hunt="4"] .map-grid{width:186px}
+ .hunt[data-hunt="4"] .tracks,.hunt[data-hunt="4"] .station{min-height:34px;min-width:34px}
+ .hunt-panel{gap:5px}
+ .hunt:has(.learned) .map-grid{width:220px}
+ .hunt-map{gap:6px}
+ .hunt{gap:8px}
+ .first-stage:has(.stage-exits) .sea-chart{max-height:26dvh}
+}
+@media(max-width:520px){
+ .hunt[data-hunt="4"] .forecast p{font-size:clamp(11px,3.1vw,14px)}
+}
+.first-map .hunt .scale-buttons button.next-scale{border-color:#cf6d10;box-shadow:0 0 0 2px #ffda78}
+.play-guide{margin:8px auto;display:block;min-height:48px;background:#105d69;color:white;border-radius:18px;padding:10px 22px;font-weight:700}
+.play-dialog{border:0;padding:12px;border-radius:20px;text-align:center}
+.play-dialog::backdrop{background:#102738ba}
+.play-dialog video{display:block;max-height:74dvh;max-width:82vw;background:black}
+@media(max-width:520px){
+ .first-stage:has(details[open]) .sea-chart{display:none}
+}
