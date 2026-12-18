@@ -17,7 +17,8 @@
 .piece-dock strong{line-height:1.2;font-size:clamp(21px,2vw,28px);color:#985112}
 .piece-dock strong:empty{display:none}
 .piece-dock.loose{background:none;border:0;box-shadow:none;padding:4px 0;gap:8px}
-.first-map .first-piece{position:relative;z-index:2;background:none;box-shadow:none;touch-action:none;cursor:grab;border:0;user-select:none;-webkit-user-select:none;width:clamp(152px,20dvh,178px);padding:0;font-size:18px}
+.first-map .first-piece{position:relative;z-index:2;background:none;box-shadow:none;touch-action:none;cursor:grab;border:0;user-select:none;-webkit-user-select:none;width:clamp(148px,var(--map-piece-width,152px),min(60%,250px));padding:0;font-size:18px}
+.first-map .first-piece[data-pref="gunma"]{width:max(68px,var(--map-piece-width,68px))}
 .first-piece>span:first-of-type{position:absolute;left:100%;top:40%;white-space:nowrap}
 .first-piece>svg{display:block;width:100%;height:clamp(82px,15dvh,145px);filter:drop-shadow(0 4px 0 var(--piece-edge))}
 .first-piece>svg path,.piece-ghost path{fill:var(--piece-fill);stroke:var(--piece-edge);stroke-width:2px;stroke-linejoin:round;vector-effect:non-scaling-stroke}
@@ -28,7 +29,6 @@
 .map-hand svg{display:block;width:100%;height:100%}
 .play-levels{display:flex;gap:6px;justify-content:center;width:100%}
 .first-map .play-levels button{padding:4px 8px;flex:1;max-width:112px;background:#e8fbfa;border-color:#68b5bc;color:#124d57}
-.first-map .play-levels button:last-child{background:#105d69;color:white;border-color:#105d69}
 @keyframes show-move{0%,90%,100%{opacity:0}12%,28%{opacity:1;transform:translate(0,0)}68%,80%{opacity:1;transform:translate(var(--dx),var(--dy))}}
 .first-map .continue-play{width:92%;background:#12616a;color:white;border:0;box-shadow:0 4px #083f4a;font-size:20px}
 .prediction{width:100%;border-top:2px dashed #ccd9d5;padding-top:10px;display:flex;flex-wrap:wrap;justify-content:center;gap:5px}
@@ -54,7 +54,7 @@
  .start-copy h1{margin:0;font-size:clamp(19px,2.8dvh,28px);line-height:1.28}
  .sea-chart{order:1;min-height:0;flex:auto;height:0;width:auto;max-width:100%;max-height:79vw}
  .piece-dock{order:2;align-self:center;flex:none;padding:10px 6px;gap:6px;border-radius:23px;max-width:540px}
- .first-map .first-piece{width:clamp(152px,16dvh,166px)}
+ .first-map .first-piece{max-width:min(60%,220px)}
  .first-piece>svg{height:clamp(84px,11dvh,106px)}
  .prediction{padding-top:6px;gap:4px;font-size:14px}
  .prediction p{margin:0}

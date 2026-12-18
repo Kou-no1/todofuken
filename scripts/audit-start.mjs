@@ -28,6 +28,8 @@ try {
   await piece.waitFor();
   await page.evaluate(()=>document.fonts.ready);
   assert.equal(await page.locator(".first-bar button").count(),3);
+  const styles = await page.locator(".play-levels button").evaluateAll(buttons=>buttons.map(b=>{const s=getComputedStyle(b);return [s.backgroundColor,s.color,s.borderColor].join("|")}));
+  assert.equal(new Set(styles).size,1);
   assert.equal(await page.locator(".onboarding-card,.curriculum-navigator,.atlas-guide").count(),0);
   assert.equal(await page.locator(".continue-play").count(),Number(old));
   assert.equal(await page.locator(".piece-dock button").first().innerText(),old?"つづきから":"北海道");
@@ -220,7 +222,9 @@ try {
  assert.equal(await options.last().getAttribute("aria-pressed"),"true");
  await page.reload();
  await page.locator(".puzzle-piece:not([disabled])").first().waitFor();
- assert.match(await page.locator(".status-message").innerText(),/全国 ハードモード/);
+ assert.match(await page.locator(".status-message").innerText(),/ピースを持つと、名前が出ます/);
+ assert.match(await page.locator(".status-message").innerText(),/全国 ハードモード（名人）/);
+ assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem("pref-puzzle:last-puzzle:v1")).playMode),"time-attack");
  assert.equal(await page.locator(".hint-panel").count(),0);
  const view=await page.locator(".japan-map").getAttribute("viewBox");
  await page.locator(".puzzle-piece").first().dispatchEvent("pointerdown",{pointerId:7,button:0,isPrimary:true,bubbles:true,pointerType:"mouse"});
@@ -231,7 +235,7 @@ try {
  await page.locator(".first-piece").focus();
  await page.keyboard.press("Space");await page.keyboard.press("Escape");
  assert.equal(await page.locator(".first-piece").getAttribute("aria-pressed"),"false");
- for(const [i,title] of ["覚えるモード","カラーモード","ハードモード"].entries()){
+ for(const [i,title] of ["覚えるモード（見習い）","カラーモード（一人前）","ハードモード（名人）"].entries()){
    await page.goto(base+"?stage=1");
    await page.locator(".play-levels button").nth(i).click();
    await page.locator(".status-message").waitFor();
@@ -243,9 +247,11 @@ try {
  const skip=page.getByText("スキップ",{exact:true});
  await page.locator(".flagship-home").waitFor();
  if(await skip.isVisible()) await skip.click();
+ assert.match(await page.locator(".start-settings").innerText(),/次からは最初の画面をとばして/);
  await options.nth(1).click();
  await page.goto(base);
  await page.locator(".status-message").waitFor();
+ assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem("pref-puzzle:last-puzzle:v1")).playMode),"time-attack-color");
  assert.match(await page.locator(".status-message").innerText(),/カラーモード/);
  await page.goto(base+"?stage=4");await page.locator("[data-hunt='4']").waitFor();
  assert.equal(new URL(page.url()).searchParams.get("stage"),"4");

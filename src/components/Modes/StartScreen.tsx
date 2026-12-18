@@ -77,14 +77,16 @@ export function StartScreen({onMore,onTeacher,onResume,onPuzzle}:Props) {
     if(placed || entry!==1) return;
     const button = piece.current!, goal = target.current!;
     const align = () => {
+      const scale=outline.current?.getScreenCTM()?.a;
+      if(scale) button.style.setProperty("--map-piece-width", (box.width+10)*scale+"px");
       const a=button.getBoundingClientRect(), b=goal.getBoundingClientRect();
       setOffset({x:b.left+b.width/2-a.left-a.width/2,y:b.top+b.height/2-a.top-a.height/2});
     };
     const observer=new ResizeObserver(align);
-    observer.observe(button);observer.observe(goal);observer.observe(document.body);
+    observer.observe(button);observer.observe(goal);observer.observe(outline.current!.ownerSVGElement!);observer.observe(document.body);
     align();
     return ()=>observer.disconnect();
-  },[placed,index,resume,entry]);
+  },[placed,index,resume,entry,box.width]);
 
   function success(){
     if(locked.current) return;
@@ -158,7 +160,7 @@ export function StartScreen({onMore,onTeacher,onResume,onPuzzle}:Props) {
       {!placed && <section className="piece-dock loose" style={{"--piece-fill":color.main,"--piece-edge":color.ink} as React.CSSProperties}>
         {resume && <button className="continue-play" onClick={onResume}>つづきから</button>}
         <strong aria-live="polite">{hint ? `もう少し ${hint}！` : index===0 && "1つ はめてみよう"}</strong>
-        <button ref={piece} key={item.id} className="first-piece" data-moving={moving} aria-pressed={selected}
+        <button ref={piece} key={item.id} className="first-piece" data-pref={item.id} data-moving={moving} aria-pressed={selected}
           autoFocus={index===1} aria-label={pref.name} onClick={e=>{if(e.detail===0){setShowHand(false);setSelected(true);target.current?.focus();}}}
           onPointerDown={e=>{
             if(!e.isPrimary||e.button!==0||locked.current)return;

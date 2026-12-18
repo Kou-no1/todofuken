@@ -85,14 +85,14 @@ function getModeText(playMode: PuzzlePlayMode, regionId?: string) {
   const scope = regionId ? regionById.get(regionId)?.name ?? "地方" : "全国";
 
   if (playMode === "learn") {
-    return `${scope} 覚えるモード`;
+    return regionId ? `${scope} 覚えるモード` : "全国 覚えるモード（見習い）";
   }
 
   if (playMode === "time-attack-color" && !regionId) {
-    return "全国 カラーモード";
+    return "全国 カラーモード（一人前）";
   }
 
-  return regionId ? `${scope} タイムアタック` : "全国 ハードモード";
+  return regionId ? `${scope} タイムアタック` : "全国 ハードモード（名人）";
 }
 
 export function playTone(kind: "correct" | "wrong", soundOn: boolean) {

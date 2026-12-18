@@ -17,6 +17,9 @@ type Screen = "start" | "home" | "region-puzzle-select" | "region-quiz-select" |
 
 export function App() {
   const [boot] = useState(bootGame);
+  useLayoutEffect(() => {
+    if (boot.screen === "prefecture-puzzle") rememberPuzzle(boot.mode);
+  }, [boot]);
   const [screen, setScreen] = useState<Screen>(boot.screen);
   const [selection,onSelect] = useState({stageId:"grade4",unitId:""});
   const [returnToGuide,setReturnToGuide] = useState(false);

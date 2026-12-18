@@ -15,6 +15,7 @@ export function StartSettings({teacher = true}: {teacher?: boolean}) {
     }}>{label}</button>)}
     {screen==="puzzle" && <div role="group" aria-label="はじめの難しさ">
       <h3>はじめの難しさ</h3>
+      <p>「一人前」「名人」を選ぶと、次からは最初の画面をとばして全国パズルが始まります。</p>
       {levels.map(({mode,label})=><button key={mode} aria-pressed={level===mode} onClick={()=>{
         const ok = writeStoredValue(LEVEL_KEY,mode);
         if(ok) setLevel(mode);

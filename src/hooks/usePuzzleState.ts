@@ -1,7 +1,7 @@
 import { useCallback, useState } from "react";
 
 export function usePuzzleState(prefectureIds: string[], hints = true) {
-  const initialFeedback = hints ? "ピースを持つと、その地方へ地図が近づきます。" : "名人";
+  const initialFeedback = hints ? "ピースを持つと、その地方へ地図が近づきます。" : "ピースを持つと、名前が出ます";
   const [placedIds, setPlacedIds] = useState<Set<string>>(() => new Set());
   const [mistakes, setMistakes] = useState(0);
   const [feedback, setFeedback] = useState(initialFeedback);
