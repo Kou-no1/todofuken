@@ -256,6 +256,7 @@ try {
  const hardCard=page.locator(".mode-card").filter({hasText:"全国47ピース"});
  assert.match(await hardCard.innerText(),/2:00/);
  assert.doesNotMatch(await hardCard.innerText(),/0:45/);
+ assert.equal(await page.locator(".master-best").innerText(),"名人 ベスト 0:45");
  assert.match(await page.locator(".start-settings").innerText(),/次からは最初の画面をとばして/);
  await options.nth(1).click();
  await hardCard.click();
