@@ -1,15 +1,16 @@
 import { useCallback, useState } from "react";
 
-export function usePuzzleState(prefectureIds: string[]) {
+export function usePuzzleState(prefectureIds: string[], hints = true) {
+  const initialFeedback = hints ? "ピースを持つと、その地方へ地図が近づきます。" : "名人";
   const [placedIds, setPlacedIds] = useState<Set<string>>(() => new Set());
   const [mistakes, setMistakes] = useState(0);
-  const [feedback, setFeedback] = useState("ピースを持つと、その地方へ地図が近づきます。");
+  const [feedback, setFeedback] = useState(initialFeedback);
 
   const reset = useCallback(() => {
     setPlacedIds(new Set());
     setMistakes(0);
-    setFeedback("ピースを持つと、その地方へ地図が近づきます。");
-  }, []);
+    setFeedback(initialFeedback);
+  }, [initialFeedback]);
 
   const placeCorrect = useCallback((prefectureId: string, prefectureName: string) => {
     setPlacedIds((current) => new Set(current).add(prefectureId));
@@ -18,8 +19,8 @@ export function usePuzzleState(prefectureIds: string[]) {
 
   const markMistake = useCallback((prefectureName: string) => {
     setMistakes((current) => current + 1);
-    setFeedback(`${prefectureName}は別の場所です。ヒントで場所を見てみましょう。`);
-  }, []);
+    setFeedback(`${prefectureName}は別の場所です。` + (hints ? "ヒントで場所を見てみましょう。" : ""));
+  }, [hints]);
 
   return {
     placedIds,

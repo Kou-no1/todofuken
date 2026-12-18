@@ -1,6 +1,9 @@
 import treasure from "../../data/treasureArt.json";
 import { TreasureStage } from "./TreasureStage";
-import { stageRequest } from "../../utils/startScreen";
+import { getRegionColor } from "../../data/regionColors";
+import { getDragGhostLayerCenter } from "../../utils/dragGhost";
+import { isClientPointInPath, VERTICAL_SNAP_SAMPLE_PX } from "../../utils/shapeHitTest";
+import { levels, type StartLevel, stageRequest } from "../../utils/startScreen";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { prefectureById, prefectures } from "../../data/prefectures";
 import { mediaFor, mediaUrl } from "../../data/journeyMedia";
@@ -37,7 +40,7 @@ function Scene({index}:{index:number}) {
   </figure>;
 }
 
-type Props = { onMore:()=>void; onTeacher:()=>void; onResume:()=>void; onPuzzle:()=>void };
+type Props = { onMore:()=>void; onTeacher:()=>void; onResume:()=>void; onPuzzle:(mode?:StartLevel)=>void };
 
 export function StartScreen({onMore,onTeacher,onResume,onPuzzle}:Props) {
   const [entry,setEntry] = useState(()=>stageRequest(location.search)??1);
@@ -60,11 +63,13 @@ export function StartScreen({onMore,onTeacher,onResume,onPuzzle}:Props) {
   const piece = useRef<HTMLButtonElement>(null);
   const target = useRef<HTMLButtonElement>(null);
   const outline = useRef<SVGPathElement>(null);
+  const ghost = useRef<SVGSVGElement>(null);
   const pointer = useRef<{id:number;x:number;y:number}|null>(null);
   const locked = useRef(false);
   const item = pair[index];
   const pref = prefectureById.get(item.id)!;
   const box = pref.bbox;
+  const color = getRegionColor(pref.regionId);
   const resume = saved==="has" && index===0 && !placed;
   const [offset,setOffset] = useState({x:0,y:0});
 
@@ -95,7 +100,7 @@ export function StartScreen({onMore,onTeacher,onResume,onPuzzle}:Props) {
   function endDrag(){
     pointer.current=null;
     setMoving(false);
-    piece.current?.style.removeProperty("translate");
+    ghost.current?.setAttribute("visibility","hidden");
   }
 
   function cancel(){
@@ -113,15 +118,25 @@ export function StartScreen({onMore,onTeacher,onResume,onPuzzle}:Props) {
     setSelected(true);
   }
 
-  function fits(x:number,y:number){
+  // Render the map path in the same screen coordinates as its outline. Re-read
+  // the matrix on every move and release, including after zoom or rotation.
+  function project(e:React.PointerEvent<HTMLButtonElement>){
     const path=outline.current!, matrix=path.getScreenCTM();
     if(!matrix) return false;
-    if(path.isPointInFill(new DOMPoint(x,y).matrixTransform(matrix.inverse()))) return true;
-    const goal=target.current!.getBoundingClientRect();
-    return Math.hypot(x-goal.left-goal.width/2,y-goal.top-goal.height/2)<=Math.max(26,goal.width/2);
+    const goal=new DOMPoint(pref.centroid.x,pref.centroid.y).matrixTransform(matrix);
+    const center=getDragGhostLayerCenter(e);
+    const hit=(point:{x:number;y:number})=>
+      Math.hypot(point.x-goal.x,point.y-goal.y)<=VERTICAL_SNAP_SAMPLE_PX ||
+      isClientPointInPath(path,point);
+    const snap=hit(center) || (e.pointerType==="touch" && hit({x:e.clientX,y:e.clientY}));
+    const dx=snap?0:center.x-goal.x, dy=snap?0:center.y-goal.y;
+    ghost.current!.firstElementChild!.setAttribute("transform",
+      `matrix(${matrix.a} ${matrix.b} ${matrix.c} ${matrix.d} ${matrix.e+dx} ${matrix.f+dy})`);
+    ghost.current!.setAttribute("visibility","visible");
+    return snap;
   }
 
-  return <main className="first-map" onKeyDown={event=>{if(event.key==="Escape" && (moving || selected)) cancel();}}>
+  return <main className="first-map" onKeyDown={event=>{if(event.key==="Escape" && (pointer.current || selected)) cancel();}}>
     {arrow && <svg aria-hidden="true" className="miss-arrow">
       <defs><marker id="miss-tip" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto">
         <path d="M0 0 L4 2.5 L0 5 Z" fill="#823719"/>
@@ -140,40 +155,47 @@ export function StartScreen({onMore,onTeacher,onResume,onPuzzle}:Props) {
     </header>
     {entry!==1?<TreasureStage key={entry} entry={entry} onNext={setEntry} onPuzzle={onPuzzle}/>:<div className="first-stage">
       <div className="start-copy"><h1>地図をよむと、<br/>見えないけしきが見えてくる。</h1></div>
-      {!placed && <section className="piece-dock">
+      {!placed && <section className="piece-dock loose" style={{"--piece-fill":color.main,"--piece-edge":color.ink} as React.CSSProperties}>
         {resume && <button className="continue-play" onClick={onResume}>つづきから</button>}
         <strong aria-live="polite">{hint ? `もう少し ${hint}！` : index===0 && "1つ はめてみよう"}</strong>
-        <button ref={piece} key={item.id} className="first-piece" aria-pressed={selected}
+        <button ref={piece} key={item.id} className="first-piece" data-moving={moving} aria-pressed={selected}
           autoFocus={index===1} aria-label={pref.name} onClick={e=>{if(e.detail===0){setShowHand(false);setSelected(true);target.current?.focus();}}}
           onPointerDown={e=>{
             if(!e.isPrimary||e.button!==0||locked.current)return;
             setShowHand(false);
             pointer.current={id:e.pointerId,x:e.clientX,y:e.clientY};
             e.currentTarget.setPointerCapture(e.pointerId);
-            setMoving(true);
+            if(e.pointerType==="touch") e.currentTarget.focus({preventScroll:true});
           }}
           onPointerMove={e=>{
             const start=pointer.current;
             if(start?.id!==e.pointerId)return;
-            e.currentTarget.style.translate=(e.clientX-start.x)+"px "+(e.clientY-start.y)+"px";
+            if(!moving && Math.hypot(e.clientX-start.x,e.clientY-start.y)<8)return;
+            setMoving(true);
+            project(e);
           }}
           onPointerCancel={cancel} onLostPointerCapture={endDrag}
           onPointerUp={e=>{
             const start=pointer.current;
             if(start?.id!==e.pointerId)return;
+            const tap=!moving && Math.hypot(e.clientX-start.x,e.clientY-start.y)<8;
+            const hit=!tap && project(e);
             endDrag();
-            if(Math.hypot(e.clientX-start.x,e.clientY-start.y)<8){setSelected(true);return;}
-            if(fits(e.clientX,e.clientY))success();
+            if(tap){setSelected(true);return;}
+            if(hit)success();
             else miss(e.clientX,e.clientY);
           }}>
           <svg viewBox={`${box.x-5} ${box.y-5} ${box.width+10} ${box.height+10}`} aria-hidden="true"><path d={pref.path}/></svg>
           <span>{pref.name}</span>
           {index===0 && showHand && !selected && !moving && <span className="map-hand" aria-hidden="true" style={{"--dx":offset.x+"px","--dy":offset.y+"px"} as React.CSSProperties}>
-            <svg className="start-demo-piece" viewBox={`${box.x} ${box.y} ${box.width} ${box.height}`}><path d={pref.path}/></svg>
             <svg viewBox="0 0 56 64"><path d="M15 37V10a5 5 0 0 1 10 0v15c1-8 11-7 11 1 2-6 10-4 10 3 5-3 9 2 8 9l-4 17-27 5L5 40c-6-8 0-13 10-3Z" fill="white" stroke="#163d55" strokeWidth="3" strokeLinejoin="round"/></svg>
           </span>}
         </button>
+        <svg className="piece-ghost" ref={ghost} visibility="hidden" aria-hidden="true"><path d={pref.path}/></svg>
         {predictionReady && firstVisit && !resume && index===0 && <Prediction/>}
+        {index===0 && <div role="group" aria-label="全国パズル" className="play-levels">
+          {levels.map(({mode,label})=><button key={mode} onClick={()=>onPuzzle(mode)}>{label}</button>)}
+        </div>}
       </section>}
       <div className="sea-chart">
         <svg className="islands" viewBox="0 0 1160 960" aria-hidden="true">
@@ -184,7 +206,7 @@ export function StartScreen({onMore,onTeacher,onResume,onPuzzle}:Props) {
           <g stroke="white" strokeWidth="3" strokeLinejoin="round">
             {prefectures.filter(p=>p.id!==item.id).map(p=><path key={p.id} d={p.path} fill={colors[regions.indexOf(p.regionId)]}/>)}
           </g>
-          <path ref={outline} d={pref.path} fill={placed?"#ff8346":"#fff7d9"} stroke="#ac481a" strokeWidth="2.4" strokeDasharray={placed?"none":"6 3"} vectorEffect="non-scaling-stroke"/>
+          <path onClick={()=>{if(selected&&!placed)success();}} ref={outline} d={pref.path} fill={placed?color.main:"#fff7d9"} stroke={color.ink} strokeWidth="2.4" strokeDasharray={placed?"none":"6 3"} vectorEffect="non-scaling-stroke"/>
         </svg>
         {!placed && <button ref={target} className="first-target" aria-label={pref.name+"の場所"} style={{left:pref.centroid.x/11.6+"%",top:pref.centroid.y/9.6+"%"}}
           onClick={()=>{if(selected)success();else piece.current?.focus();}}/>}
@@ -205,7 +227,7 @@ export function StartScreen({onMore,onTeacher,onResume,onPuzzle}:Props) {
           </details>
           <p>自分の住んでいる県が、日本のどのあたりにあるか地図でさがそう。</p>
           <div className="stage-exits"><button className="continue-play" onClick={()=>setEntry(2)}>宝のメモ →</button>
-            <button onClick={onPuzzle}>全国パズル</button></div>
+            <button onClick={()=>onPuzzle()}>全国パズル</button></div>
         </>}
       </section>}
     </div>}
