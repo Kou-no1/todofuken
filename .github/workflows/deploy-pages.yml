@@ -29,7 +29,7 @@ jobs:
           import json, re
           from pathlib import Path
           root = Path('_site')
-          allowed = re.compile(r'index\.html|sw\.js|manifest\.webmanifest|icons/[^/]+\.png|docs/(?:index\.html|sw\.js|manifest\.webmanifest|fonts/OFL-KleeOne\.txt|(?:[^/]+/)*[^/]+\.(?:js|css|png|webp|woff2))')
+          allowed = re.compile(r'index\.html|sw\.js|manifest\.webmanifest|icons/[^/]+\.png|docs/(?:index\.html|sw\.js|manifest\.webmanifest|play-guide\.mp4|fonts/OFL-KleeOne\.txt|(?:[^/]+/)*[^/]+\.(?:js|css|png|webp|woff2))')
           for path in root.rglob('*'):
               rel = path.relative_to(root)
               if path.is_symlink() or any(p.startswith('.') for p in rel.parts):
