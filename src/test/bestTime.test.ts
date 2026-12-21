@@ -90,4 +90,12 @@ describe("best time storage", () => {
     expect(loadBestTime("prefecture-national")).toBeNull();
     expect(saveBestTimeIfImproved("prefecture-national", undefined, 82, 1).record.bestTimeSeconds).toBe(82);
   });
+
+  it("saves a faster master run without replacing a hard best",()=>{
+    saveBestTimeIfImproved("prefecture-national",undefined,120,2);
+    const hard=localStorage.getItem("pref-puzzle:best:prefecture-national");
+    saveBestTimeIfImproved("prefecture-national-master",undefined,45,0);
+    expect(localStorage.getItem("pref-puzzle:best:prefecture-national")).toBe(hard);
+    expect(loadBestTime("prefecture-national-master")?.bestTimeSeconds).toBe(45);
+  });
 });

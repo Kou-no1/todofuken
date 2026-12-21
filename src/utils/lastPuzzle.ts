@@ -9,6 +9,7 @@ type Option = PuzzleChoice & { label: string; record: GameMode };
 const options: Option[] = [
   {playMode:"learn", label:"全国・覚える", record:"prefecture-learn-national"},
   {playMode:"time-attack-color", label:"全国・カラー", record:"prefecture-national-color"},
+  {playMode:"master", label:"全国・名人", record:"prefecture-national-master"},
   {playMode:"time-attack", label:"全国・ハード", record:"prefecture-national"},
   ...regions.flatMap<Option>(({id, name}) => {
     const area = name.replace(/地方$/, "");

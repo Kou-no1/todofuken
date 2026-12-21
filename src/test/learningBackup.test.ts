@@ -83,3 +83,17 @@ describe("complete learning backup",()=>{
   expect(result.status).toBe("rolled-back");expect(s.getItem(atlas)).toBe(av(["gunma"],[]));expect(s.getItem(best)).toBeNull();
  });
 });
+
+it("keeps master and hard records independent across export and restore",()=>{
+ const source=new Memory(), target=new Memory();
+ const master="pref-puzzle:best:prefecture-national-master";
+ const time=JSON.stringify({...JSON.parse(bestValue(45)),mode:"prefecture-national-master"});
+ source.setItem(master,time);
+ target.setItem(best,bestValue(120));
+ const {backup}=createLearningBackup(source,new Date(date));
+ expect(backup?.records).toEqual({[master]:time});
+ const parsed=parseLearningBackup(JSON.stringify(backup));
+ expect(restoreLearningBackup(target,parsed!).status).toBe("ok");
+ expect(target.getItem(master)).toBe(time);
+ expect(target.getItem(best)).toBe(bestValue(120));
+});

@@ -52,7 +52,7 @@ export async function createResultImage(result: PuzzleResult, totalCount: number
   const modeLabel = getModeLabel(result.mode, result.regionId);
   text(result.dateKey ? `${modeLabel} · ${result.dateKey}` : modeLabel, 540, 270, 34, 920);
   text("クリア！", 540, 348, 65, 920, "#087d8b");
-  text(result.mode === "prefecture-national" ? getTimeTitle(result.clearTimeSeconds).title : "最後までできたね！", 540, 399, 33, 920);
+  text((result.mode === "prefecture-national" || result.mode === "prefecture-national-master") ? getTimeTitle(result.clearTimeSeconds).title : "最後までできたね！", 540, 399, 33, 920);
   const stats = [
     { label: "タイム", value: formatClearTime(result.clearTimeSeconds), color: "#dff7ff" },
     { label: "できた数", value: `${totalCount}`, color: "#fff0b9" },
@@ -74,7 +74,7 @@ export async function createResultImage(result: PuzzleResult, totalCount: number
   ctx.translate(-JAPAN_BBOX.x, -JAPAN_BBOX.y);
   for (const prefecture of prefectures) {
     const path = new Path2D(prefecture.path);
-    ctx.fillStyle = !ids.has(prefecture.id) ? "#e5e9ed" : result.mode === "prefecture-national" ? neutralPuzzleColor.main : getRegionColor(prefecture.regionId).main;
+    ctx.fillStyle = !ids.has(prefecture.id) ? "#e5e9ed" : (result.mode === "prefecture-national" || result.mode === "prefecture-national-master") ? neutralPuzzleColor.main : getRegionColor(prefecture.regionId).main;
     ctx.fill(path, "evenodd");
     ctx.strokeStyle = "#ffffff";
     ctx.lineWidth = 1.8 / scale;
