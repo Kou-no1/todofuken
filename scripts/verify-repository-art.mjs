@@ -29,6 +29,11 @@ function isImage(file, bytes) {
 
 export function verifyImages(media, files, read) {
   const allowed = new Map(icons);
+  const modes = JSON.parse(readFileSync(new URL("./mode-images.json", import.meta.url), "utf8"));
+  for (const [name, hash] of Object.entries(modes)) {
+    if (!/^(mode|sub)_[a-z]+\.webp$/.test(name)) throw Error("Invalid mode image: "+name);
+    for (const dir of ["public","docs"]) allowed.set(dir+"/assets/images/modes/"+name,hash);
+  }
   for (const entry of media) {
     if (entry.status !== "approved") throw Error(`Unapproved catalogue entry: ${entry.id}`);
     for (const variant of [entry.thumb, entry.detail]) {

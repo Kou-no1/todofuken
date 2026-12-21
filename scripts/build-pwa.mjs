@@ -10,12 +10,14 @@ const assets = files.filter(name => /\.(js|css|png|webp|jpg|jpeg|woff2|mp4|webma
 const {scenes} = JSON.parse(await fs.readFile("src/data/treasureArt.json","utf8"));
 const media = JSON.parse(await fs.readFile("src/data/journeyMedia.json","utf8"));
 const required = scenes.map(id => media.find(item => item.id === id && item.status === "approved")?.detail.path);
+const modes = JSON.parse(await fs.readFile("scripts/mode-images.json","utf8"));
+required.push(...Object.keys(modes).map(name=>"assets/images/modes/"+name));
 const coreAssets = assets.filter(name=>{
   const file = name.replaceAll("\\","/");
   return !file.startsWith("atlas-art/") || required.includes(file);
 });
 for(const file of required) {
-  if(!file || !coreAssets.some(name=>name.replaceAll("\\","/")===file)) throw Error("Missing approved scene: "+file);
+  if(!file || !coreAssets.some(name=>name.replaceAll("\\","/")===file)) throw Error("Missing required image: "+file);
 }
 const html = await fs.readFile(path.join(output, "index.html"), "utf8");
 const hash = createHash("sha256").update(html);

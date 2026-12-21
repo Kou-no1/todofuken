@@ -1,13 +1,28 @@
 // Replaced with the current build's files by scripts/build-pwa.mjs.
-const CACHE_NAME = "todofuken-pwa-73f91d235e2e4b36";
+const CACHE_NAME = "todofuken-pwa-4895da19faecb8d2";
 const APP_ENTRY = "./docs/index.html";
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",
   "./docs/index.html",
   "./docs/assets/handwriting-guide-BrHsozLV.woff2",
-  "./docs/assets/index-DiSx9cVG.js",
-  "./docs/assets/index-WV68wNEx.css",
+  "./docs/assets/images/modes/mode_atlas.webp",
+  "./docs/assets/images/modes/mode_gallery.webp",
+  "./docs/assets/images/modes/mode_journey.webp",
+  "./docs/assets/images/modes/mode_production.webp",
+  "./docs/assets/images/modes/mode_puzzle.webp",
+  "./docs/assets/images/modes/mode_test.webp",
+  "./docs/assets/images/modes/sub_agriculture.webp",
+  "./docs/assets/images/modes/sub_capital.webp",
+  "./docs/assets/images/modes/sub_landmarks.webp",
+  "./docs/assets/images/modes/sub_layers.webp",
+  "./docs/assets/images/modes/sub_mission.webp",
+  "./docs/assets/images/modes/sub_records.webp",
+  "./docs/assets/images/modes/sub_song.webp",
+  "./docs/assets/images/modes/sub_terrain.webp",
+  "./docs/assets/images/modes/sub_themes.webp",
+  "./docs/assets/index-C-MfBr-w.js",
+  "./docs/assets/index-Dgo_MxEC.css",
   "./docs/atlas-art/treasure-gunma-detail-f643501b0719.webp",
   "./docs/atlas-art/treasure-hokkaido-detail-effee1d54c0b.webp",
   "./docs/icons/apple-touch-icon.png",
@@ -65,7 +80,8 @@ self.addEventListener("fetch", (event) => {
       if (cached) return cached;
     }
     try {
-      const response = await fetch(request);
+      // Avoid returning old HTTP-cached HTML with the new worker’s assets.
+      const response = isNavigation ? await fetch(request, { cache: "no-store" }) : await fetch(request);
       if (response.ok && response.status !== 206) event.waitUntil(cache.put(request, response.clone()));
       return response;
     } catch (error) {

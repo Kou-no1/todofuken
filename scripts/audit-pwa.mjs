@@ -6,10 +6,17 @@ import { openBrowser, dismissOnboarding } from "./browser-helpers.mjs";
 
 const root = process.cwd();
 const types = { ".mp4":"video/mp4", ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".png": "image/png", ".webmanifest": "application/manifest+json" };
+let seedOldEntry = true;
 const server = http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url, "http://127.0.0.1:4175");
     if (!url.pathname.startsWith("/todofuken/")) { res.writeHead(404).end(); return; }
+    if (seedOldEntry && url.pathname === "/todofuken/docs/index.html" && url.search === "?v=latest") {
+      seedOldEntry = false;
+      res.writeHead(200, { "Content-Type": "text/html", "Cache-Control": "public, max-age=600" });
+      res.end("<!doctype html><title>previous release</title>");
+      return;
+    }
     const relative = decodeURIComponent(url.pathname.slice("/todofuken/".length)) || "index.html";
     const filename = path.resolve(root, relative);
     if (!filename.startsWith(root + path.sep)) { res.writeHead(403).end(); return; }
@@ -23,6 +30,9 @@ const browser = await openBrowser();
 try {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
   const page = await context.newPage();
+  // Keep a previous release in the HTTP cache across worker activation.
+  await page.goto("http://127.0.0.1:4175/todofuken/docs/index.html?v=latest");
+  assert.equal(await page.title(), "previous release");
   await page.goto("http://127.0.0.1:4175/todofuken/docs/index.html");
   await dismissOnboarding(page);
   await page.evaluate(() => navigator.serviceWorker.ready);
@@ -43,6 +53,7 @@ try {
   assert.ok(cached.some(url => /assets\/.*\.css$/.test(url)));
   assert.ok(cached.some(url => /assets\/.*\.woff2$/.test(url)));
   assert.deepEqual(cached.filter(url=>/\.(webm|mp4)$/.test(url)),["http://127.0.0.1:4175/todofuken/docs/play-guide.mp4"]);
+  assert.equal(cached.filter(url=>url.includes("/assets/images/modes/")).length,15);
   const scenes = cached.filter(url=>url.includes("/atlas-art/treasure-"));
   assert.equal(scenes.length,2);
   for (const id of ["hokkaido","gunma"]) assert.ok(scenes.some(url=>url.includes("treasure-"+id+"-detail-")));
@@ -59,6 +70,11 @@ try {
     await entry.close();
   }
   await context.setOffline(true);
+  const reopened = await context.newPage();
+  await reopened.goto("http://127.0.0.1:4175/todofuken/docs/index.html?v=latest");
+  assert.notEqual(await reopened.title(), "previous release");
+  await reopened.locator(".first-piece").waitFor();
+  await reopened.close();
   const stops = await context.newPage();
   await stops.goto("http://127.0.0.1:4175/todofuken/?stage=2");
   for(let i=0;i<4;i++) await stops.locator('[data-stop="'+i+'"]').click();
@@ -71,6 +87,10 @@ try {
   await offline.goto("http://127.0.0.1:4175/todofuken/?offline-test=1");
     await dismissOnboarding(offline);
   await offline.waitForSelector(".mode-card");
+  const paintings = offline.locator(".flagship-destinations img, .flagship-secondary img");
+  assert.equal(await paintings.count(),15);
+  await paintings.evaluateAll(images=>Promise.all(images.map(img=>img.decode())));
+  console.log("All 15 mode illustrations decoded offline");
   assert.equal(await offline.locator(".mode-card").count(), 6);
   await offline.locator("button.play-guide").first().click();
   const guide = offline.locator(".play-dialog video");
