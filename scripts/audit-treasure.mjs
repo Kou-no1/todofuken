@@ -26,7 +26,7 @@ try {
     Object.assign(localStorage,data);
     window.times=[];
     document.addEventListener("click",e=>{
-      if(!e.target.closest(".hunt button"))return;
+      if(!e.target.closest(".hunt button,.industry button"))return;
       if(e.target.closest("[data-scale][aria-pressed=true]"))return;
       const start=performance.now();
       const observer=new MutationObserver(()=>{
@@ -54,6 +54,9 @@ try {
   }
   await L(".hunt").waitFor();
   if(!old)saved[seen]="1";
+  const key="pref-puzzle:treasure:v1";
+  const expected=(cards,cleared)=>{saved[key]=JSON.stringify({schemaVersion:1,cards,cleared})};
+  expected([],[1]);
   const checkStorage=async()=>assert.deepEqual(await p.evaluate(()=>({...localStorage})),saved);
   await checkStorage();
   async function press(q){
@@ -166,6 +169,39 @@ try {
     await fits("solved"+n);
   }
   await finish(4);
+  expected([],[1,2,3,4]);
+  await checkStorage();
+  await press(".learned .continue-play");
+  await L(".industry").waitFor();
+  await fits("layers");
+  await press(".industry-guess button:nth-of-type(2)");
+  for(const [i,area] of ["hokkaido","gunma"].entries()){
+    const a=old?2:1,b=3-a;
+    const toggle=n=>press(".layer-toggles button:nth-child("+n+")");
+    await toggle(a);
+    assert.equal(await L(".industry-glow").count(),0);
+    assert.equal(await L("[data-product]").count(),0);
+    await toggle(b);
+    assert.equal(await L(".industry-glow").count(),1);
+    assert.equal(await L(".industry-actions strong").innerText(),"地形と仕事が ピタッと重なった！");
+    await toggle(a);
+    assert.equal(await L(".industry-glow").count(),0);
+    await toggle(a);
+    await fits("overlay");
+    if(!old)await p.screenshot({path:out+"/layers-"+area+"-"+id+".png"});
+    await press('[data-product="'+(i?"hokkaido":"gunma")+'"]');
+    await checkStorage();
+    await fits("retry layer");
+    await press('[data-product="'+area+'"]');
+    expected(i?["hokkaido","gunma"]:["hokkaido"],i?[1,2,3,4,5]:[1,2,3,4]);
+    await checkStorage();
+    await fits("collection");
+    if(!i)await press(".industry .continue-play");
+  }
+  await press('.industry summary');
+  await fits("end reasons");
+  await p.keyboard.press("Escape");
+  assert.equal(await L(".industry-card").count(),2);
   await checkStorage();
   const times=await p.evaluate(()=>window.times);
   const ms=Math.max(...times);
@@ -193,19 +229,19 @@ try {
  await p.keyboard.press("Escape");
  await p.waitForFunction(()=>document.querySelector("video").paused);
  assert.ok(await show.evaluate(e=>e===document.activeElement));
- for(const [i,q] of [".first-piece",'[data-hunt="2"]','[data-hunt="3"]','[data-hunt="4"]','[data-hunt="4"] .ruler'].entries()){
+ for(const [i,q] of [".first-piece",'[data-hunt="2"]','[data-hunt="3"]','[data-hunt="4"]','[data-hunt="5"] .industry-map'].entries()){
    await p.goto(base+"?stage="+(i+1));
    await p.locator(q).waitFor();
    if(i===4){
      assert.equal(await p.getByText("わかった！",{exact:true}).count(),0);
      assert.equal(await p.locator('.tracks,.badge,.learned').count(),0);
-     assert.equal(await p.locator('[data-scale="25000"]').getAttribute("aria-pressed"),"true");
+     assert.equal(await p.locator('.layer-toggles [aria-pressed="false"]').count(),2);
    }
    assert.deepEqual(await p.evaluate(()=>({...localStorage})),{[setting]:"home",[seen]:"1"});
  }
  await p.getByText("先生・保護者",{exact:true}).click();
  await p.locator(".stage-links").waitFor();
- for(const i of [1,2,3,4]){
+ for(const i of [1,2,3,4,5]){
    const url=new URL("/todofuken/?stage="+i,p.url());
    assert.equal(await p.locator(".stage-links a").nth(i-1).getAttribute("href"),url.href);
    await p.locator(".stage-links button").nth(i-1).click();

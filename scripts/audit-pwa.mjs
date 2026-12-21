@@ -47,7 +47,7 @@ try {
   const scenes = cached.filter(url=>url.includes("/atlas-art/treasure-"));
   assert.equal(scenes.length,2);
   for (const id of ["hokkaido","gunma"]) assert.ok(scenes.some(url=>url.includes("treasure-"+id+"-detail-")));
-  for (const [i,selector] of [".first-piece",'[data-hunt="2"]','[data-hunt="3"]','[data-hunt="4"]','.ruler'].entries()) {
+  for (const [i,selector] of [".first-piece",'[data-hunt="2"]','[data-hunt="3"]','[data-hunt="4"]','[data-hunt="5"] .industry-map'].entries()) {
     const entry = await context.newPage();
     const query = "?stage="+(i+1)+"&source=class";
     await entry.goto("http://127.0.0.1:4175/todofuken/"+query);

@@ -83,3 +83,15 @@ describe("complete learning backup",()=>{
   expect(result.status).toBe("rolled-back");expect(s.getItem(atlas)).toBe(av(["gunma"],[]));expect(s.getItem(best)).toBeNull();
  });
 });
+
+it("merges stage clears and industry cards without adding skipped stages",()=>{
+ const key="pref-puzzle:treasure:v1";
+ const source=new Memory(),target=new Memory();
+ source.setItem(key,JSON.stringify({schemaVersion:1,cards:["hokkaido"],cleared:[5]}));
+ target.setItem(key,JSON.stringify({schemaVersion:1,cards:["gunma"],cleared:[2]}));
+ const {backup}=createLearningBackup(source,new Date(date));
+ const parsed=parseLearningBackup(JSON.stringify(backup));
+ expect(restoreLearningBackup(target,parsed!).status).toBe("ok");
+ expect(JSON.parse(target.getItem(key)!)).toEqual({schemaVersion:1,cards:["gunma","hokkaido"],cleared:[2,5]});
+ expect(parseLearningBackup(JSON.stringify({...backup,records:{[key]:'{"schemaVersion":1,"cards":["unknown"],"cleared":[0]}'}}))).toBeNull();
+});

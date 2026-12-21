@@ -1,12 +1,13 @@
 import { compass, type Direction } from "../data/mapSkills";
-import { lengths, route, station, stops, type Scale, type Stage } from "../data/treasureStages";
+import { type IndustryId, lengths, route, station, stops, type Scale, type Stage } from "../data/treasureStages";
 
 export const t1 = (dir:Direction) => `そこは ${dir}だよ`;
 export const t2 = (dir:Direction) => `もう少し ${dir}！`;
 export const meters = (scale:Scale, cm:number) => scale * cm / 100;
 
 export function startStage(entry:number) {
-  const stage:Stage = entry===2 || entry===3 ? entry : 4;
+  if(entry!==2 && entry!==3 && entry!==4) throw new RangeError("Expected map stage 2–4");
+  const stage:Stage = entry;
   return {
     stage, step:0, position:station[stage], scale:25000 as Scale,
     compared:false, solved:[] as Scale[], distance:0, done:false,
@@ -44,4 +45,9 @@ export function advance(s:State, move:Move):State {
       done:s.compared && solved.length===2};
   }
   return s;
+}
+
+export function industryMatch(land:boolean, work:boolean, area:IndustryId, selection:IndustryId){
+  if(!land || !work) return "hidden";
+  return area===selection ? "found" : "retry";
 }

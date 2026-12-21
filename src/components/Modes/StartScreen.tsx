@@ -1,3 +1,5 @@
+import { IndustryStage } from "./IndustryStage";
+import { earn } from "../../utils/treasureProgress";
 import treasure from "../../data/treasureArt.json";
 import { TreasureStage } from "./TreasureStage";
 import { stageRequest } from "../../utils/startScreen";
@@ -87,6 +89,7 @@ export function StartScreen({onMore,onTeacher,onResume,onPuzzle}:Props) {
     if(index===0 && readStoredValue(ONBOARDING_SEEN_KEY)!=="1") writeStoredValue(ONBOARDING_SEEN_KEY,"1");
     setArrow(undefined);
     setHint(undefined);
+    if(index===1) earn(1);
     setPlaced(true);
     setSelected(false);
     if(sound) playTone("correct",true);
@@ -138,7 +141,7 @@ export function StartScreen({onMore,onTeacher,onResume,onPuzzle}:Props) {
       }}>音 <span aria-hidden="true">{sound?"ON":"OFF"}</span></button>
       <button onClick={onTeacher}>先生・保護者</button>
     </header>
-    {entry!==1?<TreasureStage key={entry} entry={entry} onNext={setEntry} onPuzzle={onPuzzle}/>:<div className="first-stage">
+    {entry===5?<IndustryStage onPuzzle={onPuzzle}/>:entry!==1?<TreasureStage key={entry} entry={entry} onNext={setEntry} onPuzzle={onPuzzle}/>:<div className="first-stage">
       <div className="start-copy"><h1>地図をよむと、<br/>見えないけしきが見えてくる。</h1></div>
       {!placed && <section className="piece-dock">
         {resume && <button className="continue-play" onClick={onResume}>つづきから</button>}

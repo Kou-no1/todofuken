@@ -1,3 +1,4 @@
+import { earn } from "../../utils/treasureProgress";
 import { useEffect, useLayoutEffect, useReducer, useRef, useState } from "react";
 import treasure from "../../data/treasureArt.json";
 import { mediaFor, mediaUrl } from "../../data/journeyMedia";
@@ -53,6 +54,7 @@ export function TreasureStage({entry,onNext,onPuzzle}:{entry:number;onNext:(stag
   const title=useRef<HTMLHeadingElement>(null);
   const next=useRef<HTMLButtonElement>(null);
   const {stage,step,position,scale,done}=s;
+  useEffect(()=>{ if(done) earn(stage); },[done,stage]);
   const words=script[stage];
   const dist=meters(scale,1);
   const reveal=(stage===2&&step>=3)||(stage===3&&step>=1)||(stage===4&&s.compared);
@@ -122,8 +124,9 @@ export function TreasureStage({entry,onNext,onPuzzle}:{entry:number;onNext:(stag
         <h3>わかった！</h3><p>{words.meaning}</p>
         <details><summary aria-label="理由">？</summary>{words.why.map(v=><p key={v}>{v}</p>)}</details>
         <p>{words.outside}</p>
-        <button className="continue-play" ref={next} onClick={()=>stage===4?onPuzzle():onNext(stage+1)}>
-          {stage===4?"全国パズル":memo[stage===2?3:4]+" →"}</button>
+        <div className="stage-exits"><button className="continue-play" ref={next} onClick={()=>onNext(stage+1)}>
+          {stage===4?"地形と産業 →":memo[stage===2?3:4]+" →"}</button>
+        {stage===4&&<button onClick={onPuzzle}>全国パズル</button>}</div>
       </article>}
     </div>
   </section>;
