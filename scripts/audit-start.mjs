@@ -28,6 +28,8 @@ try {
   await piece.waitFor();
   await page.evaluate(()=>document.fonts.ready);
   assert.equal(await page.locator(".first-bar button").count(),3);
+  const styles = await page.locator(".play-levels button").evaluateAll(buttons=>buttons.map(b=>{const s=getComputedStyle(b);return [s.backgroundColor,s.color,s.borderColor].join("|")}));
+  assert.equal(new Set(styles).size,1);
   assert.equal(await page.locator(".onboarding-card,.curriculum-navigator,.atlas-guide").count(),0);
   assert.equal(await page.locator(".continue-play").count(),Number(old));
   assert.equal(await page.locator(".piece-dock button").first().innerText(),old?"つづきから":"北海道");
@@ -43,8 +45,8 @@ try {
   assert.ok(metric.fits&&metric.screens===1,JSON.stringify({width,height,old,metric}));
   const question="はめた土地から、何が出てくる？";
   const choices=["名前だけ","山や川・産業の絵","何も出ない"];
-  assert.equal(metric.controls,old?6:8);
-  assert.equal(metric.chars,48+(width>=1280?5:0)+(old?5:[...question+choices.join("")].length));
+  assert.equal(metric.controls,old?9:11);
+  assert.equal(metric.chars,56+(width>=1280?5:0)+(old?5:[...question+choices.join("")].length));
   assert.equal(await page.locator(".prediction").count(),Number(!old));
   if(!old){
     assert.equal(await page.locator(".prediction p").textContent(),question);
@@ -57,6 +59,11 @@ try {
   if(!old){
     assert.equal(await hand.evaluate(el=>getComputedStyle(el).animationIterationCount),"3");
     await hand.evaluate(el=>{const a=el.getAnimations()[0];a.pause();a.currentTime=500;});
+    assert.ok(await hand.evaluate(el=>{
+      const h=el.getBoundingClientRect(), shape=el.parentElement.querySelector("path").getBoundingClientRect();
+      return h.width===28 && h.height===32 && h.width<=shape.width/2 && h.height<=shape.height/2 &&
+        h.x>shape.x+shape.width/2 && h.y>shape.y+shape.height/2 && getComputedStyle(el).pointerEvents==="none";
+    }), "hand "+width+"x"+height);
   }
   await page.screenshot({path:out+"/"+width+"x"+height+(old?"-saved":"-new")+".png"});
   await page.evaluate(old=>{
@@ -77,6 +84,13 @@ try {
     await page.mouse.move(a.x+a.width/2,a.y+a.height/2);
     await page.mouse.down();
     await page.mouse.move(b.x+b.width/2,b.y+b.height/2,{steps:5});
+    await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+    const error=await page.evaluate(()=>{
+      const a=document.querySelector(".piece-ghost path").getBoundingClientRect();
+      const b=document.querySelector(".islands > path").getBoundingClientRect();
+      return Math.max(...["x","y","width","height"].map(k=>Math.abs(a[k]-b[k])));
+    });
+    assert.ok(error<1,"ghost alignment: "+error);
     await page.mouse.up();
   }
   await page.waitForFunction(()=>window.responseMs!=null,null,{timeout:3000});
@@ -112,6 +126,27 @@ try {
   }
   await page.close();
  }
+ // Real touch events at double pixel density. The production ghost sits 100 CSS px above the finger.
+ const touch=await browser.newPage({viewport:{width:390,height:664},deviceScaleFactor:2,hasTouch:true,reducedMotion:"reduce"});
+ touch.on("pageerror",e=>errors.push(e.message));
+ await touch.goto(base);
+ const session=await touch.context().newCDPSession(touch);
+ const send=(type,x,y)=>session.send("Input.dispatchTouchEvent",{type,touchPoints:type==="touchEnd"?[]:[{x,y,id:1}]});
+ for(let i=0;i<2;i++){
+   const a=await touch.locator(".first-piece").boundingBox(), b=await touch.locator(".first-target").boundingBox();
+   await send("touchStart",a.x+a.width/2,a.y+a.height/2);
+   await send("touchMove",b.x+b.width/2+9,b.y+b.height/2+100);
+   await touch.waitForFunction(()=>{
+     const ghost=document.querySelector(".piece-ghost path"), goal=document.querySelector(".islands > path");
+     const a=ghost.getBoundingClientRect(), b=goal.getBoundingClientRect();
+     return ghost.parentElement.getAttribute("visibility")==="visible" &&
+       ["x","y","width","height"].every(k=>Math.abs(a[k]-b[k])<1);
+   },null,{timeout:3000});
+   await send("touchEnd");
+   await touch.locator(".revealed").waitFor();
+   if(i===0)await touch.locator(".continue-play").click();
+ }
+ await touch.close();
  // Exercise all octants independently of the implementation on an unseen, reduced-motion device.
  const retry=await browser.newPage({viewport:{width:390,height:844},reducedMotion:"reduce"});
  retry.on("pageerror",e=>errors.push(e.message));
@@ -172,14 +207,66 @@ try {
  await page.locator(".curriculum-free").click();
  assert.equal(await page.evaluate(()=>document.activeElement.id),"flagship-explore-title");
  await page.locator(".atlas-adult-entry").click();
- await page.locator(".start-settings button").last().click();
+ const levelKey="pref-puzzle:start-level:v1";
+ const options=page.locator(".start-settings [role=group] button");
+ assert.deepEqual(await options.allTextContents(),["見習い","一人前","名人"]);
+ await options.last().click();
+ assert.equal(await page.evaluate(k=>localStorage.getItem(k),levelKey),"master");
+ await page.locator(".start-settings > button").last().click();
  assert.equal(await page.evaluate(k=>localStorage.getItem(k),setting),"home");
  await page.reload();await page.locator(".flagship-home").waitFor();
- const buttons=page.locator(".flagship-home .start-settings button");
+ const buttons=page.locator(".flagship-home .start-settings > button");
  assert.equal(await buttons.last().getAttribute("aria-pressed"),"true");
  await buttons.first().click();
  assert.equal(await page.evaluate(k=>localStorage.getItem(k),setting),"puzzle");
- await buttons.last().click();
+ assert.equal(await options.last().getAttribute("aria-pressed"),"true");
+ await page.evaluate(()=>{for(const [mode,seconds] of [["prefecture-national",120],["prefecture-national-master",45]]) localStorage.setItem("pref-puzzle:best:"+mode,JSON.stringify({mode,bestTimeSeconds:seconds,bestMistakes:0,achievedAt:"2026-12-10T00:00:00Z"}))});
+ await page.reload();
+ await page.locator(".puzzle-piece:not([disabled])").first().waitFor();
+ assert.match(await page.locator(".status-message").innerText(),/ピースを持つと、名前が出ます/);
+ assert.match(await page.locator(".status-message").innerText(),/全国 ハードモード（名人）/);
+ assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem("pref-puzzle:last-puzzle:v1")).playMode),"master");
+ assert.equal(await page.locator('[aria-label="タイムアタック"] strong').last().innerText(),"0:45");
+ assert.equal(await page.locator(".hint-panel").count(),0);
+ const view=await page.locator(".japan-map").getAttribute("viewBox");
+ await page.locator(".puzzle-piece").first().dispatchEvent("pointerdown",{pointerId:7,button:0,isPrimary:true,bubbles:true,pointerType:"mouse"});
+ await page.locator(".drag-layer").waitFor();
+ assert.doesNotMatch(await page.locator(".status-message").innerText(),/地方|ヒント|県庁/);
+ assert.equal(await page.locator(".japan-map").getAttribute("viewBox"),view);
+ await page.goto(base+"?stage=1");
+ await page.locator(".first-piece").focus();
+ await page.keyboard.press("Space");await page.keyboard.press("Escape");
+ assert.equal(await page.locator(".first-piece").getAttribute("aria-pressed"),"false");
+ for(const [i,title] of ["覚えるモード（見習い）","カラーモード（一人前）","ハードモード（名人）"].entries()){
+   await page.goto(base+"?stage=1");
+   await page.locator(".play-levels button").nth(i).click();
+   await page.locator(".status-message").waitFor();
+   assert.ok((await page.locator(".status-message").innerText()).includes(title));
+   assert.equal(await page.evaluate(k=>localStorage.getItem(k),levelKey),"master");
+ }
+ await page.goto(base+"?stage=1");
+ await page.locator(".continue-play").click();
+ await page.locator(".status-message").waitFor();
+ assert.match(await page.locator(".status-message").innerText(),/（名人）/);
+ await page.goto(base+"?stage=1");
+ await page.locator(".start-more").click();
+ const skip=page.getByText("スキップ",{exact:true});
+ await page.locator(".flagship-home").waitFor();
+ if(await skip.isVisible()) await skip.click();
+ const hardCard=page.locator(".mode-card").filter({hasText:"全国47ピース"});
+ assert.match(await hardCard.innerText(),/2:00/);
+ assert.doesNotMatch(await hardCard.innerText(),/0:45/);
+ assert.equal(await page.locator(".master-best").innerText(),"名人 ベスト 0:45");
+ assert.match(await page.locator(".start-settings").innerText(),/次からは最初の画面をとばして/);
+ await options.nth(1).click();
+ await hardCard.click();
+ await page.locator(".hint-panel").waitFor();
+ assert.equal(await page.locator('[aria-label="タイムアタック"] strong').last().innerText(),"2:00");
+ assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem("pref-puzzle:last-puzzle:v1")).playMode),"time-attack");
+ await page.goto(base);
+ await page.locator(".status-message").waitFor();
+ assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem("pref-puzzle:last-puzzle:v1")).playMode),"time-attack-color");
+ assert.match(await page.locator(".status-message").innerText(),/カラーモード/);
  await page.goto(base+"?stage=4");await page.locator("[data-hunt='4']").waitFor();
  assert.equal(new URL(page.url()).searchParams.get("stage"),"4");
  console.log("Curriculum 5/17, paper and free focus, entry priority OK");

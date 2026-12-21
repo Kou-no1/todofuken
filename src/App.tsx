@@ -1,5 +1,5 @@
 import { StartScreen } from "./components/Modes/StartScreen";
-import { initialScreen } from "./utils/startScreen";
+import { bootGame } from "./utils/startScreen";
 import { rememberPuzzle, lastPuzzle } from "./utils/lastPuzzle";
 import { useState, useLayoutEffect, useRef } from "react";
 import { AppShell } from "./components/Layout/AppShell";
@@ -16,7 +16,11 @@ import { createDailyChallenge, createReviewChallenge } from "./utils/learningPro
 type Screen = "start" | "home" | "region-puzzle-select" | "region-quiz-select" | "prefecture-puzzle" | "capital-quiz" | "handwriting" | "atlas" | "atlas-guide";
 
 export function App() {
-  const [screen, setScreen] = useState<Screen>(initialScreen);
+  const [boot] = useState(bootGame);
+  useLayoutEffect(() => {
+    if (boot.screen === "prefecture-puzzle") rememberPuzzle(boot.mode);
+  }, [boot]);
+  const [screen, setScreen] = useState<Screen>(boot.screen);
   const [selection,onSelect] = useState({stageId:"grade4",unitId:""});
   const [returnToGuide,setReturnToGuide] = useState(false);
   const [guideOrigin,setGuideOrigin] = useState<"start"|"home">("home");
@@ -31,7 +35,7 @@ export function App() {
   }, [screen]);
   const [atlasView,setAtlasView] = useState<AtlasView>("atlas");
   const [selectedRegionId, setSelectedRegionId] = useState<string | undefined>(undefined);
-  const [puzzlePlayMode, setPuzzlePlayMode] = useState<PuzzlePlayMode>("time-attack");
+  const [puzzlePlayMode, setPuzzlePlayMode] = useState<PuzzlePlayMode>(boot.screen==="prefecture-puzzle" ? boot.mode : "time-attack");
   const [capitalQuizVariant, setCapitalQuizVariant] = useState<CapitalQuizVariant>("standard");
   const [puzzleChallenge, setPuzzleChallenge] = useState<PuzzleChallenge | undefined>();
 
@@ -98,7 +102,7 @@ export function App() {
           else if (last) startNationalPuzzle(last.playMode);
           else {setAtlasView("learning"); setScreen("atlas");}
         }}
-        onPuzzle={() => startNationalPuzzle("learn")}
+        onPuzzle={(mode="learn") => startNationalPuzzle(mode)}
       />}
       {screen === "home" ? (
         <ModeSelect

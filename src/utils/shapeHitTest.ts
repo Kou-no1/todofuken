@@ -246,7 +246,7 @@ function getInternalAnchorPoints(prefecture: Prefecture, path: SVGPathElement): 
   return (internalPoints.length > 0 ? internalPoints : [prefecture.centroid]).slice(0, MAX_INTERNAL_ANCHORS);
 }
 
-function isClientPointInPath(path: SVGPathElement, clientPoint: Point): boolean {
+export function isClientPointInPath(path: SVGPathElement, clientPoint: Point): boolean {
   const matrix = path.getScreenCTM();
   if (!matrix || typeof path.isPointInFill !== "function") {
     return false;
