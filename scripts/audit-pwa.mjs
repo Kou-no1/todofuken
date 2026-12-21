@@ -43,6 +43,7 @@ try {
   assert.ok(cached.some(url => /assets\/.*\.css$/.test(url)));
   assert.ok(cached.some(url => /assets\/.*\.woff2$/.test(url)));
   assert.deepEqual(cached.filter(url=>/\.(webm|mp4)$/.test(url)),["http://127.0.0.1:4175/todofuken/docs/play-guide.mp4"]);
+  assert.equal(cached.filter(url=>url.includes("/assets/images/modes/")).length,15);
   const scenes = cached.filter(url=>url.includes("/atlas-art/treasure-"));
   assert.equal(scenes.length,2);
   for (const id of ["hokkaido","gunma"]) assert.ok(scenes.some(url=>url.includes("treasure-"+id+"-detail-")));
@@ -71,6 +72,10 @@ try {
   await offline.goto("http://127.0.0.1:4175/todofuken/?offline-test=1");
     await dismissOnboarding(offline);
   await offline.waitForSelector(".mode-card");
+  const paintings = offline.locator(".flagship-destinations img, .flagship-secondary img");
+  assert.equal(await paintings.count(),15);
+  await paintings.evaluateAll(images=>Promise.all(images.map(img=>img.decode())));
+  console.log("All 15 mode illustrations decoded offline");
   assert.equal(await offline.locator(".mode-card").count(), 6);
   await offline.locator("button.play-guide").first().click();
   const guide = offline.locator(".play-dialog video");

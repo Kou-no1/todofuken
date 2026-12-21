@@ -1,13 +1,28 @@
 // Replaced with the current build's files by scripts/build-pwa.mjs.
-const CACHE_NAME = "todofuken-pwa-1adc165c02f12c48";
+const CACHE_NAME = "todofuken-pwa-3509c9f1f358220b";
 const APP_ENTRY = "./docs/index.html";
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",
   "./docs/index.html",
   "./docs/assets/handwriting-guide-BrHsozLV.woff2",
-  "./docs/assets/index-CgbtzGqs.js",
-  "./docs/assets/index-ChXLpCYx.css",
+  "./docs/assets/images/modes/mode_atlas.webp",
+  "./docs/assets/images/modes/mode_gallery.webp",
+  "./docs/assets/images/modes/mode_journey.webp",
+  "./docs/assets/images/modes/mode_production.webp",
+  "./docs/assets/images/modes/mode_puzzle.webp",
+  "./docs/assets/images/modes/mode_test.webp",
+  "./docs/assets/images/modes/sub_agriculture.webp",
+  "./docs/assets/images/modes/sub_capital.webp",
+  "./docs/assets/images/modes/sub_landmarks.webp",
+  "./docs/assets/images/modes/sub_layers.webp",
+  "./docs/assets/images/modes/sub_mission.webp",
+  "./docs/assets/images/modes/sub_records.webp",
+  "./docs/assets/images/modes/sub_song.webp",
+  "./docs/assets/images/modes/sub_terrain.webp",
+  "./docs/assets/images/modes/sub_themes.webp",
+  "./docs/assets/index-BJgZgr-B.css",
+  "./docs/assets/index-DZHoqOff.js",
   "./docs/atlas-art/treasure-gunma-detail-f643501b0719.webp",
   "./docs/atlas-art/treasure-hokkaido-detail-effee1d54c0b.webp",
   "./docs/icons/apple-touch-icon.png",
