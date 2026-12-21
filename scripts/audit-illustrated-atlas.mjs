@@ -13,7 +13,10 @@ try{for(const [width,height] of [[320,640],[375,667],[390,844],[768,1024],[1440,
   const result=await page.evaluate(async v=>{const image=new Image();image.src=new URL(v.path,document.baseURI).href;await image.decode();return [image.naturalWidth,image.naturalHeight]},v);
   assert.deepEqual(result,[v.width,v.height]);
  }
- assert.equal(await page.locator(".destination-production img").count(),2);
+ const production = page.locator(".destination-production img");
+ assert.equal(await production.count(),1);
+ assert.match(await production.getAttribute("src"),/assets\/images\/modes\/mode_production\.webp$/);
+ assert.deepEqual(await production.evaluate(async img=>{await img.decode();return [img.naturalWidth,img.naturalHeight]}),[182,182]);
  await page.locator('[data-view="production"]').click();
  assert.equal(await page.locator(".specialty-product-card").count(),47);
  await page.locator("#specialty-search").fill("夕張");
