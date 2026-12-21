@@ -2,7 +2,6 @@
 .industry h2,.industry h3,.industry p,.industry-card{margin:0;line-height:1.4}
 .industry-board,.industry-actions,.industry-guess{display:grid;gap:12px;justify-items:center;min-width:0}
 .industry-map{width:100%;height:clamp(220px,40dvh,390px);background:linear-gradient(140deg,#e4f7f9,#addde9);border:5px solid white;border-radius:22px;box-shadow:0 5px 0 #52949c44}
-.industry-glow{filter:drop-shadow(0 0 2px #ffed81)}
 .layer-toggles,.industry-products,.industry-wins,.industry-album>div{display:flex;gap:8px;justify-content:center;width:100%}
 .first-map .industry button{padding:5px 8px;font-weight:700}
 .industry-actions>strong{background:#ffea99;border-radius:16px;padding:9px 15px}

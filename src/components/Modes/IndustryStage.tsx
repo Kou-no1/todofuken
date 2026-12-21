@@ -45,7 +45,10 @@ function MapLayers({index,land,work}:{index:number;land:boolean;work:boolean}){
         </g>}
       </g>
     </g>
-    {land&&work&&<circle className="industry-glow" cx={x} cy={y} r={r} fill="none" stroke="#ffab0a" strokeWidth={r/5}/>}
+    {land&&work&&<g className="industry-glow" fill="none">
+      <circle cx={x} cy={y} r={r} stroke="#fff2a0" strokeWidth={r/2} opacity=".75"/>
+      <circle cx={x} cy={y} r={r} stroke="#ffab0a" strokeWidth={r/5}/>
+    </g>}
   </svg>;
 }
 

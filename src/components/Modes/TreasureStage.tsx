@@ -10,8 +10,13 @@ import "../../styles/treasure.css";
 function StopPicture({index,visible}:{index:number;visible:boolean}){
   const art=mediaFor(treasure.stops[index]);
   const [failed,setFailed]=useState(false);
+  const picture=useRef<HTMLImageElement>(null);
+  useEffect(()=>{
+    // Decode while the sign is visible. Keep the same image node on arrival.
+    picture.current?.decode().catch(()=>{ /* onError renders the stop name */ });
+  },[index]);
   if(!art||art.status!=="approved"||failed)return visible?<span>{stops[index].name}</span>:null;
-  return <img hidden={!visible} src={mediaUrl(art.detail.path)} alt={art.alt} onError={()=>setFailed(true)}/>;
+  return <img ref={picture} decoding="async" hidden={!visible} src={mediaUrl(art.detail.path)} alt={art.alt} onError={()=>setFailed(true)}/>;
 }
 
 function Sign({index}:{index:number}){
@@ -83,9 +88,11 @@ export function TreasureStage({entry,onNext,onPuzzle}:{entry:number;onNext:(stag
         <Terrain trail={trail} glow={stage===2?stops[step]:undefined}/>
         <span className="north" key={s.attempt} data-wrong={!!s.hint}>N</span>
         <span className="station" style={grid(station[stage])}>駅</span>
-        {stage===2&&stops.map((v,i)=>i<step?
-          <span key={i} style={grid(v)} className="visited"><StopPicture index={i} visible/></span>:
-          <button key={i} style={grid(v)} aria-label={v.name} data-stop={i} onClick={()=>move({stop:i})}><Sign index={i}/><StopPicture index={i} visible={false}/></button>)}
+        {stage===2&&stops.map((v,i)=>
+          <span key={i} style={grid(v)} className={i<step?"visited":"stop-sign"}>
+            <StopPicture index={i} visible={i<step}/>
+            {i>=step&&<button aria-label={v.name} data-stop={i} onClick={()=>move({stop:i})}><Sign index={i}/></button>}
+          </span>)}
         {stage===3&&<>
           {trail.slice(1).map((p,i)=><span className="tracks" key={i} style={grid(p)}>👣</span>)}
           {!done&&compass.filter(d=>step||!d.dx||!d.dy).map(d=>
