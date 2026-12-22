@@ -1,6 +1,6 @@
 import {describe,it,expect} from "vitest";
 import {detectSavedLearning} from "../utils/learningBackup";
-import {directionToTarget, parseStartOption, stageRequest, START_KEY} from "../utils/startScreen";
+import {directionToTarget, parseStartOption, stageRequest, LEVEL_KEY, START_KEY} from "../utils/startScreen";
 
 function fixture(records:Record<string,string>) {
   return {length:Object.keys(records).length, key:(i:number)=>Object.keys(records)[i],
@@ -13,7 +13,7 @@ describe("entry",()=>{
   });
   it("never treats settings, invalid or empty records as learning",()=>{
     expect(detectSavedLearning(fixture({
-      [START_KEY]:"パズル","todofuken:onboarding:v1:seen":"1","pref-puzzle:settings:sound":"on",
+      [LEVEL_KEY]:"time-attack",[START_KEY]:"パズル","todofuken:onboarding:v1:seen":"1","pref-puzzle:settings:sound":"on",
       "pref-puzzle:atlas:v1":"{","pref-puzzle:landmarks:v1":'{"schemaVersion":2,"completed":["old-id"]}',
       "pref-puzzle:learning:v1":"{}","pref-puzzle:best:prefecture-region:unknown":'{"mode":"prefecture-region","regionId":"unknown","bestTimeSeconds":4,"bestMistakes":0,"achievedAt":"2026-01-01"}',
       "pref-puzzle:feature-map:v1":'{"schemaVersion":1,"solved":[]}'

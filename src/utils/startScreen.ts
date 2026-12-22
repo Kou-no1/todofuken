@@ -29,3 +29,23 @@ export function stageRequest(search: string) {
 export function initialScreen(): "start" | "home" {
   return stageRequest(location.search) || startSetting() === "puzzle" ? "start" : "home";
 }
+
+// A device preference, like START_KEY. It is not a learning record.
+export const LEVEL_KEY = "pref-puzzle:start-level:v1";
+export const levels = [
+  {mode:"learn", label:"見習い"},
+  {mode:"time-attack-color", label:"一人前"},
+  {mode:"master", label:"名人"},
+] as const;
+export type StartLevel = typeof levels[number]["mode"];
+export function startLevel(): StartLevel {
+  const saved = readStoredValue(LEVEL_KEY);
+  if (saved === "time-attack") return "master"; // PR #12 の旧設定
+  return levels.find(level=>level.mode===saved)?.mode ?? "learn";
+}
+
+export function bootGame(){
+  const screen = initialScreen();
+  const mode = screen==="start" && !stageRequest(location.search) ? startLevel() : "learn";
+  return {screen:mode==="learn" ? screen : "prefecture-puzzle", mode} as const;
+}

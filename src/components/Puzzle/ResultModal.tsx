@@ -34,7 +34,7 @@ export function ResultModal({ result, totalCount, onRetry, onNextRegion, onNatio
   useDialogFocus(dialogRef);
   const title = getTimeTitle(result.clearTimeSeconds);
   const nextGap = getNextTitleGap(result.clearTimeSeconds);
-  const showTimeTitle = result.mode === "prefecture-national";
+  const showTimeTitle = (result.mode === "prefecture-national" || result.mode === "prefecture-national-master");
   const resultMessage = getResultMessage(result, showTimeTitle, title);
   const titleProgressMessage = nextGap.isTopTitle
     ? "さいじょういしょうごう たっせい！"

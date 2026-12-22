@@ -6,10 +6,17 @@ import { openBrowser, dismissOnboarding } from "./browser-helpers.mjs";
 
 const root = process.cwd();
 const types = { ".mp4":"video/mp4", ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".png": "image/png", ".webmanifest": "application/manifest+json" };
+let seedOldEntry = true;
 const server = http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url, "http://127.0.0.1:4175");
     if (!url.pathname.startsWith("/todofuken/")) { res.writeHead(404).end(); return; }
+    if (seedOldEntry && url.pathname === "/todofuken/docs/index.html" && url.search === "?v=latest") {
+      seedOldEntry = false;
+      res.writeHead(200, { "Content-Type": "text/html", "Cache-Control": "public, max-age=600" });
+      res.end("<!doctype html><title>previous release</title>");
+      return;
+    }
     const relative = decodeURIComponent(url.pathname.slice("/todofuken/".length)) || "index.html";
     const filename = path.resolve(root, relative);
     if (!filename.startsWith(root + path.sep)) { res.writeHead(403).end(); return; }
@@ -23,6 +30,9 @@ const browser = await openBrowser();
 try {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
   const page = await context.newPage();
+  // Keep a previous release in the HTTP cache across worker activation.
+  await page.goto("http://127.0.0.1:4175/todofuken/docs/index.html?v=latest");
+  assert.equal(await page.title(), "previous release");
   await page.goto("http://127.0.0.1:4175/todofuken/docs/index.html");
   await dismissOnboarding(page);
   await page.evaluate(() => navigator.serviceWorker.ready);
@@ -60,6 +70,11 @@ try {
     await entry.close();
   }
   await context.setOffline(true);
+  const reopened = await context.newPage();
+  await reopened.goto("http://127.0.0.1:4175/todofuken/docs/index.html?v=latest");
+  assert.notEqual(await reopened.title(), "previous release");
+  await reopened.locator(".first-piece").waitFor();
+  await reopened.close();
   const stops = await context.newPage();
   await stops.goto("http://127.0.0.1:4175/todofuken/?stage=2");
   for(let i=0;i<4;i++) await stops.locator('[data-stop="'+i+'"]').click();

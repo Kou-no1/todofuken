@@ -47,7 +47,8 @@ self.addEventListener("fetch", (event) => {
       if (cached) return cached;
     }
     try {
-      const response = await fetch(request);
+      // Avoid returning old HTTP-cached HTML with the new worker’s assets.
+      const response = isNavigation ? await fetch(request, { cache: "no-store" }) : await fetch(request);
       if (response.ok && response.status !== 206) event.waitUntil(cache.put(request, response.clone()));
       return response;
     } catch (error) {

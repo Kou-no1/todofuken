@@ -1,5 +1,5 @@
 // Replaced with the current build's files by scripts/build-pwa.mjs.
-const CACHE_NAME = "todofuken-pwa-097241f488c9a5d1";
+const CACHE_NAME = "todofuken-pwa-5dc734cf261e9bce";
 const APP_ENTRY = "./docs/index.html";
 const PRECACHE_ASSETS = [
   "./",
@@ -21,8 +21,8 @@ const PRECACHE_ASSETS = [
   "./docs/assets/images/modes/sub_song.webp",
   "./docs/assets/images/modes/sub_terrain.webp",
   "./docs/assets/images/modes/sub_themes.webp",
-  "./docs/assets/index-C6feIDa4.js",
-  "./docs/assets/index-GMJdB1Kf.css",
+  "./docs/assets/index-BIMpjIoI.js",
+  "./docs/assets/index-CrjGOara.css",
   "./docs/atlas-art/treasure-gunma-detail-f643501b0719.webp",
   "./docs/atlas-art/treasure-hokkaido-detail-effee1d54c0b.webp",
   "./docs/icons/apple-touch-icon.png",
@@ -80,7 +80,8 @@ self.addEventListener("fetch", (event) => {
       if (cached) return cached;
     }
     try {
-      const response = await fetch(request);
+      // Avoid returning old HTTP-cached HTML with the new worker’s assets.
+      const response = isNavigation ? await fetch(request, { cache: "no-store" }) : await fetch(request);
       if (response.ok && response.status !== 206) event.waitUntil(cache.put(request, response.clone()));
       return response;
     } catch (error) {

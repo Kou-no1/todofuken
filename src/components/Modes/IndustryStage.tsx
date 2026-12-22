@@ -109,7 +109,7 @@ export function IndustryStage({onPuzzle}:{onPuzzle:()=>void}){
         <h3>わかった！</h3><p>{words.meaning}</p>
         <details><summary aria-label="理由">？</summary>{words.why.map(v=><p key={v}>{v}</p>)}</details>
         <p>{words.outside}</p>
-        <button ref={next} className="continue-play" onClick={onPuzzle}>全国パズル</button>
+        <button ref={next} className="continue-play" onClick={()=>onPuzzle()}>全国パズル</button>
       </article>}
     </div>
   </section>;

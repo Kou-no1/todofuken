@@ -211,6 +211,54 @@ try {
   await p.close();
  }
  await fs.writeFile(out+"/measurements.json",JSON.stringify(records,null,2));
+ // Exercise both exits and the actual resume button, including a skipped stage.
+ const entry = await browser.newPage({viewport:{width:390,height:664},reducedMotion:"reduce"});
+ entry.setDefaultTimeout(6000);
+ entry.on("pageerror",e=>errors.push(e.message));
+ entry.on("console",m=>{if(m.type()==="error") errors.push(m.text())});
+ const key = "pref-puzzle:treasure:v1";
+ const last = "pref-puzzle:last-puzzle:v1";
+ const saved = cleared=>JSON.stringify({schemaVersion:1,cards:[],cleared});
+ await entry.goto(base);
+ async function resume(raw, mode) {
+   await entry.evaluate(({key,last,raw,mode})=>{
+     localStorage.setItem(key,raw);
+     if(mode) localStorage.setItem(last,JSON.stringify({playMode:mode}));
+     else localStorage.removeItem(last);
+   },{key,last,raw,mode});
+   await entry.reload();
+   await entry.getByRole("button",{name:"つづきから",exact:true}).click();
+   assert.equal(await entry.evaluate(k=>localStorage.getItem(k),key),raw);
+ }
+ async function checkPuzzle(mode) {
+   await entry.locator(".puzzle-piece").first().waitFor();
+   assert.equal(await entry.locator(".puzzle-piece").count(),47);
+   assert.deepEqual(await entry.evaluate(k=>JSON.parse(localStorage.getItem(k)),last),{playMode:mode});
+ }
+ for(const [cleared,n] of [[[1],2],[[1,2,3,4],5],[[5],5]]){
+   await resume(saved(cleared));
+   await entry.locator('[data-hunt="'+n+'"]').waitFor();
+ }
+ for(const area of ["hokkaido","gunma"]){
+   for(const b of await entry.locator(".layer-toggles button").all()) await b.click();
+   await entry.locator('[data-product="'+area+'"]').click();
+   if(area==="hokkaido") await entry.locator(".industry .continue-play").click();
+ }
+ await entry.getByRole("button",{name:"全国パズル",exact:true}).click();
+ await checkPuzzle("learn");
+ await resume(saved([1]),"master");
+ await checkPuzzle("master");
+ await entry.evaluate(({key,last})=>{
+   localStorage.removeItem(last);
+   localStorage.setItem(key,"{broken");
+ },{key,last});
+ await entry.goto(base+"?stage=4");
+ for(const q of ['[data-cm="2"]','[data-scale="50000"]','[data-cm="1"]']) await entry.locator(q).click();
+ await entry.getByRole("button",{name:"全国パズル",exact:true}).click();
+ await checkPuzzle("learn");
+ assert.equal(await entry.evaluate(k=>localStorage.getItem(k),key),"{broken");
+ await entry.close();
+ console.log("Stage 4/5 exits, resume priority and damaged records passed");
  const p=await browser.newPage({viewport:{width:390,height:664},permissions:["clipboard-write","clipboard-read"]});
  p.setDefaultTimeout(5000);
  p.on("pageerror",e=>errors.push(e.message));

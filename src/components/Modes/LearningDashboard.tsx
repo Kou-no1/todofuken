@@ -32,6 +32,8 @@ export function LearningDashboard({onNavigate,onHome}:{onNavigate:(view:AtlasVie
  const visited=new Set(atlas.visited);
  const review=getReviewPrefectureIds(puzzle);
  const best=loadBestTime("prefecture-national");
+ const masterBest=loadBestTime("prefecture-national-master");
+ const learnBest=loadBestTime("prefecture-learn-national");
  const colorBest=loadBestTime("prefecture-national-color");
  return <section className="atlas-panel learning-dashboard" aria-label="学習のきろく">
   <div className="learning-dashboard-hero"><p className="atlas-kicker">MY GEOGRAPHY JOURNAL</p><h2>学習のきろく</h2><p>これまで取り組んだことを振り返って、次の学びを選ぼう。速さや数だけで、できる・できないを決めるものではありません。</p></div>
@@ -67,7 +69,13 @@ export function LearningDashboard({onNavigate,onHome}:{onNavigate:(view:AtlasVie
   <button type="button" className="atlas-primary" onClick={()=>onNavigate("geography-test")}>総合地理テストを開く →</button>
   <h3>地形・工業地域の記録</h3><div className="learning-overview">{mapFeatureKinds.map(k=>{const pool=mapFeatures.filter(x=>x.kind===k.id);return <Meter key={k.id} label={k.label} value={pool.filter(x=>features.solved.includes(x.id)).length} total={pool.length}/>;})}</div>
   <Album/>
-  <h3>全国パズルのベスト</h3><div className="learning-best"><div><span>ハードモード</span><strong>{best?formatClock(best.bestTimeSeconds):"まだ記録なし"}</strong></div><div><span>カラーモード</span><strong>{colorBest?formatClock(colorBest.bestTimeSeconds):"まだ記録なし"}</strong></div></div>
+  <h3>全国パズルのベスト</h3>
+  <div className="learning-best">
+   <div><span>ハードモード</span><strong>{best?formatClock(best.bestTimeSeconds):"まだ記録なし"}</strong></div>
+   <div><span>カラーモード</span><strong>{colorBest?formatClock(colorBest.bestTimeSeconds):"まだ記録なし"}</strong></div>
+   <div><span>覚えるモード</span><strong>{learnBest?formatClock(learnBest.bestTimeSeconds):"まだ記録なし"}</strong></div>
+   {masterBest&&<div><span>名人</span><strong>{formatClock(masterBest.bestTimeSeconds)}</strong></div>}
+  </div>
   <p className="atlas-caption">この画面は保存された記録だけを集計しています。端末の記録を持ち運ぶときは、保護者・先生向けの一括バックアップを使ってください。</p><button type="button" className="learning-guide-link" onClick={()=>onNavigate("guide")}>保護者・先生へ：学習記録の保存</button>
  </section>;
 }

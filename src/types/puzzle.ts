@@ -43,6 +43,7 @@ export type TimeTitle = {
 
 export type GameMode =
   | "prefecture-national"
+  | "prefecture-national-master"
   | "prefecture-national-color"
   | "prefecture-region"
   | "prefecture-learn-national"
@@ -54,7 +55,7 @@ export type GameMode =
   | "capital-label"
   | "capital-pin";
 
-export type PuzzlePlayMode = "learn" | "time-attack" | "time-attack-color";
+export type PuzzlePlayMode = "master" | "learn" | "time-attack" | "time-attack-color";
 
 export type PuzzleChallenge =
   | { kind: "daily"; dateKey: string; prefectureIds: string[] }

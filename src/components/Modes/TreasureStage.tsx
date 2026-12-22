@@ -133,7 +133,7 @@ export function TreasureStage({entry,onNext,onPuzzle}:{entry:number;onNext:(stag
         <p>{words.outside}</p>
         <div className="stage-exits"><button className="continue-play" ref={next} onClick={()=>onNext(stage+1)}>
           {stage===4?"地形と産業 →":memo[stage===2?3:4]+" →"}</button>
-        {stage===4&&<button onClick={onPuzzle}>全国パズル</button>}</div>
+        {stage===4&&<button onClick={()=>onPuzzle()}>全国パズル</button>}</div>
       </article>}
     </div>
   </section>;

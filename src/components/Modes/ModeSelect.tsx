@@ -190,6 +190,7 @@ export function ModeSelect({
   onAdultGuide, onStartScreen
 }: ModeSelectProps) {
   const nationalBest = loadBestTime("prefecture-national");
+  const masterBest = loadBestTime("prefecture-national-master");
   const nationalColorBest = loadBestTime("prefecture-national-color");
   const learnBest = loadBestTime("prefecture-learn-national");
   const quizBest = loadBestTime("capital-quiz");
@@ -421,18 +422,21 @@ export function ModeSelect({
           onLaunchAnimationEnd={finishLaunch}
           onClick={() => startLaunch("national-color-time-attack", onNationalColorTimeAttack)}
         />
-        <ModeCard
-          className="mode-card primary-mode mode-red"
-          emoji="⏱️"
-          label="ハードモード"
-          title="全国47ピース"
-          description="いろわけなしでじぶんのベストにちょうせん"
-          meta={nationalBest ? `ベスト ${formatClock(nationalBest.bestTimeSeconds)}` : "しょうごうあり"}
-          isLaunchLocked={launchingMode !== null}
-          isLaunching={launchingMode === "national-hard-time-attack"}
-          onLaunchAnimationEnd={finishLaunch}
-          onClick={() => startLaunch("national-hard-time-attack", onNationalTimeAttack)}
-        />
+        <div className="national-hard-slot">
+          <ModeCard
+            className="mode-card primary-mode mode-red"
+            emoji="⏱️"
+            label="ハードモード"
+            title="全国47ピース"
+            description="いろわけなしでじぶんのベストにちょうせん"
+            meta={nationalBest ? `ベスト ${formatClock(nationalBest.bestTimeSeconds)}` : "しょうごうあり"}
+            isLaunchLocked={launchingMode !== null}
+            isLaunching={launchingMode === "national-hard-time-attack"}
+            onLaunchAnimationEnd={finishLaunch}
+            onClick={() => startLaunch("national-hard-time-attack", onNationalTimeAttack)}
+          />
+          {masterBest && <p className="master-best">名人 ベスト {formatClock(masterBest.bestTimeSeconds)}</p>}
+        </div>
         <ModeCard
           className="mode-card mode-blue"
           emoji="🚀"

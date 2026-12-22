@@ -78,6 +78,7 @@ function getPuzzleGameMode(playMode: PuzzlePlayMode, regionId?: string): GameMod
     return "prefecture-national-color";
   }
 
+  if (playMode === "master") return "prefecture-national-master";
   return regionId ? "prefecture-region" : "prefecture-national";
 }
 
@@ -85,13 +86,14 @@ function getModeText(playMode: PuzzlePlayMode, regionId?: string) {
   const scope = regionId ? regionById.get(regionId)?.name ?? "地方" : "全国";
 
   if (playMode === "learn") {
-    return `${scope} 覚えるモード`;
+    return regionId ? `${scope} 覚えるモード` : "全国 覚えるモード（見習い）";
   }
 
   if (playMode === "time-attack-color" && !regionId) {
-    return "全国 カラーモード";
+    return "全国 カラーモード（一人前）";
   }
 
+  if (playMode === "master") return "全国 ハードモード（名人）";
   return regionId ? `${scope} タイムアタック` : "全国 ハードモード";
 }
 
@@ -145,7 +147,8 @@ export function PrefecturePuzzleMode({
   const isReview = challenge?.kind === "review";
   const isLearningMode = playMode === "learn";
   const isColorTimeAttack = playMode === "time-attack-color" && !regionId;
-  const showRegionColors = playMode !== "time-attack" || Boolean(regionId);
+  const isMaster = playMode === "master";
+  const showRegionColors = !isMaster && (playMode !== "time-attack" || Boolean(regionId));
   const scopePrefectures = useMemo(() => challenge
     ? [...new Set(challenge.prefectureIds)]
         .map((id) => prefectureById.get(id))
@@ -174,7 +177,7 @@ export function PrefecturePuzzleMode({
   const { bestTime, recordResult } = useBestTime(mode, regionId, dateKey);
   const drag = useDragAndDrop();
   const viewport = useMapViewport(regionId);
-  const puzzle = usePuzzleState(scopeIdList);
+  const puzzle = usePuzzleState(scopeIdList, !isMaster);
   const getPuzzleColor = useCallback(
     (prefecture: Prefecture) => (showRegionColors ? getRegionColor(prefecture.regionId) : neutralPuzzleColor),
     [showRegionColors]
@@ -378,6 +381,10 @@ export function PrefecturePuzzleMode({
       setHintedId(undefined);
       setDropPreviewId(undefined);
 
+      if (isMaster) {
+        puzzle.setFeedback(prefecture.name);
+        return;
+      }
       if (prefecture.id === "okinawa") {
         okinawaRestoreViewBoxRef.current = viewport.viewBox;
         viewport.animateToViewBox(fitToOkinawaMainIsland(), 280);
@@ -396,7 +403,7 @@ export function PrefecturePuzzleMode({
             : `${prefecture.name}は${regionName}にあります。ガイドなしで場所を思い出しましょう。`
       );
     },
-    [drag, isColorTimeAttack, isLearningMode, phase, puzzle, regionId, viewport]
+    [drag, isMaster, isColorTimeAttack, isLearningMode, phase, puzzle, regionId, viewport]
   );
 
   const handleHint = useCallback(() => {
@@ -500,7 +507,7 @@ export function PrefecturePuzzleMode({
           onZoomOut={viewport.zoomOut}
           onFit={handleFit}
         />
-        <HintPanel
+        {!isMaster && <HintPanel
           message={
             isLearningMode
               ? "覚えるモードでは赤いガイドを見ながら練習できます。"
@@ -510,7 +517,7 @@ export function PrefecturePuzzleMode({
           }
           targetName={activePrefecture?.name ?? remainingPrefectures[0]?.name}
           onHint={handleHint}
-        />
+        />}
         {celebration ? (
           <div
             key={celebration.id}
