@@ -11,6 +11,70 @@ const best = "pref-puzzle:best:prefecture-learn-region:kanto";
 const value = JSON.stringify({mode:"prefecture-learn-region", regionId:"kanto", bestTimeSeconds:86,
   bestMistakes:1, achievedAt:"2026-12-10T00:00:00Z"});
 const records = [], errors = [];
+
+async function addResponseDiagnostics(page,initial){
+ await page.addInitScript(data=>{
+  Object.assign(localStorage,data);
+  window.times=[];
+  window.timings=[];
+  window.longTasks=[];
+  if(globalThis.PerformanceObserver?.supportedEntryTypes?.includes("longtask")){
+   const longTaskObserver=new PerformanceObserver(list=>{
+    for(const entry of list.getEntries()) window.longTasks.push({start:entry.startTime,duration:entry.duration});
+   });
+   longTaskObserver.observe({type:"longtask",buffered:true});
+  }
+  const labelFor=button=>{
+   const stage=button.closest("[data-hunt]")?.dataset.hunt;
+   const prefix=stage?"stage"+stage+":":button.closest(".industry")?"stage5:":"";
+   for(const key of ["stop","way","cm","scale","product"]){
+    if(button.dataset[key]) return prefix+key+":"+button.dataset[key];
+   }
+   if(button.classList.contains("continue-play")) return prefix+"continue-play";
+   return prefix+(button.getAttribute("aria-label")||button.textContent||button.className||"button")
+    .replace(/\s+/g," ").trim().slice(0,80);
+  };
+  document.addEventListener("click",event=>{
+   const button=event.target.closest(".hunt button,.industry button");
+   if(!button||button.matches("[data-scale][aria-pressed=true]"))return;
+   const root=document.querySelector(".first-map");
+   if(!root)return;
+   const start=performance.now(),label=labelFor(button);
+   let settled=false;
+   const finish=(mutationAt,timeout=false)=>{
+    const paintAt=performance.now();
+    const longTasks=window.longTasks.filter(task=>
+     task.start < paintAt && task.start+task.duration > start);
+    const sample={
+     label,
+     clickToMutation:mutationAt===null?null:mutationAt-start,
+     mutationToPaint:mutationAt===null?null:paintAt-mutationAt,
+     total:timeout?null:paintAt-start,
+     timeout,
+     longTasks
+    };
+    window.timings.push(sample);
+    if(sample.total!==null)window.times.push(sample.total);
+   };
+   const observer=new MutationObserver(()=>{
+    if(settled)return;
+    settled=true;
+    observer.disconnect();
+    clearTimeout(timer);
+    const mutationAt=performance.now();
+    requestAnimationFrame(()=>finish(mutationAt));
+   });
+   observer.observe(root,{subtree:true,attributes:true,childList:true,characterData:true});
+   const timer=setTimeout(()=>{
+    if(settled)return;
+    settled=true;
+    observer.disconnect();
+    finish(null,true);
+   },1000);
+  },true);
+ },initial);
+}
+
 const browser=await openBrowser();
 await fs.mkdir(out,{recursive:true});
 try {
@@ -22,21 +86,7 @@ try {
   const L=q=>p.locator(q);
   const id=width+"x"+height;
   const saved=old?{[best]:value,[seen]:"1",[setting]:"もっと遊ぶ"}:{};
-  await p.addInitScript(data=>{
-    Object.assign(localStorage,data);
-    window.times=[];
-    document.addEventListener("click",e=>{
-      if(!e.target.closest(".hunt button,.industry button"))return;
-      if(e.target.closest("[data-scale][aria-pressed=true]"))return;
-      const start=performance.now();
-      const observer=new MutationObserver(()=>{
-        observer.disconnect();
-        requestAnimationFrame(()=>window.times.push(performance.now()-start));
-      });
-      observer.observe(document.querySelector(".first-map"),{subtree:true,attributes:true,childList:true,characterData:true});
-      setTimeout(()=>observer.disconnect(),100);
-    },true);
-  },saved);
+  await addResponseDiagnostics(p,saved);
   await p.goto(base+"?stage=1");
   await L(".first-piece").waitFor();
   assert.deepEqual(await p.evaluate(()=>({...localStorage})),saved);
@@ -203,14 +253,72 @@ try {
   await p.keyboard.press("Escape");
   assert.equal(await L(".industry-card").count(),2);
   await checkStorage();
-  const times=await p.evaluate(()=>window.times);
+  const [times,timings]=await p.evaluate(()=>[window.times,window.timings]);
   const ms=Math.max(...times);
-  assert.ok(times.length>=9&&ms<=100,JSON.stringify(times));
-  records.push({id,old,widths,ms});
+  assert.equal(timings.filter(item=>item.timeout).length,0,JSON.stringify(timings));
+  assert.ok(times.length>=9&&ms<=100,JSON.stringify(timings));
+  records.push({id,old,widths,ms,timings});
   console.log(id,old,widths,ms);
   await p.close();
  }
  await fs.writeFile(out+"/measurements.json",JSON.stringify(records,null,2));
+
+ const diagnostics=[];
+ const diagnosticCases=[[390,844,false],[390,844,true],[1280,800,false]];
+ for(const [width,height,old] of diagnosticCases){
+  for(let run=1;run<=20;run++){
+   const p=await browser.newPage({viewport:{width,height},hasTouch:true,reducedMotion:"reduce",locale:"ja-JP"});
+   p.setDefaultTimeout(6000);
+   p.on("pageerror",error=>errors.push(error.message));
+   p.on("console",message=>{if(message.type()==="error")errors.push(message.text())});
+   const initial=old?{[best]:value,[seen]:"1",[setting]:"もっと遊ぶ"}:{};
+   await addResponseDiagnostics(p,initial);
+   await p.goto(base+"?stage=4");
+   await p.locator('[data-hunt="4"]').waitFor();
+   const rendered=()=>p.evaluate(()=>new Promise(resolve=>
+    requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
+   for(const selector of ['[data-cm="2"]','[data-scale="50000"]','[data-cm="1"]']){
+    await p.locator(selector).tap();
+    await rendered();
+   }
+   await p.locator(".learned").waitFor();
+   await p.locator(".learned .continue-play").tap();
+   await p.locator(".industry").waitFor();
+   await rendered();
+   const timings=await p.evaluate(()=>window.timings);
+   const transition=timings.findLast(item=>item.label.endsWith("continue-play"));
+   assert.ok(transition&&!transition.timeout,JSON.stringify({width,height,old,run,timings}));
+   diagnostics.push({id:width+"x"+height,old,run,transition,timings});
+   await p.close();
+  }
+ }
+ const percentile=(values,ratio)=>{
+  const sorted=[...values].sort((a,b)=>a-b);
+  return sorted[Math.max(0,Math.ceil(sorted.length*ratio)-1)];
+ };
+ const summaries=diagnosticCases.map(([width,height,old])=>{
+  const samples=diagnostics.filter(item=>item.id===width+"x"+height&&item.old===old)
+   .map(item=>item.transition);
+  const totals=samples.map(item=>item.total);
+  const mutations=samples.map(item=>item.clickToMutation);
+  const paints=samples.map(item=>item.mutationToPaint);
+  return {
+   id:width+"x"+height,
+   old,
+   count:samples.length,
+   over100:totals.filter(value=>value>100).length,
+   median:percentile(totals,.5),
+   p95:percentile(totals,.95),
+   max:Math.max(...totals),
+   clickToMutationP95:percentile(mutations,.95),
+   mutationToPaintP95:percentile(paints,.95),
+   longTasks:samples.reduce((sum,item)=>sum+item.longTasks.length,0)
+  };
+ });
+ assert.ok(summaries.every(item=>item.count===20),JSON.stringify(summaries));
+ await fs.writeFile(out+"/response-diagnostics.json",JSON.stringify({summaries,diagnostics},null,2));
+ console.log("Response diagnostics",JSON.stringify(summaries));
+
  // Exercise both exits and the actual resume button, including a skipped stage.
  const entry = await browser.newPage({viewport:{width:390,height:664},reducedMotion:"reduce"});
  entry.setDefaultTimeout(6000);
