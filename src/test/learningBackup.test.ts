@@ -84,6 +84,18 @@ describe("complete learning backup",()=>{
  });
 });
 
+it("merges stage clears and industry cards without adding skipped stages",()=>{
+ const key="pref-puzzle:treasure:v1";
+ const source=new Memory(),target=new Memory();
+ source.setItem(key,JSON.stringify({schemaVersion:1,cards:["hokkaido"],cleared:[5]}));
+ target.setItem(key,JSON.stringify({schemaVersion:1,cards:["gunma"],cleared:[2]}));
+ const {backup}=createLearningBackup(source,new Date(date));
+ const parsed=parseLearningBackup(JSON.stringify(backup));
+ expect(restoreLearningBackup(target,parsed!).status).toBe("ok");
+ expect(JSON.parse(target.getItem(key)!)).toEqual({schemaVersion:1,cards:["gunma","hokkaido"],cleared:[2,5]});
+ expect(parseLearningBackup(JSON.stringify({...backup,records:{[key]:'{"schemaVersion":1,"cards":["unknown"],"cleared":[0]}'}}))).toBeNull();
+});
+
 it("keeps master and hard records independent across export and restore",()=>{
  const source=new Memory(), target=new Memory();
  const master="pref-puzzle:best:prefecture-national-master";

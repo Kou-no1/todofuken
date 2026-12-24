@@ -11,6 +11,70 @@ const best = "pref-puzzle:best:prefecture-learn-region:kanto";
 const value = JSON.stringify({mode:"prefecture-learn-region", regionId:"kanto", bestTimeSeconds:86,
   bestMistakes:1, achievedAt:"2026-12-10T00:00:00Z"});
 const records = [], errors = [];
+
+async function addResponseDiagnostics(page,initial){
+ await page.addInitScript(data=>{
+  Object.assign(localStorage,data);
+  window.times=[];
+  window.timings=[];
+  window.longTasks=[];
+  if(globalThis.PerformanceObserver?.supportedEntryTypes?.includes("longtask")){
+   const longTaskObserver=new PerformanceObserver(list=>{
+    for(const entry of list.getEntries()) window.longTasks.push({start:entry.startTime,duration:entry.duration});
+   });
+   longTaskObserver.observe({type:"longtask",buffered:true});
+  }
+  const labelFor=button=>{
+   const stage=button.closest("[data-hunt]")?.dataset.hunt;
+   const prefix=stage?"stage"+stage+":":button.closest(".industry")?"stage5:":"";
+   for(const key of ["stop","way","cm","scale","product"]){
+    if(button.dataset[key]) return prefix+key+":"+button.dataset[key];
+   }
+   if(button.classList.contains("continue-play")) return prefix+"continue-play";
+   return prefix+(button.getAttribute("aria-label")||button.textContent||button.className||"button")
+    .replace(/\s+/g," ").trim().slice(0,80);
+  };
+  document.addEventListener("click",event=>{
+   const button=event.target.closest(".hunt button,.industry button");
+   if(!button||button.matches("[data-scale][aria-pressed=true]"))return;
+   const root=document.querySelector(".first-map");
+   if(!root)return;
+   const start=performance.now(),label=labelFor(button);
+   let settled=false;
+   const finish=(mutationAt,timeout=false)=>{
+    const paintAt=performance.now();
+    const longTasks=window.longTasks.filter(task=>
+     task.start < paintAt && task.start+task.duration > start);
+    const sample={
+     label,
+     clickToMutation:mutationAt===null?null:mutationAt-start,
+     mutationToPaint:mutationAt===null?null:paintAt-mutationAt,
+     total:timeout?null:paintAt-start,
+     timeout,
+     longTasks
+    };
+    window.timings.push(sample);
+    if(sample.total!==null)window.times.push(sample.total);
+   };
+   const observer=new MutationObserver(()=>{
+    if(settled)return;
+    settled=true;
+    observer.disconnect();
+    clearTimeout(timer);
+    const mutationAt=performance.now();
+    requestAnimationFrame(()=>finish(mutationAt));
+   });
+   observer.observe(root,{subtree:true,attributes:true,childList:true,characterData:true});
+   const timer=setTimeout(()=>{
+    if(settled)return;
+    settled=true;
+    observer.disconnect();
+    finish(null,true);
+   },1000);
+  },true);
+ },initial);
+}
+
 const browser=await openBrowser();
 await fs.mkdir(out,{recursive:true});
 try {
@@ -22,21 +86,7 @@ try {
   const L=q=>p.locator(q);
   const id=width+"x"+height;
   const saved=old?{[best]:value,[seen]:"1",[setting]:"もっと遊ぶ"}:{};
-  await p.addInitScript(data=>{
-    Object.assign(localStorage,data);
-    window.times=[];
-    document.addEventListener("click",e=>{
-      if(!e.target.closest(".hunt button"))return;
-      if(e.target.closest("[data-scale][aria-pressed=true]"))return;
-      const start=performance.now();
-      const observer=new MutationObserver(()=>{
-        observer.disconnect();
-        requestAnimationFrame(()=>window.times.push(performance.now()-start));
-      });
-      observer.observe(document.querySelector(".first-map"),{subtree:true,attributes:true,childList:true,characterData:true});
-      setTimeout(()=>observer.disconnect(),100);
-    },true);
-  },saved);
+  await addResponseDiagnostics(p,saved);
   await p.goto(base+"?stage=1");
   await L(".first-piece").waitFor();
   assert.deepEqual(await p.evaluate(()=>({...localStorage})),saved);
@@ -54,6 +104,9 @@ try {
   }
   await L(".hunt").waitFor();
   if(!old)saved[seen]="1";
+  const key="pref-puzzle:treasure:v1";
+  const expected=(cards,cleared)=>{saved[key]=JSON.stringify({schemaVersion:1,cards,cleared})};
+  expected([],[1]);
   const checkStorage=async()=>assert.deepEqual(await p.evaluate(()=>({...localStorage})),saved);
   await checkStorage();
   async function press(q){
@@ -166,15 +219,205 @@ try {
     await fits("solved"+n);
   }
   await finish(4);
+  expected([],[1,2,3,4]);
   await checkStorage();
-  const times=await p.evaluate(()=>window.times);
+  await press(".learned .continue-play");
+  await L(".industry").waitFor();
+  await fits("layers");
+  await press(".industry-guess button:nth-of-type(2)");
+  for(const [i,area] of ["hokkaido","gunma"].entries()){
+    const a=old?2:1,b=3-a;
+    const toggle=n=>press(".layer-toggles button:nth-child("+n+")");
+    await toggle(a);
+    assert.equal(await L(".industry-glow").count(),0);
+    assert.equal(await L("[data-product]").count(),0);
+    await toggle(b);
+    assert.equal(await L(".industry-glow").count(),1);
+    assert.equal(await L(".industry-actions strong").innerText(),"地形と仕事が ピタッと重なった！");
+    await toggle(a);
+    assert.equal(await L(".industry-glow").count(),0);
+    await toggle(a);
+    await fits("overlay");
+    if(!old)await p.screenshot({path:out+"/layers-"+area+"-"+id+".png"});
+    await press('[data-product="'+(i?"hokkaido":"gunma")+'"]');
+    await checkStorage();
+    await fits("retry layer");
+    await press('[data-product="'+area+'"]');
+    expected(i?["hokkaido","gunma"]:["hokkaido"],i?[1,2,3,4,5]:[1,2,3,4]);
+    await checkStorage();
+    await fits("collection");
+    if(!i)await press(".industry .continue-play");
+  }
+  await press('.industry summary');
+  await fits("end reasons");
+  await p.keyboard.press("Escape");
+  assert.equal(await L(".industry-card").count(),2);
+  await checkStorage();
+  const [times,timings]=await p.evaluate(()=>[window.times,window.timings]);
   const ms=Math.max(...times);
-  assert.ok(times.length>=9&&ms<=100,JSON.stringify(times));
-  records.push({id,old,widths,ms});
+  assert.equal(timings.filter(item=>item.timeout).length,0,JSON.stringify(timings));
+  assert.ok(times.length>=9,JSON.stringify(timings));
+  records.push({id,old,widths,ms,over100:timings.filter(item=>item.total>100).length,timings});
   console.log(id,old,widths,ms);
   await p.close();
  }
  await fs.writeFile(out+"/measurements.json",JSON.stringify(records,null,2));
+
+ const diagnostics=[];
+ const diagnosticCases=[[390,844,false],[390,844,true],[1280,800,false]];
+ for(const [width,height,old] of diagnosticCases){
+  for(let run=1;run<=20;run++){
+   const p=await browser.newPage({viewport:{width,height},hasTouch:true,reducedMotion:"reduce",locale:"ja-JP"});
+   p.setDefaultTimeout(6000);
+   p.on("pageerror",error=>errors.push(error.message));
+   p.on("console",message=>{if(message.type()==="error")errors.push(message.text())});
+   const initial=old?{[best]:value,[seen]:"1",[setting]:"もっと遊ぶ"}:{};
+   await addResponseDiagnostics(p,initial);
+   await p.goto(base+"?stage=4");
+   await p.locator('[data-hunt="4"]').waitFor();
+   const rendered=()=>p.evaluate(()=>new Promise(resolve=>
+    requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
+   for(const selector of ['[data-cm="2"]','[data-scale="50000"]','[data-cm="1"]']){
+    await p.locator(selector).tap();
+    await rendered();
+   }
+   await p.locator(".learned").waitFor();
+   await p.locator(".learned .continue-play").tap();
+   await p.locator(".industry").waitFor();
+   await rendered();
+   const timings=await p.evaluate(()=>window.timings);
+   const transition=timings.findLast(item=>item.label.endsWith("continue-play"));
+   assert.ok(transition&&!transition.timeout,JSON.stringify({width,height,old,run,timings}));
+   diagnostics.push({id:width+"x"+height,old,run,transition,timings});
+   await p.close();
+  }
+ }
+ const percentile=(values,ratio)=>{
+  const sorted=[...values].sort((a,b)=>a-b);
+  return sorted[Math.max(0,Math.ceil(sorted.length*ratio)-1)];
+ };
+ const summaries=diagnosticCases.map(([width,height,old])=>{
+  const samples=diagnostics.filter(item=>item.id===width+"x"+height&&item.old===old)
+   .map(item=>item.transition);
+  const totals=samples.map(item=>item.total);
+  const mutations=samples.map(item=>item.clickToMutation);
+  const paints=samples.map(item=>item.mutationToPaint);
+  return {
+   id:width+"x"+height,
+   old,
+   count:samples.length,
+   over100:totals.filter(value=>value>100).length,
+   median:percentile(totals,.5),
+   p95:percentile(totals,.95),
+   max:Math.max(...totals),
+   clickToMutationP95:percentile(mutations,.95),
+   mutationToPaintP95:percentile(paints,.95),
+   longTasks:samples.reduce((sum,item)=>sum+item.longTasks.length,0)
+  };
+ });
+ assert.ok(summaries.every(item=>item.count===20),JSON.stringify(summaries));
+ const conditionId=(id,old)=>id+":"+(old?"old-record":"no-record");
+ const diagnosticOperations=[
+  ...records.flatMap(record=>record.timings.map(sample=>({
+   ...sample,condition:conditionId(record.id,record.old),source:"full-run"
+  }))),
+  ...diagnostics.flatMap(record=>record.timings.map(sample=>({
+   ...sample,condition:conditionId(record.id,record.old),run:record.run,source:"transition-repeat"
+  })))
+ ];
+ const labels=[...new Set(diagnosticOperations.map(item=>item.label))].sort();
+ const operationSummaries=labels.map(label=>{
+  const samples=diagnosticOperations.filter(item=>item.label===label);
+  const totals=samples.filter(item=>item.total!==null).map(item=>item.total);
+  return {
+   label,
+   count:samples.length,
+   conditions:[...new Set(samples.map(item=>item.condition))].sort(),
+   timeouts:samples.filter(item=>item.timeout).length,
+   over100:totals.filter(value=>value>100).length,
+   median:percentile(totals,.5),
+   p95:percentile(totals,.95),
+   max:Math.max(...totals),
+   longTasks:samples.reduce((sum,item)=>sum+item.longTasks.length,0)
+  };
+ });
+ const previousOverruns={
+  shrine:"stage2:stop:0",
+  east:"stage3:way:東",
+  oneCentimeter:"stage4:cm:1",
+  stage4To5:"stage4:continue-play"
+ };
+ const fullConditions=new Set(records.map(record=>conditionId(record.id,record.old)));
+ const targetOperations=Object.fromEntries(Object.entries(previousOverruns).map(([key,label])=>{
+  const samples=diagnosticOperations.filter(item=>item.source==="full-run"&&item.label===label);
+  assert.deepEqual(new Set(samples.map(item=>item.condition)),fullConditions,label+" missing a condition");
+  return [key,operationSummaries.find(item=>item.label===label)];
+ }));
+ assert.ok(diagnosticOperations.length>=300,"diagnostic operations "+diagnosticOperations.length);
+ assert.ok(operationSummaries.every(item=>item.timeouts===0),JSON.stringify(operationSummaries));
+ await fs.writeFile(out+"/response-diagnostics.json",JSON.stringify({
+  totalOperations:diagnosticOperations.length,
+  conditionCount:fullConditions.size,
+  targetOperations,
+  operationSummaries,
+  summaries,
+  diagnostics
+ },null,2));
+ console.log("Response diagnostics",JSON.stringify({
+  totalOperations:diagnosticOperations.length,
+  conditionCount:fullConditions.size,
+  targetOperations,
+  summaries
+ }));
+
+ // Exercise both exits and the actual resume button, including a skipped stage.
+ const entry = await browser.newPage({viewport:{width:390,height:664},reducedMotion:"reduce"});
+ entry.setDefaultTimeout(6000);
+ entry.on("pageerror",e=>errors.push(e.message));
+ entry.on("console",m=>{if(m.type()==="error") errors.push(m.text())});
+ const key = "pref-puzzle:treasure:v1";
+ const last = "pref-puzzle:last-puzzle:v1";
+ const saved = cleared=>JSON.stringify({schemaVersion:1,cards:[],cleared});
+ await entry.goto(base);
+ async function resume(raw, mode) {
+   await entry.evaluate(({key,last,raw,mode})=>{
+     localStorage.setItem(key,raw);
+     if(mode) localStorage.setItem(last,JSON.stringify({playMode:mode}));
+     else localStorage.removeItem(last);
+   },{key,last,raw,mode});
+   await entry.reload();
+   await entry.getByRole("button",{name:"つづきから",exact:true}).click();
+   assert.equal(await entry.evaluate(k=>localStorage.getItem(k),key),raw);
+ }
+ async function checkPuzzle(mode) {
+   await entry.locator(".puzzle-piece").first().waitFor();
+   assert.equal(await entry.locator(".puzzle-piece").count(),47);
+   assert.deepEqual(await entry.evaluate(k=>JSON.parse(localStorage.getItem(k)),last),{playMode:mode});
+ }
+ for(const [cleared,n] of [[[1],2],[[1,2,3,4],5],[[5],5]]){
+   await resume(saved(cleared));
+   await entry.locator('[data-hunt="'+n+'"]').waitFor();
+ }
+ for(const area of ["hokkaido","gunma"]){
+   for(const b of await entry.locator(".layer-toggles button").all()) await b.click();
+   await entry.locator('[data-product="'+area+'"]').click();
+   if(area==="hokkaido") await entry.locator(".industry .continue-play").click();
+ }
+ await entry.getByRole("button",{name:"全国パズル",exact:true}).click();
+ await checkPuzzle("learn");
+ await resume(saved([1]),"master");
+ await checkPuzzle("master");
+ await entry.evaluate(({key,last})=>{
+   localStorage.removeItem(last);
+   localStorage.setItem(key,"{broken");
+ },{key,last});
+ await entry.goto(base+"?stage=4");
+ for(const q of ['[data-cm="2"]','[data-scale="50000"]','[data-cm="1"]']) await entry.locator(q).click();
+ await entry.getByRole("button",{name:"全国パズル",exact:true}).click();
+ await checkPuzzle("learn");
+ assert.equal(await entry.evaluate(k=>localStorage.getItem(k),key),"{broken");
+ await entry.close();
+ console.log("Stage 4/5 exits, resume priority and damaged records passed");
  const p=await browser.newPage({viewport:{width:390,height:664},permissions:["clipboard-write","clipboard-read"]});
  p.setDefaultTimeout(5000);
  p.on("pageerror",e=>errors.push(e.message));
@@ -193,24 +436,29 @@ try {
  await p.keyboard.press("Escape");
  await p.waitForFunction(()=>document.querySelector("video").paused);
  assert.ok(await show.evaluate(e=>e===document.activeElement));
- for(const [i,q] of [".first-piece",'[data-hunt="2"]','[data-hunt="3"]','[data-hunt="4"]','[data-hunt="4"] .ruler'].entries()){
+ for(const [i,q] of [".first-piece",'[data-hunt="2"]','[data-hunt="3"]','[data-hunt="4"]','[data-hunt="5"] .industry-map'].entries()){
    await p.goto(base+"?stage="+(i+1));
    await p.locator(q).waitFor();
    if(i===4){
      assert.equal(await p.getByText("わかった！",{exact:true}).count(),0);
      assert.equal(await p.locator('.tracks,.badge,.learned').count(),0);
-     assert.equal(await p.locator('[data-scale="25000"]').getAttribute("aria-pressed"),"true");
+     assert.equal(await p.locator('.layer-toggles [aria-pressed="false"]').count(),2);
    }
    assert.deepEqual(await p.evaluate(()=>({...localStorage})),{[setting]:"home",[seen]:"1"});
  }
  await p.getByText("先生・保護者",{exact:true}).click();
  await p.locator(".stage-links").waitFor();
- for(const i of [1,2,3,4]){
+ for(const i of [1,2,3,4,5]){
    const url=new URL("/todofuken/?stage="+i,p.url());
    assert.equal(await p.locator(".stage-links a").nth(i-1).getAttribute("href"),url.href);
    await p.locator(".stage-links button").nth(i-1).click();
    assert.equal(await p.evaluate(()=>navigator.clipboard.readText()),url.href);
  }
+ // 合格基準: 10条件の通し操作は、すべて100ms以内。超過は内訳を出して不合格にする。
+ const slow=records.filter(record=>record.ms>100).map(record=>({
+  id:record.id,old:record.old,ms:record.ms,timings:record.timings.filter(item=>item.total>100)
+ }));
+ assert.deepEqual(slow,[],"100ms超過 "+JSON.stringify(slow));
  assert.deepEqual(errors,[]);
  console.log("B51 stages passed");
 } finally {await browser.close()}

@@ -1,3 +1,5 @@
+import { IndustryStage } from "./IndustryStage";
+import { earn } from "../../utils/treasureProgress";
 import treasure from "../../data/treasureArt.json";
 import { TreasureStage } from "./TreasureStage";
 import { getRegionColor } from "../../data/regionColors";
@@ -40,7 +42,7 @@ function Scene({index}:{index:number}) {
   </figure>;
 }
 
-type Props = { onMore:()=>void; onTeacher:()=>void; onResume:()=>void; onPuzzle:(mode?:StartLevel)=>void };
+type Props = { onMore:()=>void; onTeacher:()=>void; onResume:(openStage:(stage:number)=>void)=>void; onPuzzle:(mode?:StartLevel)=>void };
 
 export function StartScreen({onMore,onTeacher,onResume,onPuzzle}:Props) {
   const [entry,setEntry] = useState(()=>stageRequest(location.search)??1);
@@ -94,6 +96,7 @@ export function StartScreen({onMore,onTeacher,onResume,onPuzzle}:Props) {
     if(index===0 && readStoredValue(ONBOARDING_SEEN_KEY)!=="1") writeStoredValue(ONBOARDING_SEEN_KEY,"1");
     setArrow(undefined);
     setHint(undefined);
+    if(index===1) earn(1);
     setPlaced(true);
     setSelected(false);
     if(sound) playTone("correct",true);
@@ -155,10 +158,10 @@ export function StartScreen({onMore,onTeacher,onResume,onPuzzle}:Props) {
       }}>音 <span aria-hidden="true">{sound?"ON":"OFF"}</span></button>
       <button onClick={onTeacher}>先生・保護者</button>
     </header>
-    {entry!==1?<TreasureStage key={entry} entry={entry} onNext={setEntry} onPuzzle={onPuzzle}/>:<div className="first-stage">
+    {entry===5?<IndustryStage onPuzzle={onPuzzle}/>:entry!==1?<TreasureStage key={entry} entry={entry} onNext={setEntry} onPuzzle={onPuzzle}/>:<div className="first-stage">
       <div className="start-copy"><h1>地図をよむと、<br/>見えないけしきが見えてくる。</h1></div>
       {!placed && <section className="piece-dock loose" style={{"--piece-fill":color.main,"--piece-edge":color.ink} as React.CSSProperties}>
-        {resume && <button className="continue-play" onClick={onResume}>つづきから</button>}
+        {resume && <button className="continue-play" onClick={()=>onResume(setEntry)}>つづきから</button>}
         <strong aria-live="polite">{hint ? `もう少し ${hint}！` : index===0 && "1つ はめてみよう"}</strong>
         <button ref={piece} key={item.id} className="first-piece" data-pref={item.id} data-moving={moving} aria-pressed={selected}
           autoFocus={index===1} aria-label={pref.name} onClick={e=>{if(e.detail===0){setShowHand(false);setSelected(true);target.current?.focus();}}}

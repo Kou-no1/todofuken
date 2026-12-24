@@ -67,3 +67,19 @@ export const lengths = [1,2,4] as const;
 export const scaleNames = {25000:"2万5千分の1（くわしい地図）",50000:"5万分の1（ひろい地図）"};
 export const memo = {2:"宝のメモ",3:"駅から 東へ → つぎに 北西へ",4:"駅から 東へ 500m"};
 export const twice = "2倍ちがう！";
+
+// 教材台帳 E。各座標は県SVG上の地域を表す模式図で、個別の農場ではない。
+export const industries = [
+  {id:"hokkaido", area:"十勝平野", terrain:"川と広い平野", work:"酪農", product:"十勝のチーズ", x:884, y:140, radius:19},
+  {id:"gunma", area:"嬬恋村", terrain:"山とすずしい高原", work:"高原の畑", product:"夏秋キャベツ", x:689, y:408, radius:4.5}
+] as const;
+export type IndustryId = typeof industries[number]["id"];
+export const layerScript = {
+  correct:1,
+  question:"お米作りがさかんなのは、どんな地形？",
+  choices:["高い山のてっぺん","大きな川と広い平野","岩だらけの海岸"],
+  badge:"地形と仕事が ピタッと重なった！",
+  meaning:"山や川、海などの地形と、その土地の産業は深くつながっている。",
+  why:["大きな川と広い平野があると、水を使いやすくお米作りがさかん。","山の斜面や高地では、日当たりやすずしさを生かした果物や野菜が育つ。","海の近くの港は、物を運びやすく工場や漁業が集まりやすい。"],
+  outside:"スーパーで野菜や魚の産地を見て、どんな地形の県か地図で調べよう。"
+};

@@ -1,3 +1,4 @@
+import { collection } from "./utils/treasureProgress";
 import { StartScreen } from "./components/Modes/StartScreen";
 import { bootGame } from "./utils/startScreen";
 import { rememberPuzzle, lastPuzzle } from "./utils/lastPuzzle";
@@ -96,11 +97,15 @@ export function App() {
       {screen === "start" && <StartScreen
         onMore={goHome}
         onTeacher={() => {setGuideOrigin("start"); setScreen("atlas-guide");}}
-        onResume={() => {
+        onResume={openStage => {
           const last = lastPuzzle();
           if (last?.regionId) startRegionPuzzle(last.regionId, last.playMode);
           else if (last) startNationalPuzzle(last.playMode);
-          else {setAtlasView("learning"); setScreen("atlas");}
+          else {
+            const { cleared } = collection();
+            if (cleared.length) openStage(Math.min(5, Math.max(...cleared) + 1));
+            else {setAtlasView("learning"); setScreen("atlas");}
+          }
         }}
         onPuzzle={(mode="learn") => startNationalPuzzle(mode)}
       />}

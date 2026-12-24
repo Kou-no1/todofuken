@@ -1,3 +1,4 @@
+import {Album} from "./IndustryStage";
 import {useRef,useState} from "react";
 import {regions} from "../../data/regions";
 import {landmarksForPrefecture} from "../../data/landmarkCatalog";
@@ -67,6 +68,7 @@ export function LearningDashboard({onNavigate,onHome}:{onNavigate:(view:AtlasVie
   <div className="learning-categories">{categories.map(c=><div key={c.id}><strong>{c.label}</strong><div className="learning-stacked" role="img" aria-label={"最後に正解 "+c.correct+"問・最後に不正解 "+c.wrong+"問・未回答 "+(c.total-c.answered)+"問"}><span className="learning-correct" style={{width:(c.total?c.correct/c.total*100:0)+"%"}}/><span className="learning-wrong" style={{width:(c.total?c.wrong/c.total*100:0)+"%"}}/></div><small>正解 {c.correct} / {c.total}　復習 {c.wrong}</small></div>)}</div>
   <button type="button" className="atlas-primary" onClick={()=>onNavigate("geography-test")}>総合地理テストを開く →</button>
   <h3>地形・工業地域の記録</h3><div className="learning-overview">{mapFeatureKinds.map(k=>{const pool=mapFeatures.filter(x=>x.kind===k.id);return <Meter key={k.id} label={k.label} value={pool.filter(x=>features.solved.includes(x.id)).length} total={pool.length}/>;})}</div>
+  <Album/>
   <h3>全国パズルのベスト</h3>
   <div className="learning-best">
    <div><span>ハードモード</span><strong>{best?formatClock(best.bestTimeSeconds):"まだ記録なし"}</strong></div>

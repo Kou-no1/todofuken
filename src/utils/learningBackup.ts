@@ -1,3 +1,4 @@
+import {TREASURE_KEY,parseCollection,mergeCollection,type Collection} from "./treasureProgress";
 import {prefectureById} from "../data/prefectures";
 import {regionById} from "../data/regions";
 import {LANDMARK_PROGRESS_KEY,parseLandmarkProgress,mergeLandmarkProgress,type LandmarkProgress} from "./landmarkProgress";
@@ -14,14 +15,14 @@ export const FEATURE_MAP_KEY="pref-puzzle:feature-map:v1";
 export const BACKUP_FORMAT="manabitane-todofuken-learning";
 export const MAX_BACKUP_BYTES=5*1024*1024;
 const BEST="pref-puzzle:best:";
-const knownKeys=[ATLAS_PROGRESS_KEY,CAPITAL_MAP_KEY,GEO_TEST_KEY,HANDWRITING_PROGRESS_KEY,LEARNING_PROGRESS_KEY,FEATURE_MAP_KEY,LANDMARK_PROGRESS_KEY] as const;
+const knownKeys=[TREASURE_KEY,ATLAS_PROGRESS_KEY,CAPITAL_MAP_KEY,GEO_TEST_KEY,HANDWRITING_PROGRESS_KEY,LEARNING_PROGRESS_KEY,FEATURE_MAP_KEY,LANDMARK_PROGRESS_KEY] as const;
 const nationalModes=["prefecture-national","prefecture-national-master","prefecture-national-color","prefecture-learn-national"];
 const regionalModes=["prefecture-region","prefecture-learn-region"];
 const quizModes=["capital-quiz","capital-quiz-special","capital-label","capital-pin"];
 export type LearningBackup={format:typeof BACKUP_FORMAT;schemaVersion:1;exportedAt:string;records:Record<string,string>};
 type StoragePort=Pick<Storage,"length"|"key"|"getItem"|"setItem"|"removeItem">;
 type FeatureProgress={schemaVersion:1;solved:string[]};
-type Data=NonNullable<ReturnType<typeof parseAtlasProgress>>|NonNullable<ReturnType<typeof parseCapitalMapRecord>>|GeoProgress|LearningProgress|HandwritingProgress|FeatureProgress|LandmarkProgress|BestTimeRecord;
+type Data=Collection|NonNullable<ReturnType<typeof parseAtlasProgress>>|NonNullable<ReturnType<typeof parseCapitalMapRecord>>|GeoProgress|LearningProgress|HandwritingProgress|FeatureProgress|LandmarkProgress|BestTimeRecord;
 
 const object=(v:unknown):v is Record<string,unknown>=>!!v&&typeof v==="object"&&!Array.isArray(v);
 const validDate=(v:unknown):v is string=>typeof v==="string"&&Number.isFinite(Date.parse(v));
@@ -49,6 +50,7 @@ export function parseFeatureProgress(raw:string):FeatureProgress|null{
  try{const v=JSON.parse(raw);if(v?.schemaVersion!==1)return null;const solved=ids(v.solved,id=>mapFeatureById.has(id));return solved?{schemaVersion:1,solved}:null;}catch{return null;}
 }
 function parseRecord(key:string,raw:string):Data|null{
+ if(key===TREASURE_KEY)return parseCollection(raw);
  if(key===ATLAS_PROGRESS_KEY)return parseAtlasProgress(raw);
  if(key===CAPITAL_MAP_KEY)return parseCapitalMapRecord(raw);
  if(key===GEO_TEST_KEY)return parseGeoProgress(raw);
@@ -74,6 +76,7 @@ function parseRecord(key:string,raw:string):Data|null{
  }catch{return null;}
 }
 function mergeRecord(key:string,current:Data,incoming:Data):Data{
+ if(key===TREASURE_KEY)return mergeCollection(current as Collection,incoming as Collection);
  if(key===ATLAS_PROGRESS_KEY)return mergeAtlasProgress(current as NonNullable<ReturnType<typeof parseAtlasProgress>>,incoming as NonNullable<ReturnType<typeof parseAtlasProgress>>);
  if(key===CAPITAL_MAP_KEY)return mergeCapitalMapRecord(current as NonNullable<ReturnType<typeof parseCapitalMapRecord>>,incoming as NonNullable<ReturnType<typeof parseCapitalMapRecord>>);
  if(key===FEATURE_MAP_KEY)return {schemaVersion:1,solved:union((current as FeatureProgress).solved,(incoming as FeatureProgress).solved)};
