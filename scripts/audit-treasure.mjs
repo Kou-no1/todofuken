@@ -454,6 +454,11 @@ try {
    await p.locator(".stage-links button").nth(i-1).click();
    assert.equal(await p.evaluate(()=>navigator.clipboard.readText()),url.href);
  }
+ // 合格基準: 10条件の通し操作は、すべて100ms以内。超過は内訳を出して不合格にする。
+ const slow=records.filter(record=>record.ms>100).map(record=>({
+  id:record.id,old:record.old,ms:record.ms,timings:record.timings.filter(item=>item.total>100)
+ }));
+ assert.deepEqual(slow,[],"100ms超過 "+JSON.stringify(slow));
  assert.deepEqual(errors,[]);
  console.log("B51 stages passed");
 } finally {await browser.close()}
