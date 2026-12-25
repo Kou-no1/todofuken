@@ -342,7 +342,7 @@ try {
   };
  });
  const previousOverruns={
-  shrine:"stage2:stop:0",
+  shrine:"stage2:stop:3",
   east:"stage3:way:東",
   oneCentimeter:"stage4:cm:1",
   stage4To5:"stage4:continue-play"
