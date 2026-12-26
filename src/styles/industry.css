@@ -23,3 +23,42 @@
  .industry:has(details[open]) .industry-board{display:none}
  .industry-card img{height:16dvh}
 }
+
+/* Stage 5 inquiry: single task at a time, no horizontal scroll. */
+.industry.inquiry{display:flex;flex-direction:column;gap:10px;width:min(840px,96%);align-self:center;padding:8px 0;justify-content:center}
+.inquiry h2{font-size:clamp(19px,2.5vw,28px)}
+.inquiry>div,.inquiry-place,.inquiry-reason,.inquiry-intro,.inquiry-finish{width:100%;min-width:0}
+.inquiry-intro,.inquiry-observe,.inquiry-place,.inquiry-reason,.inquiry-finish{display:grid;justify-items:center;gap:9px}
+.inquiry-intro{max-width:520px}
+.inquiry .inquiry-crop{display:block;width:64px;height:44px;margin:auto}
+.inquiry-layers,.inquiry-points,.inquiry-places,.inquiry-cards,.inquiry-reason-columns{display:grid;gap:6px;width:100%;min-width:0}
+.inquiry-layers{grid-template-columns:repeat(4,minmax(0,1fr))}
+.inquiry-points,.inquiry-places{grid-template-columns:repeat(auto-fit,minmax(92px,1fr))}
+.inquiry-cards,.inquiry-reason-columns{grid-template-columns:repeat(2,minmax(0,1fr))}
+.inquiry .industry-map{height:auto;min-height:0;padding:8px;max-width:100%;box-sizing:border-box}
+.inquiry-map-top{display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px}
+.inquiry-mini-map{display:block;width:100%;height:clamp(46px,12dvh,105px)}
+.inquiry-points button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0}
+.inquiry-points small{font-size:14px}
+.inquiry-fact{min-height:28px;margin-top:6px}
+.inquiry-prediction,.inquiry-progress{color:#24554d}
+.inquiry-places button{min-height:64px}
+.inquiry-places .inquiry-crop{width:40px;height:28px}
+.inquiry-cards button{background:#fffbed;border-color:#bba97b;font-size:15px;line-height:1.25}
+.inquiry-reason-columns>div{display:grid;gap:4px;min-width:0;padding:6px;background:#eff9f7;border-radius:12px}
+.inquiry-reason-columns h3{font-size:17px}
+.inquiry button:disabled{opacity:.55;cursor:default}
+.inquiry .continue-play{max-width:520px;width:100%}
+.inquiry .industry-wins{max-width:600px}
+.inquiry details{width:100%}
+.inquiry summary{display:flex;align-items:center;justify-content:center}
+@media(max-width:480px){
+ .industry.inquiry{gap:5px;padding:4px 0;font-size:14px}
+ .inquiry-intro,.inquiry-observe,.inquiry-place,.inquiry-reason,.inquiry-finish{gap:5px}
+ .inquiry .industry-map{padding:4px;border-width:3px}
+ .inquiry-layers{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .first-map .inquiry button{padding:3px 5px;font-size:14px;line-height:1.25}
+ .inquiry .continue-play{font-size:17px}
+ .inquiry .industry-card img{height:11dvh}
+ .inquiry .industry-card figcaption{font-size:12px;padding:4px 0}
+}

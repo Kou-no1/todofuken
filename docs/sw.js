@@ -1,5 +1,5 @@
 // Replaced with the current build's files by scripts/build-pwa.mjs.
-const CACHE_NAME = "todofuken-pwa-5dc734cf261e9bce";
+const CACHE_NAME = "todofuken-pwa-941aa365682bc10c";
 const APP_ENTRY = "./docs/index.html";
 const PRECACHE_ASSETS = [
   "./",
@@ -21,8 +21,8 @@ const PRECACHE_ASSETS = [
   "./docs/assets/images/modes/sub_song.webp",
   "./docs/assets/images/modes/sub_terrain.webp",
   "./docs/assets/images/modes/sub_themes.webp",
-  "./docs/assets/index-BIMpjIoI.js",
-  "./docs/assets/index-CrjGOara.css",
+  "./docs/assets/index-DOFn5IWx.js",
+  "./docs/assets/index-DaP6u-1A.css",
   "./docs/atlas-art/treasure-gunma-detail-f643501b0719.webp",
   "./docs/atlas-art/treasure-hokkaido-detail-effee1d54c0b.webp",
   "./docs/icons/apple-touch-icon.png",
