@@ -1,6 +1,6 @@
 import {describe,expect,it} from "vitest";
 import {compass} from "../data/mapSkills";
-import {industryMatch,advance,startStage,t1,t2} from "../utils/treasureStage";
+import {advance,startStage,t1,t2} from "../utils/treasureStage";
 import {stageRequest} from "../utils/startScreen";
 import {layerScript,script} from "../data/treasureStages";
 
@@ -61,11 +61,9 @@ describe("B51",()=>{
   });
 });
 
-it("B06 requires both layers and the right product",()=>{
-  for(const [land,work] of [[false,false],[true,false],[false,true]]){
-    expect(industryMatch(land,work,"hokkaido","hokkaido")).toBe("hidden");
-  }
-  expect(industryMatch(true,true,"gunma","hokkaido")).toBe("retry");
-  expect(industryMatch(true,true,"gunma","gunma")).toBe("found");
-  expect(layerScript.choices[layerScript.correct]).toBe("大きな川と広い平野");
+it("B06 requires the complete map evidence and a valid location", async()=>{
+  const {answerMatches}=await import("../utils/inquiry");
+  expect(answerMatches("cabbage","highland",["cabbage-height"])).toBe(false);
+  expect(answerMatches("cabbage","highland",["cabbage-height","cabbage-temp"])).toBe(false);
+  expect(answerMatches("cabbage","highland",["cabbage-height","cabbage-field"])).toBe(true);
 });

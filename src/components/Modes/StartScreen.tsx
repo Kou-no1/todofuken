@@ -228,7 +228,7 @@ export function StartScreen({onMore,onTeacher,onResume,onPuzzle}:Props) {
           <details><summary aria-label="理由">？</summary>
             <p>日本は、北と南、海と山で、くらし方がちがう。</p>
             <p>地図のどこにあるかを見ると、その土地のとくちょうが見えてくる。</p>
-            <p>ピースをそろえると、産業カードが集まるよ。</p>
+            <p>地図をしらべて答えると、産業カードが集まるよ。</p>
           </details>
           <p>自分の住んでいる県が、日本のどのあたりにあるか地図でさがそう。</p>
           <div className="stage-exits"><button className="continue-play" onClick={()=>setEntry(2)}>宝のメモ →</button>
