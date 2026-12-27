@@ -43,7 +43,7 @@ type Pin={id:string;name:string;facts?:Partial<Record<Layer,string>>};
 function SiteMap({items,task,layer,active,choose}:{items:Pin[];task:TaskId;layer?:Layer;active:string|null;choose:(id:string)=>void}){
  const quiz=!layer;
  const local=quiz||task==="dairy";
- const box=task==="dairy"?[815,91,108,72]:task==="apply"?[652,382,96,64]:[657,388,88,48];
+ const box=task==="dairy"?[713,10,320,220]:task==="apply"?[652,382,96,64]:[657,388,88,48];
  const [x,y,w,h]=local?box:[0,0,1150,960];
  const pins=items.map((p,i)=>{
   const id=candidateSites[p.id]??p.id;
@@ -64,7 +64,7 @@ function SiteMap({items,task,layer,active,choose}:{items:Pin[];task:TaskId;layer
   {pins.map(p=><div key={p.id}>
    <i style={{left:p.px+"%",top:p.py+"%"}} className={active===p.id?"marked":""}/>
    <button data-point={quiz?undefined:p.id} data-place={quiz?p.id:undefined} aria-pressed={active===p.id} style={{left:p.labelX+"%",top:p.labelY+"%"}} onClick={()=>choose(p.id)}>
-    {quiz?<>{active===p.id&&<CropIcon cow={task==="dairy"}/>}{'ABC'[p.i]}</>:<>{p.name}<small>{p.facts?.[layer!]}</small></>}
+    {quiz?<>{active===p.id&&<CropIcon cow={task==="dairy"}/>}{'ABC'[p.i]}</>:<>{task==="dairy"?<>十勝の<br/><span>{p.name.slice(3)}</span></>:p.name}<small>{p.facts?.[layer!]}</small></>}
    </button>
   </div>)}
  </div>;
