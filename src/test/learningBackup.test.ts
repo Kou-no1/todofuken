@@ -109,3 +109,23 @@ it("keeps master and hard records independent across export and restore",()=>{
  expect(target.getItem(master)).toBe(time);
  expect(target.getItem(best)).toBe(bestValue(120));
 });
+
+it("backs up inquiry progress without replacing malformed or future records",async()=>{
+ const {INQUIRY_KEY,initialInquiry,changeInquiry}=await import("../utils/inquiry");
+ const {detectSavedLearning}=await import("../utils/learningBackup");
+ const source=new Memory(),target=new Memory();
+ source.setItem(INQUIRY_KEY,JSON.stringify(initialInquiry()));
+ expect(detectSavedLearning(source)).toBe("none");
+ const first=changeInquiry(initialInquiry(),{type:"predict",choice:"高いところ"});
+ source.setItem(INQUIRY_KEY,JSON.stringify(first));
+ expect(detectSavedLearning(source)).toBe("has");
+ const {backup}=createLearningBackup(source,new Date(date));
+ expect(backup?.records[INQUIRY_KEY]).toBe(source.getItem(INQUIRY_KEY));
+ expect(restoreLearningBackup(target,backup!).changed).toBe(1);
+ expect(restoreLearningBackup(target,backup!).changed).toBe(0);
+ for(const raw of ["{broken",JSON.stringify({...first,schemaVersion:2})]){
+  target.setItem(INQUIRY_KEY,raw);
+  expect(restoreLearningBackup(target,backup!).blocked).toBe(1);
+  expect(target.getItem(INQUIRY_KEY)).toBe(raw);
+ }
+});

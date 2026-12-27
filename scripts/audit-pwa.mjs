@@ -2,6 +2,7 @@ import http from "node:http";
 import fs from "node:fs/promises";
 import path from "node:path";
 import assert from "node:assert/strict";
+import { finishInquiry } from "./inquiry-browser.mjs";
 import { openBrowser, dismissOnboarding } from "./browser-helpers.mjs";
 
 const root = process.cwd();
@@ -57,7 +58,7 @@ try {
   const scenes = cached.filter(url=>url.includes("/atlas-art/treasure-"));
   assert.equal(scenes.length,2);
   for (const id of ["hokkaido","gunma"]) assert.ok(scenes.some(url=>url.includes("treasure-"+id+"-detail-")));
-  for (const [i,selector] of [".first-piece",'[data-hunt="2"]','[data-hunt="3"]','[data-hunt="4"]','[data-hunt="5"] .industry-map'].entries()) {
+  for (const [i,selector] of [".first-piece",'[data-hunt="2"]','[data-hunt="3"]','[data-hunt="4"]','[data-hunt="5"][data-inquiry-phase="predict"]'].entries()) {
     const entry = await context.newPage();
     const query = "?stage="+(i+1)+"&source=class";
     await entry.goto("http://127.0.0.1:4175/todofuken/"+query);
@@ -81,6 +82,13 @@ try {
   await stops.waitForFunction(()=>Array.from(document.querySelectorAll(".visited img")).filter(img=>img.naturalWidth>0).length===4);
   await stops.close();
   console.log("Two precached scenes and four offline stops passed");
+  const inquiry=await context.newPage();
+  await inquiry.goto("http://127.0.0.1:4175/todofuken/?stage=5");
+  await finishInquiry(inquiry,async q=>inquiry.locator(q).click(),{reload:async()=>inquiry.reload()});
+  assert.deepEqual(await inquiry.evaluate(()=>JSON.parse(localStorage.getItem("pref-puzzle:treasure:v1"))),{schemaVersion:1,cards:["gunma","hokkaido"],cleared:[2,5]});
+  await inquiry.close();
+  console.log("Stage 5 inquiry completed offline, including reload");
+
   const offline = await context.newPage();
   const errors = [];
   offline.on("pageerror", e => errors.push(e.message));

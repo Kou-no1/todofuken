@@ -23,3 +23,91 @@
  .industry:has(details[open]) .industry-board{display:none}
  .industry-card img{height:16dvh}
 }
+
+/* Stage 5 inquiry: single task at a time, no horizontal scroll. */
+.industry.inquiry{display:flex;flex-direction:column;gap:10px;width:min(840px,96%);align-self:center;padding:8px 0;justify-content:center}
+.inquiry h2{font-size:clamp(19px,2.5vw,28px)}
+.inquiry>div,.inquiry-place,.inquiry-reason,.inquiry-intro,.inquiry-finish{width:100%;min-width:0}
+.inquiry-intro,.inquiry-observe,.inquiry-place,.inquiry-reason,.inquiry-finish{display:grid;justify-items:center;gap:10px}
+.inquiry-intro{max-width:520px}
+.inquiry .inquiry-crop{display:block;width:64px;height:44px;margin:auto}
+.inquiry-layers,.inquiry-points,.inquiry-places,.inquiry-cards,.inquiry-reason-columns{display:grid;gap:6px;width:100%;min-width:0}
+.inquiry-layers{grid-template-columns:repeat(4,minmax(0,1fr))}
+.inquiry-points,.inquiry-places{grid-template-columns:repeat(auto-fit,minmax(92px,1fr))}
+.inquiry-cards,.inquiry-reason-columns{grid-template-columns:repeat(2,minmax(0,1fr))}
+.inquiry .industry-map{height:auto;min-height:0;padding:8px;max-width:100%;box-sizing:border-box}
+.inquiry-map-top{display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px}
+.inquiry-mini-map{display:block;width:100%;height:clamp(46px,12dvh,105px)}
+.inquiry-points button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0}
+.inquiry-points small{font-size:14px}
+.inquiry-fact{min-height:28px;margin-top:6px}
+.inquiry-prediction,.inquiry-progress{color:#24554d}
+.inquiry-places button{min-height:64px}
+.inquiry-places .inquiry-crop{width:40px;height:28px}
+.inquiry-cards button{background:#fffbed;border-color:#bba97b;font-size:15px;line-height:1.25}
+.inquiry-reason-columns>div{display:grid;gap:4px;min-width:0;padding:6px;background:#eff9f7;border-radius:12px}
+.inquiry-reason-columns h3{font-size:17px}
+.inquiry button:disabled{opacity:.55;cursor:default}
+.inquiry .continue-play{max-width:520px;width:100%}
+.inquiry .industry-wins{max-width:600px}
+.inquiry details{width:100%}
+.inquiry summary{display:flex;align-items:center;justify-content:center}
+@media(max-width:480px){
+ .industry.inquiry{gap:5px;padding:4px 0;font-size:14px}
+ .inquiry-intro,.inquiry-observe,.inquiry-place,.inquiry-reason,.inquiry-finish{gap:5px}
+ .inquiry .industry-map{padding:4px;border-width:3px}
+ .inquiry-layers{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .first-map .inquiry button{padding:3px 5px;font-size:14px;line-height:1.25}
+ .inquiry .continue-play{font-size:17px}
+ .inquiry .industry-card img{height:11dvh}
+ .inquiry .industry-card figcaption{font-size:12px;padding:4px 0}
+}
+.first-map .inquiry-layers button[aria-pressed=true]{background:#125e53;color:white;border-color:#0d514b;box-shadow:inset 0 -4px #f6d778}
+.site-map{position:relative;width:100%;max-width:520px;height:clamp(194px,30dvh,320px);display:flex;gap:8px}
+.local-panel,.country-panel{position:relative;min-width:0;flex:1;background:linear-gradient(#c4e9f4,#e6f6f6);border:2px solid #fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 5px #15465322}
+.local-panel>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.site-map i,.first-map .site-map button{position:absolute;transform:translate(-50%,-50%)}
+.site-map i{width:7px;height:7px;background:#174959;border-radius:50%;box-shadow:0 0 0 1px white;pointer-events:none}
+.site-map i.marked{background:#b74111;box-shadow:0 0 0 2px white}
+
+.site-caption,.height-key{position:absolute;top:3%;font-size:12px;font-weight:700;background:#fffc;border-radius:6px}
+.site-caption{left:33%;padding:2px}
+.height-key{top:1%;left:57%;display:flex;gap:3px}
+.low-site,.high-site{display:inline-block;padding:2px 5px;border-radius:6px;color:white;background:#147068}
+.high-site{background:#a64112}
+.country-panel{flex:0 0 28%;display:flex;flex-direction:column;align-items:center;background:#e5f5ff;padding:4px;gap:4px}
+.japan-inset{width:100%;min-height:0;flex:1}
+.country-panel+.local-panel .site-caption{top:4px;left:4px}
+.country-panel+.local-panel .height-key{top:30px;left:5px}
+.first-map .inquiry .site-map button{padding:2px;width:28%;font-size:13px;line-height:1.2;min-height:48px;box-shadow:0 2px 3px #15465322;display:flex;align-items:center;justify-content:center;gap:3px;flex-wrap:wrap}
+.site-map button b{font-size:18px}
+.site-map .map-sign{position:absolute;transform:translate(-50%,-50%);pointer-events:none;font-weight:bold;font-size:14px}
+.site-map .map-sign svg{display:block;width:clamp(34px,9vw,46px);filter:drop-shadow(0 1px 1px #fff)}
+.site-map button strong{width:100%}
+.site-map button svg{height:26px;width:42px}
+.first-map .inquiry .site-map .compare-site{position:static;transform:none;width:100%;flex-direction:column;flex-wrap:nowrap;height:60px;min-height:48px;font-size:12px;border-radius:12px}
+.first-map .site-map button[aria-pressed=true],.first-map .inquiry-cards button[aria-pressed=true]{color:white;background:#125e53}
+.first-map .inquiry .site-quiz button{width:76px}
+.site-quiz .inquiry-crop{width:30px;height:28px;margin:0}
+.inquiry-layers:has(>button:only-child),.inquiry-layers:has(>button:nth-child(2):last-child){grid-template-columns:1fr 1fr}
+.inquiry .inquiry-fact{margin:0;min-height:20px}
+@media(max-height:700px){
+
+ .inquiry .industry-card img{height:9dvh}
+ .inquiry-finish{gap:4px}
+}
+/* Reserve the same rows above the map when hints wrap or cards replace the layer controls. */
+.industry.inquiry:has(.site-map){margin-top:max(12px,calc(35dvh - 245px));align-self:start}
+.inquiry:has(.site-map) .inquiry-prediction,.inquiry-place>p:first-child{min-height:2.8em;display:grid;align-items:center}
+.inquiry-observe .site-map{grid-row:1}
+.site-map .map-sign{color:#174959}
+
+@media(min-width:768px){
+ .inquiry .site-map{max-width:760px;height:clamp(248px,calc(100dvh - 495px),412px)}
+ .first-map .inquiry .site-map button{font-size:16px}
+ .first-map .inquiry .site-map .compare-site{height:72px;font-size:16px}
+ .site-caption,.height-key{font-size:15px}
+ .country-panel+.local-panel .height-key{top:36px}
+}
+.compare-caption{display:grid;place-items:center;height:60px;font-size:12px}
+@media(min-width:768px){.compare-caption{height:72px;font-size:16px}}
