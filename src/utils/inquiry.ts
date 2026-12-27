@@ -6,7 +6,7 @@ type Prediction=typeof predictionChoices[number];
 type DairyPrediction="central"|"foothill";
 export type Inquiry={schemaVersion:1;phase:Phase;revision:number;prediction:Prediction|null;dairyPrediction:DairyPrediction|null;
  collected:string[];place:string|null;selected:string[];retry:boolean;reasons:[Prediction|null,Prediction|null];reasoned:boolean};
-export type Action={type:"predict";choice:Prediction}|{type:"dairyPredict";choice:DairyPrediction}|{type:"next"}|
+export type Action={type:"backToCards"}|{type:"predict";choice:Prediction}|{type:"dairyPredict";choice:DairyPrediction}|{type:"next"}|
  {type:"observe";point:string;layer:Layer}|{type:"place";id:string}|{type:"card";id:string}|{type:"check"}|
  {type:"reason";index:0|1;choice:Prediction}|{type:"reasonCheck"};
 export const taskFor=(phase:Phase):TaskId=>phase.startsWith("apply")?"apply":phase.startsWith("dairy")?"dairy":"cabbage";
@@ -35,8 +35,9 @@ export function changeInquiry(s:Inquiry,a:Action):Inquiry{
    if(!task.layers.includes(a.layer)||!task.points.some(p=>p.id===a.point&&p.facts[a.layer]))return s;
    const card=task.cards.find(c=>c.point===a.point&&c.layer===a.layer);
    const collected=card&&!s.collected.includes(card.id)?[...s.collected,card.id]:s.collected;
-   return update({collected,retry:false});
+   return update({collected});
   }
+  case "backToCards":return s.retry?update({retry:false}):s;
   case "place":return placing(s)&&!s.retry&&task.places.some(p=>p.id===a.id)?update({place:a.id}):s;
   case "card":
    if(!placing(s)||s.retry||!s.collected.includes(a.id))return s;
@@ -91,4 +92,13 @@ export function mergeInquiry(a:Inquiry,b:Inquiry):Inquiry{
 }
 export function shuffled<T>(items:readonly T[]):T[]{
  const result=[...items];for(let i=result.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[result[i],result[j]]=[result[j],result[i]];}return result;
+}
+
+export function resumeStage(cleared:number[],progress:Inquiry|null){
+ if(cleared.length)return Math.min(5,Math.max(...cleared)+1);
+ return progress?.revision && progress.phase!=="complete"?5:null;
+}
+export function coolingOnly(s:Inquiry){
+ const prefix=taskFor(s.phase);
+ return s.selected.includes(prefix+"-height")&&s.selected.includes(prefix+"-temp");
 }

@@ -1,5 +1,5 @@
 import { describe,it,expect } from "vitest";
-import { initialInquiry, changeInquiry, parseInquiry, mergeInquiry, answerMatches, INQUIRY_KEY, saveInquiry } from "../utils/inquiry";
+import { resumeStage,coolingOnly,initialInquiry, changeInquiry, parseInquiry, mergeInquiry, answerMatches, INQUIRY_KEY, saveInquiry } from "../utils/inquiry";
 import { tasks, predictionChoices } from "../data/inquiry";
 
 describe("stage 5 evidence",()=>{
@@ -29,6 +29,8 @@ describe("stage 5 evidence",()=>{
   expect(changeInquiry(s,{type:"check"})).toBe(s);
   expect(changeInquiry(s,{type:"observe",point:"nonsense",layer:"terrain"})).toBe(s);
   s=changeInquiry(s,{type:"observe",point:"tsumagoi",layer:"terrain"});
+  expect(s.retry).toBe(true);
+  s=changeInquiry(s,{type:"backToCards"});
   expect(s.retry).toBe(false);
   s=changeInquiry(s,{type:"place",id:"highland"});
   s=changeInquiry(s,{type:"card",id:"cabbage-temp"});
@@ -57,4 +59,28 @@ describe("stage 5 evidence",()=>{
   expect(mergeInquiry(s,a)).toEqual(a);
   expect(INQUIRY_KEY).toBe("pref-puzzle:inquiry:v1");
  });
+});
+
+it("resumes clears before a prediction, and a lone inquiry before the dashboard",()=>{
+ const s=changeInquiry(initialInquiry(),{type:"predict",choice:"北のほう"});
+ expect(resumeStage([],null)).toBeNull();
+ expect(resumeStage([],initialInquiry())).toBeNull();
+ expect(resumeStage([],s)).toBe(5);
+ expect(resumeStage([1,2],s)).toBe(3);
+ expect(resumeStage([1],s)).toBe(2);
+ expect(resumeStage([5],s)).toBe(5);
+});
+it("does not give away place names and counts unordered winning pairs",()=>{
+ for(const id of ["cabbage","apply","dairy"] as const){
+  const {places,cards}=tasks[id];
+  let total=0,pass=0;
+  for(const p of places)for(const [i,a] of cards.entries())for(const b of cards.slice(i+1)){
+   total++;
+   if(answerMatches(id,p.id,[a.id,b.id]))pass++;
+  }
+  expect([pass,total]).toEqual(id==="cabbage"?[2,45]:id==="apply"?[2,12]:[1,12]);
+  for(const c of cards)expect(c.text).not.toMatch(/嬬恋|前橋|帯広|野辺山|新得|十勝|牛/);
+ }
+ expect(coolingOnly({...initialInquiry(),selected:["cabbage-temp","cabbage-height"]})).toBe(true);
+ expect(coolingOnly({...initialInquiry(),selected:["cabbage-temp","cabbage-flat"]})).toBe(false);
 });

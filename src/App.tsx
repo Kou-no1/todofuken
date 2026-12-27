@@ -1,4 +1,4 @@
-import { readInquiry } from "./utils/inquiry";
+import { readInquiry, resumeStage } from "./utils/inquiry";
 import { collection } from "./utils/treasureProgress";
 import { StartScreen } from "./components/Modes/StartScreen";
 import { bootGame } from "./utils/startScreen";
@@ -104,8 +104,8 @@ export function App() {
           else if (last) startNationalPuzzle(last.playMode);
           else {
             const { cleared } = collection();
-            if (readInquiry()?.revision) openStage(5);
-            else if (cleared.length) openStage(Math.min(5, Math.max(...cleared) + 1));
+            const stage=resumeStage(cleared,readInquiry());
+            if(stage) openStage(stage);
             else {setAtlasView("learning"); setScreen("atlas");}
           }
         }}

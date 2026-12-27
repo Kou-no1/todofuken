@@ -18,6 +18,8 @@ export async function finishInquiry(page,press,{fit=async()=>{},shot=async()=>{}
  };
  const placement=async (place,first,second,wrongPlace)=>{
   assert.equal(await L('[data-inquiry="check"]').isDisabled(),true);
+  assert.equal(await L(".site-quiz button").count(),wrongPlace?3:2);
+  assert.doesNotMatch(await L(".inquiry-cards").innerText(),/嬬恋|前橋|帯広|野辺山|十勝|新得/);
   if(wrongPlace){
    await select("place",wrongPlace);await select("card",first);
    assert.equal(await L('[data-inquiry="check"]').isDisabled(),true);
@@ -25,7 +27,14 @@ export async function finishInquiry(page,press,{fit=async()=>{},shot=async()=>{}
    await L(".inquiry-observe").waitFor();
    assert.match(await L(".industry").innerText(),/地図を もう一度 しらべてみよう/);
    assert.equal(await L('[data-inquiry="check"]').count(),0);
+   assert.ok(await L('[data-inquiry="back"]').isDisabled());
    await select("point","tsumagoi");
+   assert.match(await L(".inquiry-fact").innerText(),/嬬恋/);
+   await action("back");
+   await select("place",place);await select("card","cabbage-height");await select("card","cabbage-temp");await action("check");
+   assert.match(await L(".industry").innerText(),/すずしさと 土地の ようすを 1まいずつ えらぼう/);
+   assert.ok(await L('[data-inquiry="back"]').isDisabled());
+   await select("point","maebashi");await shot("retry");await action("back");
    assert.equal(await L('[data-inquiry="check"]').isDisabled(),true);
    await after("retry");
   }
@@ -37,6 +46,9 @@ export async function finishInquiry(page,press,{fit=async()=>{},shot=async()=>{}
  assert.equal(await L('[data-inquiry="check"]').count(),0);
  await select("predict","北のほう");await action("predict-next");
  await phase("observe");
+ assert.match(await L('[data-point="obihiro"]').innerText(),/38m/);
+ assert.equal(await L('[data-layer="height"]').isDisabled(),false);
+ assert.equal(await L('.site-map i').count(),3);
  // Collect one and reload, then ensure that the prediction and evidence survive.
  await select("point","tsumagoi");
  if(reload){await reload();await phase("observe");assert.match(await L(".inquiry-progress").innerText(),/1 \/ 6/);}
@@ -62,6 +74,7 @@ export async function finishInquiry(page,press,{fit=async()=>{},shot=async()=>{}
  await phase("dairyPlace");
  await placement("foothill","dairy-grass","dairy-terrain");
  await phase("complete");
+ assert.match(await L(".industry").innerText(),/予想は平野の真ん中/);
  assert.equal(await L(".industry-card").count(),2);
  await click('.industry summary');
  await page.keyboard.press("Escape");
