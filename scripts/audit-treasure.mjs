@@ -346,6 +346,8 @@ try {
   diagnostics
  },null,2));
  console.log("Response diagnostics",JSON.stringify({
+  overBudget:diagnosticOperations.filter(item=>item.total>100).map(({condition,label,total,run})=>({condition,label,total,run})),
+  stage5Max:Math.max(...diagnosticOperations.filter(item=>item.label.startsWith("stage5:")).map(item=>item.total)),
   totalOperations:diagnosticOperations.length,
   conditionCount:fullConditions.size,
   targetOperations,

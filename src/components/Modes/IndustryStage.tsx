@@ -33,48 +33,15 @@ function CropIcon({cow=false}:{cow?:boolean}){
  <g stroke="#326e4b" strokeWidth="1.8"><path d="M32 39C7 37 5 20 13 11 20 3 31 6 32 12 40 1 55 7 57 20 58 34 44 40 32 39Z" fill="#8ebd65"/><path d="M32 39C13 23 23 6 32 9 45 7 48 27 32 39Z" fill="#d0df8b"/><path d="M32 38L32 15M32 30L18 19M32 30L46 19" fill="none"/></g>}
  </svg>;
 }
-import {prefectures} from "../../data/prefectures";
-import {projectCapital} from "../../data/capitalMapPoints";
-import {candidateSites,sites} from "../../data/inquiry";
+import {InquiryMap} from "./InquiryMap";
 import {coolingOnly} from "../../utils/inquiry";
 
-const outlines=prefectures.map(p=><path key={p.id} d={p.path}/>);
-type Pin={id:string;name:string;facts?:Partial<Record<Layer,string>>};
-function SiteMap({items,task,layer,active,choose}:{items:Pin[];task:TaskId;layer?:Layer;active:string|null;choose:(id:string)=>void}){
- const quiz=!layer;
- const local=quiz||task==="dairy";
- const box=task==="dairy"?[713,10,320,220]:task==="apply"?[652,382,96,64]:[657,388,88,48];
- const [x,y,w,h]=local?box:[0,0,1150,960];
- const pins=items.map((p,i)=>{
-  const id=candidateSites[p.id]??p.id;
-  const pos=projectCapital(sites[id]);
-  const left=id==="tsumagoi"||id==="nobeyama"||id==="foothill";
-  const labelX=id==="obihiro"&&!local?49:left?16:84;
-  const labelY=id==="forest"?23:id==="obihiro"&&!local?15:left?39:73;
-  return {...p,i,labelX,labelY,px:100*(pos.x-x)/w,py:100*(pos.y-y)/h};
- });
- return <div className={"site-map"+(quiz?" site-quiz":"")} role="group" aria-label={quiz?"候補地":"調べる地図"}>
-  <svg aria-hidden="true" viewBox={x+" "+y+" "+w+" "+h} preserveAspectRatio="none">
-   <g fill="#f6f4d9" stroke="#75a899" strokeWidth={w/600}>{outlines}</g>
-  </svg>
-  <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">
-   {pins.map(p=><line key={p.id} x1={p.px} y1={p.py} x2={p.labelX} y2={p.labelY} stroke="#174959" strokeWidth="1.5" vectorEffect="non-scaling-stroke"/>)}
-  </svg>
-  <div className="site-caption">↑ 北　イメージ</div>
-  {pins.map(p=><div key={p.id}>
-   <i style={{left:p.px+"%",top:p.py+"%"}} className={active===p.id?"marked":""}/>
-   <button data-point={quiz?undefined:p.id} data-place={quiz?p.id:undefined} aria-pressed={active===p.id} style={{left:p.labelX+"%",top:p.labelY+"%"}} onClick={()=>choose(p.id)}>
-    {quiz?<>{active===p.id&&<CropIcon cow={task==="dairy"}/>}{'ABC'[p.i]}</>:<>{task==="dairy"?<>十勝の<br/><span>{p.name.slice(3)}</span></>:p.name}<small>{p.facts?.[layer!]}</small></>}
-   </button>
-  </div>)}
- </div>;
-}
 function Observation({task,layer,setLayer,active,setActive,collect,count,retry,onNext}:{task:TaskId;layer:Layer;setLayer:(l:Layer)=>void;active:string|null;setActive:(id:string)=>void;collect:(id:string)=>void;count:number;retry:boolean;onNext:()=>void}){
  const data=tasks[task],point=data.points.find(p=>p.id===active);
  return <div className="inquiry-observe">
   <div className="inquiry-layers" role="group" aria-label="地図の層">{data.layers.map(l=><button key={l} data-layer={l} aria-pressed={l===layer} onClick={()=>{if(l!==layer)setLayer(l)}}>{layerLabels[l]}</button>)}</div>
-  <SiteMap items={data.points} task={task} layer={layer} active={active} choose={id=>{setActive(id);collect(id)}}/>
-  <div className="inquiry-fact" aria-live="polite">{point?point.name+"　"+point.facts[layer]:"地点を おして しらべよう"}</div>
+  <InquiryMap task={task} layer={layer} active={active} choose={id=>{setActive(id);collect(id)}}/>
+  <div className="inquiry-fact" aria-live="polite">{point?point.name+"　"+(point.facts[layer]??"資料なし"):"地点を おして しらべよう"}</div>
   <div className="inquiry-progress" role="status">根拠カード {count} / {data.cards.length}</div>
   {retry?<button className="continue-play" data-inquiry="back" disabled={!point?.facts[layer]} onClick={onNext}>札にもどる</button>:<button className="continue-play" data-inquiry="observe-next" disabled={count!==data.cards.length} onClick={onNext}>次へ</button>}
  </div>;
@@ -89,7 +56,7 @@ export function IndustryStage({onPuzzle}:{onPuzzle:()=>void}){
  const [orderVersion,setOrderVersion]=useState(0);
  const title=useRef<HTMLHeadingElement>(null);
  const task=taskFor(s.phase),data=tasks[task];
- const places=useMemo(()=>shuffled(data.places),[data,orderVersion]);
+ const places=data.places;
  const cards=useMemo(()=>shuffled(data.cards),[data,orderVersion]);
  const showMap=observing(s)||s.retry;
  useLayoutEffect(()=>{title.current?.focus({preventScroll:true});},[s.phase,s.retry]);
@@ -120,7 +87,7 @@ export function IndustryStage({onPuzzle}:{onPuzzle:()=>void}){
    <Observation task={task} layer={layer} setLayer={l=>{setLayer(l);setActive(null)}} active={active} setActive={setActive} collect={point=>send({type:"observe",point,layer})} count={s.collected.length} retry={s.retry} onNext={()=>send(s.retry?{type:"backToCards"}:{type:"next"})}/>
   </>:placing(s)?<div className="inquiry-place">
    <p>{task==="dairy"?"牧草を生かして 牛を飼う場所": "夏のキャベツに向く場所"}と 根拠2枚をえらぼう</p>
-   <SiteMap items={places} task={task} active={s.place} choose={id=>send({type:"place",id})}/>
+   <InquiryMap crop={<CropIcon cow={task==="dairy"}/>} task={task} active={s.place} choose={id=>send({type:"place",id})}/>
    <div className="inquiry-cards" role="group" aria-label="根拠カード">{cards.map(c=><button key={c.id} data-card={c.id} aria-pressed={s.selected.includes(c.id)} onClick={()=>send({type:"card",id:c.id})}>{c.text}</button>)}</div>
    <p role="status">根拠 {s.selected.length} / 2</p>
    <button className="continue-play" data-inquiry="check" disabled={!canCheck(s)} onClick={()=>send({type:"check"})}>たしかめる</button>

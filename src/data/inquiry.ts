@@ -10,10 +10,11 @@ const tsumagoi:Point={id:"tsumagoi",name:"嬬恋",pref:"gunma",facts:{height:"1,
 const maebashi:Point={id:"maebashi",name:"前橋",pref:"gunma",facts:{height:"112m",temperature:"26.8℃",terrain:"平らな土地がある",land:"市街地が広がる"}};
 const obihiro:Point={id:"obihiro",name:"帯広",pref:"hokkaido",facts:{height:"38m",temperature:"20.3℃",terrain:"十勝平野",land:"畑作・酪農が盛ん"}};
 const nobeyama:Point={id:"nobeyama",name:"野辺山",pref:"nagano",facts:{height:"1,351m",temperature:"19.5℃",terrain:"山のふもとの高原",land:"野菜畑が広がる"}};
+const forest:Point={id:"forest",name:"赤城山",pref:"gunma",facts:{terrain:"山",land:"森"}};
 const central:Point={id:"central",name:"十勝の平野の真ん中",pref:"hokkaido",facts:{terrain:"広い平地",land:"畑作の割合が高い"}};
 const foothill:Point={id:"foothill",name:"十勝の山のふもと",pref:"hokkaido",facts:{terrain:"山のふもと",land:"牧草を育てる畑がある"}};
 export const tasks:Record<TaskId,Task>={
- cabbage:{points:[tsumagoi,maebashi,obihiro],layers:["height","temperature","terrain","land"],cards:[
+ cabbage:{points:[tsumagoi,maebashi,forest,obihiro],layers:["height","temperature","terrain","land"],cards:[
   {id:"cabbage-height",point:"tsumagoi",layer:"height",text:"標高が高い"},
   {id:"cabbage-temp",point:"tsumagoi",layer:"temperature",text:"8月がすずしい"},
   {id:"cabbage-field",point:"tsumagoi",layer:"land",text:"畑が広がる"},
@@ -45,6 +46,7 @@ export const sites:Record<string,{lat:number;lon:number}>={
 };
 export const candidateSites:Record<string,string>={highland:"tsumagoi",plain:"maebashi",central:"obihiro"};
 export const inquirySources=[
+ ["県境・海岸線（既存の県パス） open-data-jp-prefectures-geojson","https://github.com/piuccio/open-data-jp-prefectures-geojson/tree/513fb852832c99470e16b95a30ddd68bf3469dc0"],
  ["気象庁 地域気象観測所一覧（田代・前橋・帯広・野辺山・新得の位置と標高。帯広は気温観測点38m）","https://www.jma.go.jp/jma/kishou/know/amedas/ame_master.pdf"],
  ["新得町・北広牧場の経営面積（牧草150ha、個別の経営例）","https://hokkoh-farm.co.jp/about"],
  ["群馬県 赤城森林公園","https://www.pref.gunma.jp/page/782164.html"],

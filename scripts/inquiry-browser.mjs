@@ -6,25 +6,68 @@ export async function finishInquiry(page,press,{fit=async()=>{},shot=async()=>{}
  const click=async q=>{await press(q);await fit(q);};
  const select=(key,value)=>click('[data-'+key+'="'+value+'"]');
  const action=id=>select("inquiry",id);
- const observe=async (list)=>{
+ // Compare real rendered geometry relative to the map, including every retry.
+ let exercise,baseline;
+ const geometry=()=>L(".site-map").evaluate(root=>{
+  const {width,height,x,y}=root.getBoundingClientRect();
+  const pins=[...root.querySelectorAll("[data-site]")].map(el=>{
+   const mark=el.querySelector(".map-sign");
+   if(mark){
+    const r=mark.getBoundingClientRect();
+    for(const other of root.querySelectorAll("button,i")){
+     const t=other.getBoundingClientRect();
+     if(t.left<r.right&&t.right>r.left&&t.top<r.bottom&&t.bottom>r.top)throw Error(el.dataset.site+" symbol overlaps "+other.outerHTML);
+    }
+   }
+   const dot=el.querySelector("i").getBoundingClientRect();
+   const label=el.querySelector("button").getBoundingClientRect();
+   return [el.dataset.site,el.querySelector("b").textContent,dot.x-x,dot.y-y,label.x+label.width/2-x,label.y+label.height/2-y];
+  });
+  return {x,y,width,height,box:root.querySelector("svg").getAttribute("viewBox"),pins};
+ });
+ const same=async()=>assert.deepEqual(await geometry(),baseline);
+ const observe=async (name,list,ids)=>{
+  exercise=name;
+  baseline=await geometry();
+  assert.deepEqual(baseline.pins.map(row=>row.slice(0,2)),ids.map((id,i)=>[id,"ABC"[i]]));
+  const seen=new Set();
   assert.equal(await L('[data-inquiry="observe-next"]').isDisabled(),true);
   for(const [layer,point] of list){
    const button=L('[data-layer="'+layer+'"]');
    if(await button.getAttribute("aria-pressed")!=="true")await select("layer",layer);
+   await same();
+   if(!seen.has(layer))assert.doesNotMatch(await L(".site-map").innerText(),/℃|[0-9]m/);
    await select("point",point);
+   if(layer==="temperature")assert.match(await L('[data-point="'+point+'"]').innerText(),/℃/);
+   if(!seen.has(layer)){
+    seen.add(layer);
+    await shot(name+"-"+layer);
+   }
   }
   assert.equal(await L('[data-inquiry="observe-next"]').isDisabled(),false);
+  assert.equal(seen.size,await L("[data-layer]").count());
   await action("observe-next");
+  await same();
  };
  const placement=async (place,first,second,wrongPlace)=>{
   assert.equal(await L('[data-inquiry="check"]').isDisabled(),true);
   assert.equal(await L(".site-quiz button").count(),wrongPlace?3:2);
   assert.doesNotMatch(await L(".inquiry-cards").innerText(),/嬬恋|前橋|帯広|野辺山|十勝|新得/);
+  if(!wrongPlace){
+   const dairy=exercise==="dairy";
+   await select("place",dairy?"central":"maebashi");
+   await select("card",first);await select("card",second);await action("check");
+   await same();
+   assert.ok(await L('[data-inquiry="back"]').isDisabled());
+   await select("point",dairy?"foothill":"nobeyama");
+   await shot(exercise+"-retry");
+   await action("back");await same();
+  }
   if(wrongPlace){
    await select("place",wrongPlace);await select("card",first);
    assert.equal(await L('[data-inquiry="check"]').isDisabled(),true);
    await select("card",second);await action("check");
-   await L(".inquiry-observe").waitFor();
+   await L(".inquiry-observe").waitFor();await same();
    assert.match(await L(".industry").innerText(),/地図を もう一度 しらべてみよう/);
    assert.equal(await L('[data-inquiry="check"]').count(),0);
    assert.ok(await L('[data-inquiry="back"]').isDisabled());
@@ -34,7 +77,7 @@ export async function finishInquiry(page,press,{fit=async()=>{},shot=async()=>{}
    await select("place",place);await select("card","cabbage-height");await select("card","cabbage-temp");await action("check");
    assert.match(await L(".industry").innerText(),/すずしさと 土地の ようすを 1まいずつ えらぼう/);
    assert.ok(await L('[data-inquiry="back"]').isDisabled());
-   await select("point","maebashi");await shot("retry");await action("back");
+   await select("point","maebashi");await same();await shot("retry");await action("back");await same();
    assert.equal(await L('[data-inquiry="check"]').isDisabled(),true);
    await after("retry");
   }
@@ -46,13 +89,17 @@ export async function finishInquiry(page,press,{fit=async()=>{},shot=async()=>{}
  assert.equal(await L('[data-inquiry="check"]').count(),0);
  await select("predict","北のほう");await action("predict-next");
  await phase("observe");
- assert.match(await L('[data-point="obihiro"]').innerText(),/38m/);
+ assert.doesNotMatch(await L(".inquiry-observe").innerText(),/38m|1,229m/);
+ await select("point","obihiro");
+ assert.match(await L(".inquiry-fact").innerText(),/38m/);
+ await select("point","forest");
+ assert.match(await L(".inquiry-fact").innerText(),/資料なし/);
  assert.equal(await L('[data-layer="height"]').isDisabled(),false);
  assert.equal(await L('.site-map i').count(),3);
  // Collect one and reload, then ensure that the prediction and evidence survive.
  await select("point","tsumagoi");
  if(reload){await reload();await phase("observe");assert.match(await L(".inquiry-progress").innerText(),/1 \/ 6/);}
- await observe([["temperature","tsumagoi"],["temperature","obihiro"],["terrain","tsumagoi"],["terrain","maebashi"],["land","tsumagoi"]]);
+ await observe("cabbage",[["height","maebashi"],["temperature","tsumagoi"],["temperature","obihiro"],["terrain","tsumagoi"],["terrain","maebashi"],["terrain","forest"],["land","forest"],["land","tsumagoi"]],["tsumagoi","maebashi","forest"]);
  await phase("place");
  await placement("highland","cabbage-temp","cabbage-field","plain");
  await phase("reason");
@@ -62,7 +109,7 @@ export async function finishInquiry(page,press,{fit=async()=>{},shot=async()=>{}
  await select("reason","0:高いところ");await select("reason","1:北のほう");await action("reason-check");
  assert.match(await L(".industry").innerText(),/同じ すずしさでも、わけが ちがう！/);
  await action("reason-next");await phase("applyObserve");
- await observe([["height","nobeyama"],["temperature","nobeyama"],["land","nobeyama"],["land","maebashi"]]);
+ await observe("apply",[["height","nobeyama"],["terrain","nobeyama"],["temperature","nobeyama"],["land","nobeyama"],["land","maebashi"]],["nobeyama","maebashi"]);
  await phase("applyPlace");
  await placement("nobeyama","apply-temp","apply-field");
  await after("gunma");
@@ -70,7 +117,7 @@ export async function finishInquiry(page,press,{fit=async()=>{},shot=async()=>{}
  await select("dairy-predict","central");await action("predict-next");
  await phase("dairyObserve");
  assert.equal(await L('[data-layer="temperature"]').count(),0);
- await observe([["terrain","central"],["terrain","foothill"],["land","central"],["land","foothill"]]);
+ await observe("dairy",[["terrain","central"],["terrain","foothill"],["land","central"],["land","foothill"]],["central","foothill"]);
  await phase("dairyPlace");
  await placement("foothill","dairy-grass","dairy-terrain");
  await phase("complete");
