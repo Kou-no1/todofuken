@@ -21,7 +21,7 @@ export const tasks:Record<TaskId,Task>={
   {id:"cabbage-mountain",point:"tsumagoi",layer:"terrain",text:"山々に囲まれている"},
   {id:"cabbage-flat",point:"maebashi",layer:"terrain",text:"平らな土地がある"},
   {id:"cabbage-compare",point:"obihiro",layer:"temperature",text:"8月は20.3℃"}
- ],places:[{id:"highland",name:"嬬恋の高原"},{id:"plain",name:"前橋の平野"},{id:"forest",name:"急な山の森"}],correct:"highland",pairs:[["cabbage-height","cabbage-field"],["cabbage-temp","cabbage-field"]]},
+ ],places:[{id:"plain",name:"前橋の平野"},{id:"highland",name:"嬬恋の高原"},{id:"forest",name:"急な山の森"}],correct:"highland",pairs:[["cabbage-height","cabbage-field"],["cabbage-temp","cabbage-field"]]},
  apply:{points:[nobeyama,maebashi],layers:["height","temperature","terrain","land"],cards:[
   {id:"apply-height",point:"nobeyama",layer:"height",text:"標高が高い"},
   {id:"apply-temp",point:"nobeyama",layer:"temperature",text:"8月がすずしい"},

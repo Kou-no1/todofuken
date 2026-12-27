@@ -3,6 +3,11 @@ import { resumeStage,coolingOnly,initialInquiry, changeInquiry, parseInquiry, me
 import { tasks, predictionChoices } from "../data/inquiry";
 
 describe("stage 5 evidence",()=>{
+ it("keeps place IDs in the displayed letter order without changing the other exercises",()=>{
+  expect(tasks.cabbage.places.map(p=>p.id)).toEqual(["plain","highland","forest"]);
+  expect(tasks.apply.places.map(p=>p.id)).toEqual(["nobeyama","maebashi"]);
+  expect(tasks.dairy.places.map(p=>p.id)).toEqual(["central","foothill"]);
+ });
  it("accepts exactly the two cabbage pairs in either order and only the intended place",()=>{
   const t=tasks.cabbage;
   for(const place of t.places) for(const a of t.cards) for(const b of t.cards){

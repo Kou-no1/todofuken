@@ -9,7 +9,18 @@ export async function finishInquiry(page,press,{fit=async()=>{},shot=async()=>{}
  // Compare real rendered geometry relative to the map, including every retry.
  let exercise,baseline;
  const geometry=()=>L(".site-map").evaluate(root=>{
-  const {width,height,x,y}=root.getBoundingClientRect();
+  const panel=root.querySelector(".local-panel");
+  const {width,height,x,y}=panel.getBoundingClientRect();
+  const locator=root.querySelector(".japan-inset")?.getBoundingClientRect().toJSON();
+  const country=root.querySelector(".country-panel");
+  if(root.querySelector('[data-site="forest"]')){
+   const inset=country.getBoundingClientRect();
+   if(inset.right>x||!country.querySelector(".japan-inset"))throw Error("Japan and Gunma overlap");
+   if(!root.classList.contains("site-quiz")){
+    const r=country.querySelector('[data-point="obihiro"]').getBoundingClientRect();
+    if(r.width<48||r.height<48||r.right>x||r.left<inset.left||r.right>inset.right||r.top<inset.top||r.bottom>inset.bottom)throw Error("Obihiro outside Japan panel");
+   }
+  }
   const pins=[...root.querySelectorAll("[data-site]")].map(el=>{
    const mark=el.querySelector(".map-sign");
    if(mark){
@@ -23,7 +34,7 @@ export async function finishInquiry(page,press,{fit=async()=>{},shot=async()=>{}
    const label=el.querySelector("button").getBoundingClientRect();
    return [el.dataset.site,el.querySelector("b").textContent,dot.x-x,dot.y-y,label.x+label.width/2-x,label.y+label.height/2-y];
   });
-  return {x,y,width,height,box:root.querySelector("svg").getAttribute("viewBox"),pins};
+  return {x,y,width,height,locator,box:panel.querySelector("svg").getAttribute("viewBox"),pins};
  });
  const same=async()=>assert.deepEqual(await geometry(),baseline);
  const observe=async (name,list,ids)=>{
@@ -38,6 +49,12 @@ export async function finishInquiry(page,press,{fit=async()=>{},shot=async()=>{}
    await same();
    if(!seen.has(layer))assert.doesNotMatch(await L(".site-map").innerText(),/℃|[0-9]m/);
    await select("point",point);
+   if(point==="obihiro"){
+    const fact={temperature:"20.3℃",terrain:"十勝平野",land:"畑作・酪農が盛ん"}[layer];
+    assert.ok((await L(".inquiry-fact").innerText()).includes(fact));
+    await same();
+    await shot("obihiro-"+layer);
+   }
    if(layer==="temperature")assert.match(await L('[data-point="'+point+'"]').innerText(),/℃/);
    if(!seen.has(layer)){
     seen.add(layer);
@@ -91,7 +108,8 @@ export async function finishInquiry(page,press,{fit=async()=>{},shot=async()=>{}
  await phase("observe");
  assert.doesNotMatch(await L(".inquiry-observe").innerText(),/38m|1,229m/);
  await select("point","obihiro");
- assert.match(await L(".inquiry-fact").innerText(),/38m/);
+ assert.match(await L(".inquiry-fact").innerText(),/帯広.*38m/);
+ await shot("obihiro-height");
  await select("point","forest");
  assert.match(await L(".inquiry-fact").innerText(),/資料なし/);
  assert.equal(await L('[data-layer="height"]').isDisabled(),false);
@@ -99,7 +117,7 @@ export async function finishInquiry(page,press,{fit=async()=>{},shot=async()=>{}
  // Collect one and reload, then ensure that the prediction and evidence survive.
  await select("point","tsumagoi");
  if(reload){await reload();await phase("observe");assert.match(await L(".inquiry-progress").innerText(),/1 \/ 6/);}
- await observe("cabbage",[["height","maebashi"],["temperature","tsumagoi"],["temperature","obihiro"],["terrain","tsumagoi"],["terrain","maebashi"],["terrain","forest"],["land","forest"],["land","tsumagoi"]],["tsumagoi","maebashi","forest"]);
+ await observe("cabbage",[["height","maebashi"],["temperature","tsumagoi"],["temperature","obihiro"],["terrain","tsumagoi"],["terrain","maebashi"],["terrain","forest"],["terrain","obihiro"],["land","forest"],["land","obihiro"],["land","tsumagoi"]],["maebashi","tsumagoi","forest"]);
  await phase("place");
  await placement("highland","cabbage-temp","cabbage-field","plain");
  await phase("reason");

@@ -4,11 +4,12 @@ import {candidateSites, sites, tasks, type Layer, type TaskId} from "../../data/
 
 // One viewport per exercise, including the return from a wrong answer.
 const maps = {
-  cabbage: {box:[660,391,75,36], symbols:[[7,3],[-7,6],[-10,-6]], labels:[[16,82],[84,83],[85,27]]},
+  cabbage: {box:[673,377,75,61], symbols:[[-9,7],[10,-5],[-6,-11]], labels:[[82,83],[18,83],[82,24]]},
   apply: {box:[660,393,78,55], symbols:[[7,-6],[-7,6]], labels:[[16,80],[84,34]]},
   dairy: {box:[801,90,146,96], symbols:[[-1,12],[1,-12]], labels:[[83,77],[17,29]]}
 };
 const outlines=prefectures.map(p=><path key={p.id} d={p.path}/>);
+const gunma=prefectures.find(p=>p.id==="gunma")!;
 const land:Record<string,string>={tsumagoi:"畑",maebashi:"市街地",forest:"森",nobeyama:"畑",central:"畑",foothill:"牧草地",obihiro:"畑"};
 const terrain:Record<string,string>={tsumagoi:"高原",maebashi:"平野",forest:"山",nobeyama:"高原",central:"平野",foothill:"山のふもと",obihiro:"平野"};
 
@@ -57,20 +58,22 @@ export function InquiryMap({crop,task,layer,active,choose}:Props){
     return {point,dx,dy,id:layer?point.id:id,letter:"ABC"[index],lx,ly,px:100*(pos.x-x)/w,py:100*(pos.y-y)/h};
   });
   return <div className={"site-map"+(layer?"":" site-quiz")} role="group" aria-label={layer?"調べる地図":"候補地"}>
+    {task==="cabbage"&&<div className="country-panel">
+      <JapanInset/>
+      {layer?<button className="compare-site" data-point="obihiro" aria-pressed={active==="obihiro"} onClick={()=>choose("obihiro")}>
+        {active==="obihiro"&&layer==="temperature"?points.find(p=>p.id==="obihiro")?.facts.temperature:<LayerMark id="obihiro" layer={layer} height={points.find(p=>p.id==="obihiro")?.facts.height}/>}<span>北海道・帯広</span>
+      </button>:<span className="compare-caption">北海道・帯広</span>}
+    </div>}
+    <div className="local-panel">
     <svg aria-hidden="true" viewBox={box.join(" ")} preserveAspectRatio="none">
       <g fill="#f6f4d9" stroke="#75a899" strokeWidth={w/520}>{outlines}</g>
+      {task==="cabbage"&&<path d={gunma.path} fill="#d1e6d9" stroke="#366c62" strokeWidth="1.8" vectorEffect="non-scaling-stroke"/>}
     </svg>
     <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">
       {pins.map(p=><line key={p.id} x1={p.px} y1={p.py} x2={p.lx} y2={p.ly} stroke="#174959" strokeWidth="1.5" vectorEffect="non-scaling-stroke"/>)}
     </svg>
-    <div className="site-caption">↑ 北　イメージ</div>
+    <div className="site-caption">{task==="cabbage"&&<strong>群馬　</strong>}↑ 北　イメージ</div>
     {layer==="height"&&<div className="height-key"><span className="low-site">低い</span><span className="high-site">高い</span></div>}
-    {task==="cabbage"&&<>
-      <JapanInset/>
-      {layer&&<button className="compare-site" data-point="obihiro" aria-pressed={active==="obihiro"} onClick={()=>choose("obihiro")}>
-        {active==="obihiro"&&layer==="temperature"?points.find(p=>p.id==="obihiro")?.facts.temperature:<LayerMark id="obihiro" layer={layer} height={points.find(p=>p.id==="obihiro")?.facts.height}/>}帯広
-      </button>}
-    </>}
     {pins.map(({point,id,letter,lx,ly,px,py,dx,dy})=><div key={letter} data-site={point.id}>
       <i style={{left:px+"%",top:py+"%"}} className={active===id?"marked":""}/>
       {layer&&point.facts[layer]&&<span className="map-sign" style={{left:(px+dx)+"%",top:(py+dy)+"%"}} aria-hidden="true">
@@ -83,5 +86,6 @@ export function InquiryMap({crop,task,layer,active,choose}:Props){
         {active===id&&layer==="temperature"&&<strong>{point.facts.temperature}</strong>}
       </button>
     </div>)}
+    </div>
   </div>;
 }
